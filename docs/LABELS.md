@@ -22,7 +22,7 @@ labels:
 | `edge.path` | `/` | Prefix match. `edge.path.exact` and `edge.path.regex` exist as alternatives. |
 | `edge.match.method` | any | Only requests with this method (`GET`, `POST`, ...) |
 | `edge.match.header.<name>` | — | Only requests with this header value, e.g. `edge.match.header.x-env=canary`. `edge.match.header.<name>.regex` matches the whole value against an RE2 |
-| `edge.match.query.<name>` | — | Only requests with this query parameter value; `.regex` as for headers |
+| `edge.match.query.<name>` | — | Only requests with this query parameter value; `.regex` as for headers. In the Connector all three are on the Path block |
 | `edge.strip_prefix` | `false` | Rewrite `/api/x` → `/x` before forwarding |
 | `edge.service` | compose `project-service`, else container name | Groups replicas into one Envoy cluster |
 | `edge.network` | the network shared with Envoy | Which container IP to use when the container is on several networks |

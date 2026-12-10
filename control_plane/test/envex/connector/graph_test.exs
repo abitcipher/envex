@@ -209,4 +209,63 @@ defmodule Envex.Connector.GraphTest do
              "headers.response.remove" => "server"
            }
   end
+
+  test "a path's method, header and query matches become match.* options" do
+    nodes = [
+      n("d", "domain", %{"hosts" => "a.test"}),
+      n("beta", "path", %{
+        "value" => "/",
+        "method" => "get",
+        "headers" => [
+          %{"name" => "X-Env", "value" => "beta"},
+          %{"name" => "user-agent", "value" => ".*Mobile.*", "regex" => true},
+          %{"name" => " ", "value" => "ignored"}
+        ],
+        "query" => [%{"name" => "Preview", "value" => "1"}]
+      }),
+      n("c", "container", %{"container" => "beta-app"})
+    ]
+
+    {[r], []} = Graph.compile(doc(nodes, [e("d", "beta"), e("beta", "c")]))
+
+    assert r.options == %{
+             "host" => "a.test",
+             "path" => "/",
+             "match.method" => "GET",
+             "match.header.x-env" => "beta",
+             "match.header.user-agent.regex" => ".*Mobile.*",
+             "match.query.Preview" => "1"
+           }
+  end
+
+  test "bad matches are problems on the path block" do
+    compile = fn data ->
+      nodes = [
+        n("d", "domain", %{"hosts" => "a.test"}),
+        n("p", "path", Map.put(data, "value", "/")),
+        n("c", "container", %{"container" => "x"})
+      ]
+
+      {_, ds} = Graph.compile(doc(nodes, [e("d", "p"), e("p", "c")]))
+      problems(ds)
+    end
+
+    assert [{"p", "match.method=" <> _}] = compile.(%{"method" => "FETCH"})
+
+    assert [{"p", msg}] =
+             compile.(%{"headers" => [%{"name" => "x", "value" => "(", "regex" => true}]})
+
+    assert msg =~ "not a regular expression"
+
+    assert [{"p", "header x-a is matched twice; keep one row"}] =
+             compile.(%{
+               "headers" => [
+                 %{"name" => "X-A", "value" => "1"},
+                 %{"name" => "x-a", "value" => "2"}
+               ]
+             })
+
+    assert [{"p", "match.header.bad name" <> _}] =
+             compile.(%{"headers" => [%{"name" => "bad name", "value" => "1"}]})
+  end
 end

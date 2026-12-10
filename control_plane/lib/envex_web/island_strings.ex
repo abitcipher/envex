@@ -207,6 +207,8 @@ defmodule EnvexWeb.IslandStrings do
       "all servers" => gettext("all servers"),
       "Remove" => gettext("Remove"),
       "Add" => gettext("Add"),
+      "value" => gettext("value"),
+      "regular expression" => gettext("regular expression"),
       "Delete" => gettext("Delete"),
       "Domain names" => gettext("Domain names"),
       "One per line. Point their DNS at this server first." =>
@@ -219,7 +221,6 @@ defmodule EnvexWeb.IslandStrings do
       "Match" => gettext("Match"),
       "starts with" => gettext("starts with"),
       "is exactly" => gettext("is exactly"),
-      "regular expression" => gettext("regular expression"),
       "Rewrite to" => gettext("Rewrite to"),
       "The path the app receives instead of the matched one: with /anower → /route123, /anower/x reaches the app as /route123/x. Leave empty to keep the path." =>
         gettext(
@@ -231,9 +232,27 @@ defmodule EnvexWeb.IslandStrings do
       "/api/x reaches the app as /x" => gettext("/api/x reaches the app as /x"),
       "Timeout" => gettext("Timeout"),
       "e.g. 30s (default 15s)" => gettext("e.g. 30s (default 15s)"),
+      "Method" => gettext("Method"),
+      "Only requests with this method take this path; others go on to the next matching path on the domain." =>
+        gettext(
+          "Only requests with this method take this path; others go on to the next matching path on the domain."
+        ),
+      "any method" => gettext("any method"),
+      "Only requests with these headers" => gettext("Only requests with these headers"),
+      "Each row must match: the header has exactly this value, or with .* ticked its whole value matches the regular expression (RE2). Use it to send canary or beta traffic to another app: put this path next to one without matches." =>
+        gettext(
+          "Each row must match: the header has exactly this value, or with .* ticked its whole value matches the regular expression (RE2). Use it to send canary or beta traffic to another app: put this path next to one without matches."
+        ),
+      "header" => gettext("header"),
+      "Only requests with these query parameters" =>
+        gettext("Only requests with these query parameters"),
+      "Each row must match: the query parameter has exactly this value, or with .* ticked its value matches the regular expression (RE2)." =>
+        gettext(
+          "Each row must match: the query parameter has exactly this value, or with .* ticked its value matches the regular expression (RE2)."
+        ),
+      "parameter" => gettext("parameter"),
       "Options" => gettext("Options"),
       "option" => gettext("option"),
-      "value" => gettext("value"),
       "Named policies" => gettext("Named policies"),
       "Defined by labels or route files, e.g. baseline" =>
         gettext("Defined by labels or route files, e.g. baseline"),
@@ -243,11 +262,9 @@ defmodule EnvexWeb.IslandStrings do
           "Values may use variables: {client_ip} (the visitor's address), {host}, {path} (with the query), {method}, {header:x-name} (a request header), {query:name} (a query parameter). Anything else is literal text."
         ),
       "Request headers to set" => gettext("Request headers to set"),
-      "header" => gettext("header"),
       "Request headers to remove" => gettext("Request headers to remove"),
       "Comma-separated names" => gettext("Comma-separated names"),
       "Query parameters to set" => gettext("Query parameters to set"),
-      "parameter" => gettext("parameter"),
       "Query parameters to remove" => gettext("Query parameters to remove"),
       "Response headers to set" => gettext("Response headers to set"),
       "Response headers to remove" => gettext("Response headers to remove"),

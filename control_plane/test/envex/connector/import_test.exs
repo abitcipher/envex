@@ -168,4 +168,33 @@ defmodule Envex.Connector.ImportTest do
     assert {routes, []} = Graph.compile(doc)
     assert length(routes) == 2
   end
+
+  test "method, header and query matches land in the path block and compile back the same" do
+    labels = %{
+      "edge.host" => "shop.test",
+      "edge.match.method" => "POST",
+      "edge.match.header.x-env" => "canary",
+      "edge.match.header.user-agent.regex" => ".*Mobile.*",
+      "edge.match.query.preview" => "1"
+    }
+
+    {route, [], doc} = round_trip(labels)
+
+    [path] = Enum.filter(doc["nodes"], &(&1["type"] == "path"))
+
+    assert path["data"] == %{
+             "match" => "prefix",
+             "value" => "/",
+             "method" => "POST",
+             "headers" => [
+               %{"name" => "user-agent", "value" => ".*Mobile.*", "regex" => true},
+               %{"name" => "x-env", "value" => "canary", "regex" => false}
+             ],
+             "query" => [%{"name" => "preview", "value" => "1", "regex" => false}]
+           }
+
+    refute Enum.any?(doc["nodes"], &(&1["type"] == "policy"))
+
+    for {"edge." <> k, v} <- labels, do: assert(route.options[k] == v, k)
+  end
 end

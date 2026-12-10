@@ -72,6 +72,24 @@ defmodule Envex.Labels do
   defp match_key?(_), do: false
 
   @doc """
+  The first problem with request-match options (`match.method`,
+  `match.header.<name>[.regex]`, `match.query.<name>[.regex]`; keys without
+  the prefix), or nil. The Connector checks its Path blocks with it.
+  """
+  @spec match_problem(%{String.t() => String.t()}) :: String.t() | nil
+  def match_problem(kv) do
+    [
+      field(:match_method, kv["match.method"], &method/1, []),
+      matches(:match_headers, kv, "match.header.", []),
+      matches(:match_query, kv, "match.query.", [])
+    ]
+    |> Enum.find_value(fn
+      {:error, d} -> d.message
+      _ -> nil
+    end)
+  end
+
+  @doc """
   Returns `{:disabled, []}` when the workload hasn't opted in, otherwise
   `{:ok, specs, diagnostics}`.
   """
@@ -370,6 +388,7 @@ defmodule Envex.Labels do
   defp label_name(:backend_host), do: "backend.host"
   defp label_name(:backend_path), do: "backend.path"
   defp label_name(:redirect_code), do: "redirect.code"
+  defp label_name(:match_method), do: "match.method"
   defp label_name(f), do: Atom.to_string(f)
 
   defp display({_kind, v}), do: v

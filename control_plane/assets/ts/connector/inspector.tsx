@@ -111,6 +111,40 @@ function Pairs({ value, onChange, keyLabel, valueLabel, suggestions }: {
   )
 }
 
+type MatchRow = { name: string; value: string; regex?: boolean }
+
+/** Header / query parameter matches: name, value, and "regular expression". */
+function MatchRows({ value, onChange, nameLabel }: { value: unknown; onChange(v: MatchRow[]): void; nameLabel: string }) {
+  const rows: MatchRow[] = Array.isArray(value) ? value : []
+  const set = (i: number, patch: Partial<MatchRow>) => onChange(rows.map((r, j) => (j === i ? { ...r, ...patch } : r)))
+  return (
+    <div className="mb-3 space-y-1.5">
+      {rows.map((r, i) => (
+        <div key={i} className="flex items-center gap-1">
+          <input aria-label={nameLabel} placeholder={nameLabel} className={input + " font-mono"}
+            value={r.name ?? ""} onChange={e => set(i, { name: e.target.value })} />
+          <input aria-label={t("value")} placeholder={r.regex ? "^beta-.*" : t("value")} className={input + " font-mono"}
+            value={r.value ?? ""} onChange={e => set(i, { value: e.target.value })} />
+          <label className="flex shrink-0 cursor-pointer items-center gap-1 text-xs" title={t("regular expression")}>
+            <input type="checkbox" className="checkbox checkbox-xs" aria-label={t("regular expression")}
+              checked={!!r.regex} onChange={e => set(i, { regex: e.target.checked })} />
+            <span aria-hidden>.*</span>
+          </label>
+          <button type="button" aria-label={t("Remove")} className="btn btn-ghost btn-sm btn-square"
+            onClick={() => onChange(rows.filter((_, j) => j !== i))}>
+            <X className="size-4" />
+          </button>
+        </div>
+      ))}
+      <button type="button" className="btn btn-ghost btn-xs gap-1" onClick={() => onChange([...rows, { name: "", value: "" }])}>
+        <Plus className="size-3" /> {t("Add")}
+      </button>
+    </div>
+  )
+}
+
+const METHODS = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "CONNECT", "TRACE"]
+
 // A translated sentence with one placeholder shown as code.
 function withCode(text: string, key: string, code: string) {
   const [a, b = ""] = text.split(`%{${key}}`)
@@ -200,6 +234,22 @@ export function Inspector({ id, type, data: d, status, containers, dockerActions
         )}
         <Field label={t("Timeout")} hint={t("e.g. 30s (default 15s)")}>{fid => <input id={fid} className={input} value={d.timeout ?? ""}
           onChange={e => onChange({ timeout: e.target.value })} />}</Field>
+        <Field label={t("Method")} hint={t("Only requests with this method take this path; others go on to the next matching path on the domain.")}>
+          {fid => <select id={fid} className={input} value={d.method ?? ""} onChange={e => onChange({ method: e.target.value || null })}>
+            <option value="">{t("any method")}</option>
+            {METHODS.map(m => <option key={m} value={m}>{m}</option>)}
+          </select>}
+        </Field>
+        <div className="mb-1 flex items-center gap-1">
+          <InfoTip label={t("Only requests with these headers")} text={t("Each row must match: the header has exactly this value, or with .* ticked its whole value matches the regular expression (RE2). Use it to send canary or beta traffic to another app: put this path next to one without matches.")} />
+          <p className={labelText + " mb-0"}>{t("Only requests with these headers")}</p>
+        </div>
+        <MatchRows value={d.headers} onChange={v => onChange({ headers: v })} nameLabel={t("header")} />
+        <div className="mb-1 flex items-center gap-1">
+          <InfoTip label={t("Only requests with these query parameters")} text={t("Each row must match: the query parameter has exactly this value, or with .* ticked its value matches the regular expression (RE2).")} />
+          <p className={labelText + " mb-0"}>{t("Only requests with these query parameters")}</p>
+        </div>
+        <MatchRows value={d.query} onChange={v => onChange({ query: v })} nameLabel={t("parameter")} />
       </>)}
 
       {type === "policy" && (<>

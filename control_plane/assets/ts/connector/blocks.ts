@@ -67,7 +67,13 @@ export function summary(type: BlockType, d: Record<string, any>): string {
     }
     case "path": {
       const m = d.match === "exact" ? "= " : d.match === "regex" ? "~ " : ""
-      return `${m}${d.value || "/"}` + (d.rewrite ? ` → ${d.rewrite}` : d.strip_prefix ? " · " + t("strip") : "")
+      const rows = (l: unknown, sep: string) => (Array.isArray(l) ? l : [])
+        .filter((r: any) => r && String(r.name ?? "").trim())
+        .map((r: any) => `${String(r.name).trim()}${r.regex ? "~" : sep}${r.value ?? ""}`)
+      const extra = [...rows(d.headers, "="), ...rows(d.query, "=").map(q => "?" + q)]
+      return (d.method ? `${d.method} ` : "") + `${m}${d.value || "/"}` +
+        (d.rewrite ? ` → ${d.rewrite}` : d.strip_prefix ? " · " + t("strip") : "") +
+        (extra.length ? " · " + extra.join(" · ") : "")
     }
     case "policy": {
       const keys = Object.keys(d.options ?? {})

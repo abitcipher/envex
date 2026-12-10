@@ -7,7 +7,7 @@ defmodule Envex.Connector.Import do
   where its requests go. `blocks/3` lays that out as blocks and connections
   appended to a document:
 
-      domain → path → transform → auth → policy → service → containers
+      domain → path (with its method / header / query matches) → transform → auth → policy → service → containers
                                                  ↘ redirect
 
   The domain block carries `adopts: <route>`. Once the document is applied,
@@ -128,13 +128,20 @@ defmodule Envex.Connector.Import do
 
     {auth, auth_keys} = auth(o)
     {transform, transform_keys} = transform(o)
-    used = @domain ++ @path ++ @service ++ @redirect ++ @dropped ++ auth_keys ++ transform_keys
+    match_keys = o |> Map.keys() |> Enum.filter(&match_key?/1)
+
+    used =
+      @domain ++
+        @path ++ @service ++ @redirect ++ @dropped ++ auth_keys ++ transform_keys ++ match_keys
+
     {policy, _} = policy(Map.drop(o, used))
 
     chain =
       [
         {"domain", domain(o, src.name)},
-        if(Enum.any?(@path, &Map.has_key?(o, &1)), do: {"path", path(o)}),
+        if(Enum.any?(@path, &Map.has_key?(o, &1)) or match_keys != [],
+          do: {"path", path(o)}
+        ),
         transform && {"transform", transform},
         auth && {"auth", auth},
         policy && {"policy", policy},
@@ -236,7 +243,31 @@ defmodule Envex.Connector.Import do
     |> put("rewrite", o["backend.path"])
     |> put("timeout", o["timeout"])
     |> put("priority", o["priority"])
+    |> put("method", o["match.method"])
+    |> put("headers", match_rows(o, "match.header."))
+    |> put("query", match_rows(o, "match.query."))
   end
+
+  # match.header.<name>[.regex] → [%{"name", "value", "regex"}], by name.
+  defp match_rows(o, prefix) do
+    rows =
+      for {^prefix <> rest, v} <- o, rest != "" do
+        {name, regex} =
+          case String.split_at(rest, -6) do
+            {n, ".regex"} when n != "" -> {n, true}
+            _ -> {rest, false}
+          end
+
+        %{"name" => name, "value" => v, "regex" => regex}
+      end
+
+    if rows == [], do: nil, else: Enum.sort_by(rows, & &1["name"])
+  end
+
+  defp match_key?("match.method"), do: true
+  defp match_key?("match.header." <> _), do: true
+  defp match_key?("match.query." <> _), do: true
+  defp match_key?(_), do: false
 
   defp service(o) do
     %{}

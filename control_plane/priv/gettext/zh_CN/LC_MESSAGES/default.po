@@ -3922,6 +3922,7 @@ msgstr ""
 msgid "Headers: one “Name: value” per line."
 msgstr ""
 
+#: lib/envex_web/island_strings.ex
 #: lib/envex_web/live/tester_live.ex
 #, elixir-autogen, elixir-format
 msgid "Method"
@@ -3980,4 +3981,34 @@ msgstr ""
 #: lib/envex_web/components/layouts.ex
 #, elixir-autogen, elixir-format
 msgid "Main menu"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Each row must match: the header has exactly this value, or with .* ticked its whole value matches the regular expression (RE2). Use it to send canary or beta traffic to another app: put this path next to one without matches."
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Each row must match: the query parameter has exactly this value, or with .* ticked its value matches the regular expression (RE2)."
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Only requests with these headers"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Only requests with these query parameters"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Only requests with this method take this path; others go on to the next matching path on the domain."
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "any method"
 msgstr ""

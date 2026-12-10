@@ -7,7 +7,9 @@ defmodule Envex.Connector.Graph do
 
     * `domain`    `hosts` (list or comma text), `tls`, `redirect`
     * `path`      `match` (prefix | exact | regex), `value`, `strip_prefix`,
-                  `rewrite` (path sent to the app instead), `timeout`, `priority`
+                  `rewrite` (path sent to the app instead), `timeout`, `priority`;
+                  request matches: `method`, `headers` and `query` (lists of
+                  `%{"name", "value", "regex"}`) → `match.*` options
     * `policy`    `options` (label options, e.g. `%{"ratelimit" => "10/s"}`)
                   and/or `use` (named policies, list)
     * `transform` `request_set`, `response_set`, `query_set` (name → value,
@@ -259,6 +261,55 @@ defmodule Envex.Connector.Graph do
     |> put("backend.path", str(p["rewrite"]))
     |> put("timeout", str(p["timeout"]))
     |> put("priority", str(p["priority"]))
+    |> Map.merge(match_options(p))
+  end
+
+  @doc """
+  A Path block's request matches as `match.*` options: `method`, and
+  `headers` / `query` rows (`name`, `value`, `regex`). Rows without a name
+  are ignored; header names are lower case.
+  """
+  @spec match_options(map()) :: %{String.t() => String.t()}
+  def match_options(p) do
+    rows = fn field, prefix, norm ->
+      for r <- list(p[field]),
+          is_map(r),
+          name = str(r["name"]),
+          name != nil,
+          into: %{} do
+        suffix = if bool(r["regex"]) == "true", do: ".regex", else: ""
+        {prefix <> norm.(name) <> suffix, to_string(r["value"] || "")}
+      end
+    end
+
+    %{}
+    |> put("match.method", p["method"] |> str() |> then(&(&1 && String.upcase(&1))))
+    |> Map.merge(rows.("headers", "match.header.", &String.downcase/1))
+    |> Map.merge(rows.("query", "match.query.", & &1))
+  end
+
+  # Two rows for one header / parameter: only one would count.
+  defp match_problems(id, d) do
+    twice =
+      for {field, what, norm} <- [
+            {"headers", "header", &String.downcase/1},
+            {"query", "query parameter", & &1}
+          ],
+          names =
+            for(r <- list(d[field]), is_map(r), n = str(r["name"]), n != nil, do: norm.(n)),
+          dupe <- Enum.uniq(names -- Enum.uniq(names)),
+          do: problem(id, "#{what} #{dupe} is matched twice; keep one row")
+
+    case twice do
+      [] ->
+        case Envex.Labels.match_problem(match_options(d)) do
+          nil -> []
+          msg -> [problem(id, msg)]
+        end
+
+      _ ->
+        twice
+    end
   end
 
   defp chain_options(%{"type" => "policy"} = n) do
@@ -447,7 +498,8 @@ defmodule Envex.Connector.Graph do
         if hosts(d["hosts"]) in [nil, ""], do: [problem(id, "enter a domain")], else: []
 
       "path" ->
-        if str(d["value"]) in [nil, ""], do: [problem(id, "enter a path")], else: []
+        if(str(d["value"]) in [nil, ""], do: [problem(id, "enter a path")], else: []) ++
+          match_problems(id, d)
 
       "container" ->
         if str(d["container"]) in [nil, ""], do: [problem(id, "choose a container")], else: []
