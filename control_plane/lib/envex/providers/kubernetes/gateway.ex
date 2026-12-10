@@ -23,6 +23,10 @@ defmodule Envex.Providers.Kubernetes.Gateway do
     listener's port (1024 and up) to its backends: an envex TCP route
     (`Envex.Labels.Tcp`). A port published with `ENVEX_TCP_PORTS` needs an
     `edge.ipallow` annotation, as for labels.
+  * A **TLSRoute** (v1) attached to a `TLS` listener in `Passthrough` mode
+    forwards connections for its hostnames (SNI) still encrypted: a TCP
+    route with `sni`. On port 443 it sits next to envex's HTTPS sites;
+    another port follows the TCP listener rules.
   * A **GRPCRoute** is read the same way, to backends spoken to over
     HTTP/2 (`protocol=grpc`): a method match is a path (`/service/method`),
     its filters are the header modifiers (and `RequestMirror`, ignored).
@@ -41,12 +45,14 @@ defmodule Envex.Providers.Kubernetes.Gateway do
   @route_kinds %{
     "HTTP" => ["HTTPRoute", "GRPCRoute"],
     "HTTPS" => ["HTTPRoute", "GRPCRoute"],
-    "TCP" => ["TCPRoute"]
+    "TCP" => ["TCPRoute"],
+    "TLS" => ["TLSRoute"]
   }
   @kinds %{
     http: %{kind: "HTTPRoute", source: "httproute", base: "hr-"},
     grpc: %{kind: "GRPCRoute", source: "grpcroute", base: "gr-"},
-    tcp: %{kind: "TCPRoute", source: "tcproute", base: "tr-"}
+    tcp: %{kind: "TCPRoute", source: "tcproute", base: "tr-"},
+    tls: %{kind: "TLSRoute", source: "tlsroute", base: "tl-"}
   }
   # TCPRoute annotations: these TCP route options (Envex.Labels.Tcp).
   @tcp_options ~w(ipallow backend.tls backend.tls.servername backend.tls.insecure servers)
@@ -161,17 +167,25 @@ defmodule Envex.Providers.Kubernetes.Gateway do
     {t_entries, t_diags, tcproutes} =
       xroutes(:tcp, Map.get(objects, :tcproutes, []), gateways, rctx)
 
+    {l_entries, l_diags, tlsroutes} =
+      xroutes(:tls, Map.get(objects, :tlsroutes, []), gateways, rctx)
+
     verdicts =
-      attach(verdicts, Map.values(routes) ++ Map.values(grpcroutes) ++ Map.values(tcproutes))
+      attach(
+        verdicts,
+        Map.values(routes) ++
+          Map.values(grpcroutes) ++ Map.values(tcproutes) ++ Map.values(tlsroutes)
+      )
 
     %{
-      entries: entries ++ g_entries ++ t_entries,
-      diagnostics: gw_diags ++ diags ++ g_diags ++ t_diags,
+      entries: entries ++ g_entries ++ t_entries ++ l_entries,
+      diagnostics: gw_diags ++ diags ++ g_diags ++ t_diags ++ l_diags,
       classes: MapSet.to_list(classes),
       gateways: verdicts,
       routes: routes,
       grpcroutes: grpcroutes,
       tcproutes: tcproutes,
+      tlsroutes: tlsroutes,
       certificates: certificate_refs(verdicts)
     }
   end
@@ -181,8 +195,8 @@ defmodule Envex.Providers.Kubernetes.Gateway do
     |> Enum.sort_by(&{created(&1), key(&1)})
     |> Enum.reduce({[], [], %{}}, fn obj, {acc, dacc, racc} ->
       {es, ds, verdict} =
-        if kind == :tcp,
-          do: tcproute(obj, gateways, rctx),
+        if kind in [:tcp, :tls],
+          do: tcproute(kind, obj, gateways, rctx),
           else: xroute(kind, obj, gateways, rctx)
 
       {acc ++ es, dacc ++ ds, Map.put(racc, key(obj), verdict)}
@@ -254,9 +268,19 @@ defmodule Envex.Providers.Kubernetes.Gateway do
           protocol == "TCP" ->
             tcp_port(l["port"])
 
+          protocol == "TLS" and get_in(l, ["tls", "mode"]) != "Passthrough" ->
+            {"UnsupportedValue", "TLS listeners are served in Passthrough mode only"}
+
+          # Passthrough on 443: next to envex's HTTPS sites.
+          protocol == "TLS" and l["port"] == 443 ->
+            :ok
+
+          protocol == "TLS" ->
+            tcp_port(l["port"])
+
           not Map.has_key?(@ports, protocol) ->
             {"UnsupportedProtocol",
-             "protocol #{protocol} is not supported (HTTP, HTTPS and TCP are)"}
+             "protocol #{protocol} is not supported (HTTP, HTTPS, TLS and TCP are)"}
 
           l["port"] != @ports[protocol] ->
             {"PortUnavailable",
@@ -324,7 +348,8 @@ defmodule Envex.Providers.Kubernetes.Gateway do
   defp tcp_port(port) do
     cond do
       not is_integer(port) or port < 1024 or port > 65_535 ->
-        {"PortUnavailable", "TCP listeners need a port from 1024 to 65535, not #{port}"}
+        {"PortUnavailable",
+         "TCP and TLS listeners need port 443 (TLS only) or a port from 1024 to 65535, not #{port}"}
 
       port in Envex.TcpPorts.reserved() ->
         {"PortUnavailable", "port #{port} is envex's own"}
@@ -499,22 +524,33 @@ defmodule Envex.Providers.Kubernetes.Gateway do
   end
 
   # `{entries, diagnostics, verdict}`: one TCP route per port the TCPRoute
-  # attaches to, to the backends of its (first) rule.
-  defp tcproute(tr, gateways, rctx) do
+  # (or TLSRoute) attaches to, to the backends of its (first) rule. A
+  # TLSRoute's route passes its hostnames through (`sni`); on 443 it has no
+  # port of its own (the HTTPS entrypoint's).
+  defp tcproute(kind, tr, gateways, rctx) do
     {ns, name} = key(tr)
-    where = "tcproute #{ns}/#{name}"
-    base = "tr-" <> route_base("#{ns}-#{name}")
-    {attached, parent_diags, parent_verdicts} = parents(tr, ns, gateways, [], where, "TCPRoute")
+    k = @kinds[kind]
+    where = "#{k.source} #{ns}/#{name}"
+    base = k.base <> route_base("#{ns}-#{name}")
+
+    route_hosts =
+      if kind == :tls,
+        do: Enum.map(get_in(tr, ["spec", "hostnames"]) || [], &String.downcase/1),
+        else: []
+
+    {attached, parent_diags, parent_verdicts} =
+      parents(tr, ns, gateways, route_hosts, where, k.kind)
+
     verdict = %{parents: parent_verdicts, resolved: :ok, invalid: []}
 
     if attached == [] do
       {[], parent_diags, verdict}
     else
-      {annotations, ann_diags} = annotations(tr, :tcp, rctx.prefix, where)
+      {annotations, ann_diags} = annotations(tr, kind, rctx.prefix, where)
       dctx = [workload: where, route: base]
 
       ctx = %{
-        kind: :tcp,
+        kind: kind,
         ns: ns,
         name: name,
         where: where,
@@ -544,20 +580,28 @@ defmodule Envex.Providers.Kubernetes.Gateway do
                 do: Map.new(backends, &{{&1.ns, &1.svc, &1.port}, &1.weight}),
                 else: nil
 
+            # Per port, the names served there (TLSRoutes).
+            ports =
+              attached
+              |> Enum.group_by(fn {l, _} -> l.port end, fn {_, hosts} -> hosts end)
+              |> Enum.map(fn {port, hs} ->
+                {port, hs |> List.flatten() |> Enum.uniq() |> Enum.sort()}
+              end)
+              |> Enum.sort()
+
             entries =
-              for port <- attached |> Enum.map(fn {l, _} -> l.port end) |> Enum.uniq(),
-                  b <- backends do
+              for {port, hosts} <- ports, b <- backends do
                 %{
                   kind: :tcp,
                   name: "#{base}-#{port}",
-                  origin: "TCPRoute #{ns}/#{name}",
+                  origin: "#{k.kind} #{ns}/#{name}",
                   created_at: created(tr),
                   namespace: b.ns,
                   service: b.svc,
                   port_ref: b.port,
                   source: "#{b.ns}/#{b.svc}",
                   weights: weights,
-                  options: Map.put(annotations, "port", Integer.to_string(port))
+                  options: stream_options(kind, annotations, port, hosts)
                 }
               end
 
@@ -582,6 +626,18 @@ defmodule Envex.Providers.Kubernetes.Gateway do
       {entries, parent_diags ++ ann_diags ++ extra_diags ++ diags, verdict}
     end
   end
+
+  # A TCP route's options: its port, or for a TLSRoute the names it passes
+  # through (on 443 without a port: the HTTPS entrypoint's).
+  defp stream_options(:tcp, annotations, port, _hosts),
+    do: Map.put(annotations, "port", Integer.to_string(port))
+
+  defp stream_options(:tls, annotations, 443, hosts),
+    do: Map.put(annotations, "sni", Enum.join(hosts, ","))
+
+  defp stream_options(:tls, annotations, port, hosts),
+    do:
+      Map.merge(annotations, %{"sni" => Enum.join(hosts, ","), "port" => Integer.to_string(port)})
 
   # `{[{listener, hosts}], diagnostics, [parent verdict]}`; a verdict is
   # `%{ref, accepted (:ok | {reason, message}), listeners: [{gw, name, hosts}]}`.
@@ -1182,7 +1238,8 @@ defmodule Envex.Providers.Kubernetes.Gateway do
 
   defp annotations(hr, kind, prefix, where) do
     owned = if kind == :grpc, do: ["protocol" | @owned], else: @owned
-    option? = if kind == :tcp, do: &(&1 in @tcp_options), else: &Envex.Labels.route_key?/1
+    stream? = kind in [:tcp, :tls]
+    option? = if stream?, do: &(&1 in @tcp_options), else: &Envex.Labels.route_key?/1
 
     (get_in(hr, ["metadata", "annotations"]) || %{})
     |> Enum.filter(fn {k, _} -> String.starts_with?(k, prefix) end)
@@ -1191,7 +1248,7 @@ defmodule Envex.Providers.Kubernetes.Gateway do
       key = String.replace_prefix(k, prefix, "")
 
       cond do
-        kind != :tcp and (key in owned or String.starts_with?(key, "match.")) ->
+        not stream? and (key in owned or String.starts_with?(key, "match.")) ->
           {opts,
            ds ++
              [
@@ -1211,9 +1268,9 @@ defmodule Envex.Providers.Kubernetes.Gateway do
              [
                Diagnostic.warning(
                  :k8s_annotation,
-                 if(kind == :tcp,
+                 if(stream?,
                    do:
-                     "annotation #{k} is not a TCPRoute option (#{Enum.join(@tcp_options, ", ")}); ignored",
+                     "annotation #{k} is not a #{@kinds[kind].kind} option (#{Enum.join(@tcp_options, ", ")}); ignored",
                    else: "annotation #{k} is not a route option; ignored"
                  ),
                  workload: where

@@ -291,6 +291,65 @@ defmodule Envex.Providers.Kubernetes.GatewayTest do
     assert Enum.any?(cd, &(&1.message =~ "set tcp.tr-shop-db-15432.ipallow"))
   end
 
+  test "a TLSRoute passes its hostnames through on a Passthrough TLS listener" do
+    passthrough = &Map.put(&1, "tls", %{"mode" => "Passthrough"})
+
+    gw =
+      gateway([
+        listener("https", "HTTPS", 443, from: %{"from" => "All"}),
+        passthrough.(
+          listener("tls", "TLS", 443, hostname: "*.example.com", from: %{"from" => "All"})
+        ),
+        passthrough.(listener("alt", "TLS", 9443, from: %{"from" => "All"})),
+        Map.put(listener("term", "TLS", 8443, from: %{"from" => "All"}), "tls", %{
+          "mode" => "Terminate"
+        })
+      ])
+
+    tl = %{
+      "metadata" => meta("shop", "mail"),
+      "spec" => %{
+        "parentRefs" => [%{"name" => "edge", "namespace" => "infra"}],
+        "hostnames" => ["Mail.example.com", "mail.other.org"],
+        "rules" => [%{"backendRefs" => [backend("web", 80)]}]
+      }
+    }
+
+    objs = objects([], gateways: [gw], tlsroutes: [tl])
+    a = Gateway.analyze(objs)
+
+    [https, tls, alt, term] = a.gateways[{"infra", "edge"}]
+    assert tls.kinds == ["TLSRoute"] and tls.attached == 1 and alt.attached == 1
+    assert https.attached == 0, "an HTTPS listener takes no TLSRoutes"
+
+    assert {"UnsupportedValue", "TLS listeners are served in Passthrough mode only"} =
+             term.accepted
+
+    assert [%{accepted: :ok}] = a.tlsroutes[{"shop", "mail"}].parents
+
+    {ws, _} = Mapper.workloads(objs)
+
+    %{snapshot: snap} =
+      Compiler.compile(ws,
+        edge_network: "k8s",
+        tcp_public: [{9443, 9443}],
+        entrypoints: [
+          %{name: "web", port: 8080},
+          %{name: "websecure", port: 8443, protocol: :https}
+        ]
+      )
+
+    routes = Map.new(snap.tcp_routes, &{&1.name, &1})
+
+    # On 443 (envex's HTTPS port inside the pod: 8443) only the names the
+    # listener's hostname allows; on 9443 every hostname of the route.
+    assert %{port: 8443, sni_hosts: ["mail.example.com"], public: false} =
+             routes["tcp-tl-shop-mail-443"]
+
+    # 9443 is published: without edge.ipallow it is held back.
+    refute Map.has_key?(routes, "tcp-tl-shop-mail-9443")
+  end
+
   test "weighted backendRefs share one route in proportion" do
     rules = [
       %{

@@ -3943,19 +3943,9 @@ msgstr ""
 msgid "From the Kubernetes GRPCRoute %{name}; change it in the cluster"
 msgstr ""
 
-#: lib/envex_web/live/settings_live.ex
-#, elixir-autogen, elixir-format
-msgid "%{gateways} Gateways use envex; %{httproutes} HTTPRoutes, %{grpcroutes} GRPCRoutes and %{tcproutes} TCPRoutes attach to them."
-msgstr ""
-
 #: lib/envex_web/live/routes_live.ex
 #, elixir-autogen, elixir-format
 msgid "From the Kubernetes TCPRoute %{name}; change it in the cluster"
-msgstr ""
-
-#: lib/envex_web/live/settings_live.ex
-#, elixir-autogen, elixir-format
-msgid "Gateway API: HTTPRoutes, GRPCRoutes and TCPRoutes attached to Gateways whose GatewayClass names the controller %{controller}. envex writes their status (kubectl describe httproute shows why one isn't served)."
 msgstr ""
 
 #: lib/envex_web/live/routes_live.ex
@@ -4042,4 +4032,19 @@ msgstr ""
 #: lib/envex_web/live/routes_live.ex
 #, elixir-autogen, elixir-format
 msgid "anyone"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{gateways} Gateways use envex; %{httproutes} HTTPRoutes, %{grpcroutes} GRPCRoutes, %{tcproutes} TCPRoutes and %{tlsroutes} TLSRoutes attach to them."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes TLSRoute %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Gateway API: HTTPRoutes, GRPCRoutes, TCPRoutes and TLSRoutes attached to Gateways whose GatewayClass names the controller %{controller}. envex writes their status (kubectl describe httproute shows why one isn't served)."
 msgstr ""

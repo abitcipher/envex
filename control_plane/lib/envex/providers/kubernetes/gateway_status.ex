@@ -34,7 +34,8 @@ defmodule Envex.Providers.Kubernetes.GatewayStatus do
       gateways(objects, analysis, addresses, now) ++
       xroutes(objects, :httproutes, analysis.routes, controller, now) ++
       xroutes(objects, :grpcroutes, Map.get(analysis, :grpcroutes, %{}), controller, now) ++
-      xroutes(objects, :tcproutes, Map.get(analysis, :tcproutes, %{}), controller, now)
+      xroutes(objects, :tcproutes, Map.get(analysis, :tcproutes, %{}), controller, now) ++
+      xroutes(objects, :tlsroutes, Map.get(analysis, :tlsroutes, %{}), controller, now)
   end
 
   # ── GatewayClasses ─────────────────────────────────────────────────────────

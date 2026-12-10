@@ -104,7 +104,7 @@ ok "Ingress status shows the address (ingressAddress)"
 # ── Gateway API ──
 # Installed while envex runs: it finds the CRDs within 30 s, no restart.
 pod=$(k -n "$NS" get pod -l app.kubernetes.io/name=envex -o jsonpath='{.items[0].metadata.uid}')
-# The experimental channel: it has TCPRoute (v1alpha2).
+# The experimental channel: it has TCPRoute (v1alpha2); TLSRoute is v1.
 k apply --server-side -f "https://github.com/kubernetes-sigs/gateway-api/releases/download/$GATEWAY_API/experimental-install.yaml" >/dev/null
 k wait --for=condition=Established crd/gateways.gateway.networking.k8s.io crd/httproutes.gateway.networking.k8s.io \
   crd/tcproutes.gateway.networking.k8s.io --timeout=60s >/dev/null
@@ -276,6 +276,70 @@ wait_for "TCPRoute never forwarded port 15432" tcp_ok
 [ "$(k -n "$NS" get gateway edge -o jsonpath='{.status.listeners[?(@.name=="pg")].supportedKinds[0].kind}')" = TCPRoute ] ||
   die "TCP listener: supportedKinds isn't TCPRoute"
 ok "TCPRoute → Envoy port 15432 → pod (published, edge.ipallow); status Accepted"
+
+# TLSRoute on a Passthrough TLS listener on 443: the app's own certificate
+# reaches the client (envex never decrypts), next to the HTTPS listener's.
+openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -nodes -days 2 \
+  -subj "/CN=pt.k8s.localhost" -addext "subjectAltName=DNS:pt.k8s.localhost" \
+  -keyout "$TMPD/pt-key.pem" -out "$TMPD/pt-cert.pem" 2>/dev/null
+k create secret tls pt-tls --cert="$TMPD/pt-cert.pem" --key="$TMPD/pt-key.pem" \
+  --dry-run=client -o yaml | k apply -f - >/dev/null
+k -n "$NS" patch gateway edge --type=json \
+  -p '[{"op":"add","path":"/spec/listeners/-","value":{"name":"tls","protocol":"TLS","port":443,"hostname":"*.k8s.localhost","tls":{"mode":"Passthrough"},"allowedRoutes":{"namespaces":{"from":"All"}}}}]' >/dev/null
+k apply -f - >/dev/null <<EOF
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: whoami-tls, namespace: default}
+spec:
+  selector: {matchLabels: {app: whoami-tls}}
+  template:
+    metadata: {labels: {app: whoami-tls}}
+    spec:
+      containers:
+        - name: whoami
+          image: traefik/whoami:v1.10
+          args: [--port, "8443", --cert, /certs/tls.crt, --key, /certs/tls.key]
+          ports: [{containerPort: 8443}]
+          volumeMounts: [{name: certs, mountPath: /certs, readOnly: true}]
+      volumes: [{name: certs, secret: {secretName: pt-tls}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: whoami-tls, namespace: default}
+spec:
+  selector: {app: whoami-tls}
+  ports: [{name: https, port: 443, targetPort: 8443}]
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: TLSRoute
+metadata: {name: pt, namespace: default}
+spec:
+  parentRefs: [{name: edge, namespace: $NS, sectionName: tls}]
+  hostnames: [pt.k8s.localhost]
+  rules: [{backendRefs: [{name: whoami-tls, port: 443}]}]
+EOF
+k rollout status deploy/whoami-tls --timeout=180s >/dev/null
+# Verified against the app's own certificate: only passthrough can show it.
+# A port-forward of its own per try: until envex adds the name, Envoy
+# closes the connection, and that ends kubectl's forward.
+pt_ok() {
+  k -n "$NS" port-forward svc/envex-edge 18444:443 >/dev/null 2>&1 &
+  local pf=$! ok=1
+  for _ in $(seq 10); do (: </dev/tcp/127.0.0.1/18444) 2>/dev/null && break; sleep 0.3; done
+  curl -sf -m 3 --cacert "$TMPD/pt-cert.pem" --resolve pt.k8s.localhost:18444:127.0.0.1 https://pt.k8s.localhost:18444/ |
+    grep -q '^Hostname:' && ok=0
+  kill "$pf" 2>/dev/null; wait "$pf" 2>/dev/null
+  return $ok
+}
+wait_for "TLSRoute never passed pt.k8s.localhost through to the app's certificate" pt_ok
+kill "$PF_PID" 2>/dev/null || true
+k -n "$NS" port-forward svc/envex-edge 18080:80 18443:443 >/dev/null 2>&1 &
+PF_PID=$!
+wait_for "TLS passthrough: the HTTPS listener's own site lost its certificate" https_ok
+[ "$(cond tlsroute pt '.status.parents[0].conditions' Accepted)" = True/Accepted ] || die "TLSRoute not Accepted"
+[ "$(k -n "$NS" get gateway edge -o jsonpath='{.status.listeners[?(@.name=="tls")].supportedKinds[0].kind}')" = TLSRoute ] ||
+  die "TLS listener: supportedKinds isn't TLSRoute"
+ok "TLSRoute → 443 passthrough → the app's own certificate, next to the HTTPS listener's; status Accepted"
 
 sa=system:serviceaccount:$NS:envex
 for verb in "create ingresses" "delete pods" "patch services" "create secrets"; do

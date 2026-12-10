@@ -30,7 +30,7 @@ rules:
   {{- end }}
   {{- if .Values.gatewayAPI.enabled }}
   - apiGroups: ["gateway.networking.k8s.io"]
-    resources: ["gatewayclasses", "gateways", "httproutes", "grpcroutes", "tcproutes", "referencegrants"]
+    resources: ["gatewayclasses", "gateways", "httproutes", "grpcroutes", "tcproutes", "tlsroutes", "referencegrants"]
     verbs: ["get", "list", "watch"]
   # For allowedRoutes namespace selectors.
   - apiGroups: [""]
@@ -38,7 +38,7 @@ rules:
     verbs: ["get", "list", "watch"]
   {{- if .Values.gatewayAPI.status }}
   - apiGroups: ["gateway.networking.k8s.io"]
-    resources: ["gatewayclasses/status", "gateways/status", "httproutes/status", "grpcroutes/status", "tcproutes/status"]
+    resources: ["gatewayclasses/status", "gateways/status", "httproutes/status", "grpcroutes/status", "tcproutes/status", "tlsroutes/status"]
     verbs: ["patch"]
   {{- end }}
   {{- end }}

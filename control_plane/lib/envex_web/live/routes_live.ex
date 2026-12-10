@@ -462,6 +462,9 @@ defmodule EnvexWeb.RoutesLive do
   defp kubernetes_title("GRPCRoute " <> name),
     do: gettext("From the Kubernetes GRPCRoute %{name}; change it in the cluster", name: name)
 
+  defp kubernetes_title("TLSRoute " <> name),
+    do: gettext("From the Kubernetes TLSRoute %{name}; change it in the cluster", name: name)
+
   defp kubernetes_title("TCPRoute " <> name),
     do: gettext("From the Kubernetes TCPRoute %{name}; change it in the cluster", name: name)
 

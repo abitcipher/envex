@@ -225,6 +225,43 @@ spec:
 * Two TCPRoutes on one port: the older one is served, the other is held
   back with a diagnostic (Overview).
 
+### TLSRoutes
+
+TLSRoute is in the standard channel from Gateway API v1.5 (`v1`). A
+TLSRoute attached to a `TLS` listener in `Passthrough` mode forwards TLS
+connections for its hostnames **without decrypting them**: the app holds
+the certificate (a mail server, a database with TLS, client certificates).
+
+```yaml
+# The Gateway's listener: on 443 it sits next to the HTTPS listener.
+- name: tls
+  protocol: TLS
+  port: 443
+  hostname: "*.example.com"          # optional: limits the names
+  tls: {mode: Passthrough}
+  allowedRoutes: {namespaces: {from: All}}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: TLSRoute
+metadata: {name: mail, namespace: shop}
+spec:
+  parentRefs: [{name: edge, namespace: envex, sectionName: tls}]
+  hostnames: [mail.example.com]
+  rules: [{backendRefs: [{name: mail, port: 993}]}]
+```
+
+* **Port 443** needs nothing new: names are picked by SNI next to the
+  HTTPS sites. Another port follows the TCP listener rules (1024-65535,
+  `tcp.ports` to publish it, `edge.ipallow` required there).
+* The names served are the route's hostnames that match the listener's
+  `hostname`. A name an HTTPS listener (or an Ingress with TLS) already
+  serves with a certificate is never passed through: that route is held
+  back with a diagnostic, as is a name another TLSRoute took first.
+* `Terminate` mode on a `TLS` listener isn't supported (the listener is
+  reported `UnsupportedValue`); use an HTTPS listener for that.
+* Backends, weights, ReferenceGrants (naming `TLSRoute`) and annotations
+  as for TCPRoutes.
+
 ### Certificates and status
 
 * **Certificates:** an HTTPS listener's first `certificateRefs` Secret
@@ -304,6 +341,6 @@ images.
 
 ## Not yet
 
-* Gateway API: TLS passthrough (TLSRoute), UDPRoute, RequestMirror.
+* Gateway API: UDPRoute, RequestMirror (Phase 17, in progress).
 * More than one envex replica: the data volume is ReadWriteOnce, so the
   chart runs one pod (`Recreate` on upgrades).

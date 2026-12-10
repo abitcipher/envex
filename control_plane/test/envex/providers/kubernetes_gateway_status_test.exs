@@ -403,4 +403,21 @@ defmodule Envex.Providers.Kubernetes.GatewayStatusTest do
     assert [%{"supportedKinds" => [%{"kind" => "TCPRoute"}], "attachedRoutes" => 1}] =
              gw["status"]["listeners"]
   end
+
+  test "TLSRoutes get status through the v1 API" do
+    tls = listener("tls", "TLS", 443) |> Map.put("tls", %{"mode" => "Passthrough"})
+    tl = route("mail") |> put_in(["spec", "hostnames"], ["mail.example.com"])
+    ps = patches(objects([gateway([tls])], [], tlsroutes: [tl]))
+
+    assert [%{"conditions" => conds}] =
+             ps["/apis/gateway.networking.k8s.io/v1/namespaces/shop/tlsroutes/mail/status"][
+               "status"
+             ]["parents"]
+
+    assert cond_of(conds, "Accepted")["status"] == "True"
+    gw = ps["/apis/gateway.networking.k8s.io/v1/namespaces/infra/gateways/edge/status"]
+
+    assert [%{"supportedKinds" => [%{"kind" => "TLSRoute"}], "attachedRoutes" => 1}] =
+             gw["status"]["listeners"]
+  end
 end
