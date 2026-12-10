@@ -19,7 +19,8 @@ env:
 jobs:
   build:
     strategy:
-      fail-fast: true
+      # One failure must not cancel the other builds.
+      fail-fast: false
       matrix:
         platform: [linux/amd64, linux/arm64]
         image:
@@ -39,7 +40,26 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      # The first push of a new package can be refused when the other
+      # platform's build creates it at the same moment: retry once.
       - id: build
+        continue-on-error: true
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.image.context }}
+          file: ${{ matrix.image.file }}
+          platforms: ${{ matrix.platform }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.licenses=MIT
+          outputs: type=image,name=${{ env.REGISTRY }}/${{ matrix.image.name }},push-by-digest=true,name-canonical=true,push=true
+          cache-from: type=gha,scope=${{ matrix.image.name }}-${{ matrix.platform }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image.name }}-${{ matrix.platform }}
+      - if: steps.build.outcome == 'failure'
+        run: sleep 30
+      - id: retry
+        if: steps.build.outcome == 'failure'
         uses: docker/build-push-action@v6
         with:
           context: ${{ matrix.image.context }}
@@ -55,7 +75,7 @@ jobs:
       - name: Keep the digest
         run: |
           mkdir -p /tmp/digests
-          echo "${{ steps.build.outputs.digest }}" > "/tmp/digests/${{ matrix.image.name }}-${{ strategy.job-index }}"
+          echo "${{ steps.build.outputs.digest || steps.retry.outputs.digest }}" > "/tmp/digests/${{ matrix.image.name }}-${{ strategy.job-index }}"
       - uses: actions/upload-artifact@v4
         with:
           name: digest-${{ matrix.image.name }}-${{ strategy.job-index }}
