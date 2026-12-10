@@ -81,7 +81,7 @@ ok "forward auth: login redirect with cookies, method/URI forwarded, user header
 docker run -d --name envex-e2e-si --network envex_edge -l edge.enable=true -l "edge.host=si.$DOMAIN" -l edge.port=80 \
   -l edge.signin=envex traefik/whoami >/dev/null
 # The last line that is not a log line: the rpc's logs reach stdout too.
-rpc() { "${DC[@]}" exec -T control_plane bin/envex rpc "$1" 2>/dev/null | grep -vE '^[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3} \[' | tail -1; }
+rpc() { "${DC[@]}" exec -T control_plane bin/envex rpc "$1" 2>/dev/null | grep -vE '^[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3} \[' | grep -v '^$' | tail -1; }
 if [[ $(rpc 'IO.write Envex.Auth.enabled?()') == true ]]; then
   wait_for "si.$DOMAIN" 302 15 >/dev/null || fail "envex sign-in: no redirect to the console login"
   loc=$(curl -s -D - -o /dev/null -H "Host: si.$DOMAIN" "http://127.0.0.1/p?x=1" | tr -d '\r' | grep -i '^location:')
