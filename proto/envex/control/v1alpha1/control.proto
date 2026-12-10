@@ -100,6 +100,13 @@ message RemoteServer {
 // the bytes to `service`. Reachable from containers on the edge network as
 // envoy:<port>; from outside only if the host publishes the port (`public`,
 // ENVEX_TCP_PORTS), which needs an allow-list.
+//
+// With `sni_hosts` the route is TLS passthrough: only TLS connections whose
+// SNI is one of these names (wildcards `*.example.com` allowed) are
+// forwarded, still encrypted. Several such routes may share a port, and a
+// route on an HTTPS entrypoint's port sits next to its certificates (a name
+// is either served with a certificate or passed through, never both). At
+// most one route per port has no `sni_hosts`, and never on an entrypoint.
 message TcpRoute {
   string name = 1; // stable, unique
   uint32 port = 2;
@@ -108,6 +115,7 @@ message TcpRoute {
   bool public = 5;
   Origin origin = 6;
   repeated string servers = 7; // empty = all servers
+  repeated string sni_hosts = 8; // TLS passthrough by SNI; empty = every connection
 }
 
 enum EntrypointProtocol {

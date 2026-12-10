@@ -381,7 +381,7 @@ defmodule EnvexWeb.RoutesLive do
         title={gettext("TCP routes")}
         subtitle={
           gettext(
-            "Ports Envoy forwards as plain TCP (databases and the like). Internal ones are reached from containers as envoy:<port>; public ones are published on this server (ENVEX_TCP_PORTS) and only answer allowed clients."
+            "Ports Envoy forwards as plain TCP (databases and the like). Internal ones are reached from containers as envoy:<port>; public ones are published on this server (ENVEX_TCP_PORTS) and only answer allowed clients. TLS passthrough routes are chosen by the name the client asks for and stay encrypted up to the app; on the HTTPS port they sit next to envex's own sites."
           )
         }
         class="mt-4"
@@ -399,9 +399,27 @@ defmodule EnvexWeb.RoutesLive do
             </thead>
             <tbody>
               <tr :for={t <- @tcp} id={t.id} class="border-t border-base-300 align-top">
-                <td class="py-1.5 pe-3 font-mono tabular-nums">{t.port}</td>
+                <td class="py-1.5 pe-3 font-mono tabular-nums">
+                  {t.port}
+                  <span :if={t.https} class="block font-sans text-xs text-base-content/60">
+                    {gettext("HTTPS port")}
+                  </span>
+                </td>
                 <td class="py-1.5 pe-3 font-mono text-[13px]">
                   {t.name}
+                  <span
+                    :if={t.sni_hosts != []}
+                    id={"sni-" <> t.id}
+                    class="block text-xs text-base-content/70"
+                    title={
+                      gettext(
+                        "TLS passthrough: only connections asking for these names, still encrypted"
+                      )
+                    }
+                  >
+                    <.icon name="hero-lock-closed-mini" class="size-3" />
+                    {Enum.join(t.sni_hosts, ", ")}
+                  </span>
                   <.pill :if={t.kubernetes} id={"k8s-" <> t.id} title={kubernetes_title(t.kubernetes)}>
                     <.icon name="hero-cube-mini" class="size-3" /> {t.kubernetes}
                   </.pill>
@@ -413,6 +431,7 @@ defmodule EnvexWeb.RoutesLive do
                 <td class="py-1.5 pe-3 font-mono text-[13px]">
                   {cond do
                     t.ip_allow != [] -> Enum.join(t.ip_allow, ", ")
+                    t.https -> gettext("anyone")
                     t.kubernetes -> gettext("anyone in the cluster")
                     true -> gettext("anyone on envex_edge")
                   end}

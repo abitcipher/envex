@@ -457,9 +457,38 @@ block. Other keys: `network`, `backend.tls`, `backend.tls.servername`,
   changes. A TCP route on one of these ports is public and **must** have
   `ipallow`, or it stays off. Note that ports published by Docker bypass
   `ufw`: the allow-list is what protects them.
-- A port is used by one TCP route only; envex's own ports (80, 443, 8080,
-  8443, 9901, 4000, 18000, 18001) can't be used. The Routes page lists TCP
-  routes with their reach (public or internal) and allowed clients.
+- A port is used by one TCP route only, unless the routes pass TLS through
+  by name (below); envex's own ports (80, 443, 8080, 8443, 9901, 4000,
+  18000, 18001) can't be used. The Routes page lists TCP routes with their
+  reach (public or internal) and allowed clients.
+
+### TLS passthrough (by SNI)
+
+For an app that must hold its own certificate (a mail server, a database
+with TLS, an app checking client certificates), Envoy can forward TLS
+connections **without decrypting them**, chosen by the name the client asks
+for (SNI):
+
+```yaml
+labels:
+  edge.enable: "true"
+  edge.tcp.mail.sni: "mail.example.com,*.mail.example.com"
+  edge.tcp.mail.target_port: "443"
+```
+
+- **Without `port`** the route sits on envex's HTTPS port (443), next to
+  envex's own HTTPS sites: nothing new to publish or open. Connections for
+  `mail.example.com` go to the app still encrypted; every other name is
+  served by envex as before.
+- A name is either served by envex (`edge.tls=true` on some route) or
+  passed through, never both: the passthrough route is held back.
+- **With `port`** routes on that port share it, one name each (plus at
+  most one route without `sni` for every other connection). On a published
+  port (`ENVEX_TCP_PORTS`) `ipallow` is still required.
+- Route files take `sni:` the same way (then `port:` is optional); in the
+  Connector it is the TCP port block's **TLS passthrough for** field.
+- The app sees Envoy's address, not the client's, and envex has no access
+  log of these connections (it never sees the requests).
 
 ## Resolution rules (deterministic)
 

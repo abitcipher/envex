@@ -23,8 +23,10 @@ defmodule Envex.Connector.Graph do
     * `external`  `backend` (`[http://]host:port` or `https://host[:port]`)
     * `redirect`  `url` (where to send the client), `code` (301/302/307/308)
     * `middleware` `lua` (defines on_request / on_response), `fail_open`
-    * `tcp`       `port` (Envoy listens), `ipallow` (list): a TCP route to the
-                  containers / external servers it is wired to
+    * `tcp`       `port` (Envoy listens), `ipallow` (list), `sni` (list: TLS
+                  passthrough for these names; without a port on the HTTPS
+                  port): a TCP route to the containers / external servers it
+                  is wired to
 
   Wiring: a route starts at each domain → path pair (a domain wired past
   any path means path `/`), runs through policy/auth blocks in order, and
@@ -421,6 +423,7 @@ defmodule Envex.Connector.Graph do
         %{}
         |> put("port", str(d["port"]))
         |> put("ipallow", join(d["ipallow"]))
+        |> put("sni", servers(d["sni"]))
         |> put("servers", servers(d["servers"]))
         |> put("target_port", target_port && Integer.to_string(target_port))
 
@@ -516,9 +519,11 @@ defmodule Envex.Connector.Graph do
           else: []
 
       "tcp" ->
-        if int(d["port"]) in 1..65_535,
-          do: [],
-          else: [problem(id, "enter the port Envoy listens on")]
+        cond do
+          int(d["port"]) in 1..65_535 -> []
+          str(d["port"]) == nil and servers(d["sni"]) != nil -> []
+          true -> [problem(id, "enter the port Envoy listens on, or names to pass through")]
+        end
 
       "middleware" ->
         lua = String.trim(to_string(d["lua"] || ""))
@@ -590,7 +595,13 @@ defmodule Envex.Connector.Graph do
 
   defp servers(_), do: nil
 
-  defp join(l) when is_list(l), do: Enum.join(l, ",")
+  defp join(l) when is_list(l) do
+    case l |> Enum.map(&String.trim(to_string(&1))) |> Enum.reject(&(&1 == "")) do
+      [] -> nil
+      parts -> Enum.join(parts, ",")
+    end
+  end
+
   defp join(s), do: str(s)
 
   defp str(nil), do: nil

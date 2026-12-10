@@ -319,6 +319,7 @@ testable before any Elixir exists.
 | **14** | **Kubernetes**: provider reading Ingresses, Services and EndpointSlices (14.1 ✅) · Ingress details: default backend, host-less rules, Prefix paths, TLS Secrets, status (14.2 ✅) · Helm chart, read-only RBAC, kind e2e (14.3 ✅) · console (14.4 ✅) · guide docs/KUBERNETES.md (14.5 ✅; the k3s live test was skipped, the kind e2e covers the chart) — PHASE 14 COMPLETE. See "Phase 14" below | An Ingress with `ingressClassName: envex` is routed to its pods with the same `edge.*` options as a container. |
 | **15** ✅ | **Gateway API**: header, query and method matches for every route (15.1 ✅) · HTTPRoutes of envex's Gateways, filters, weights, ReferenceGrants (15.2 ✅) · status writes and listener certificates (15.3 ✅) · Helm RBAC, GatewayClass, kind e2e (15.4 ✅) · console and docs (15.5 ✅) — PHASE 15 COMPLETE. See "Phase 15" below | An HTTPRoute attached to an envex Gateway is served with its matches and filters, and `kubectl describe` shows why one isn't. |
 | **16** ✅ | **Gateway API, part 2**: CRDs installed or removed while envex runs (16.1 ✅) · GRPCRoute (16.2 ✅) · TCPRoute (16.3 ✅) · header, query and method matches in the Connector (16.4 ✅) · chart, kind e2e, console and docs (16.5 ✅). See "Phase 16" below | A GRPCRoute or TCPRoute attached to an envex Gateway is served; CRDs installed later are picked up without a restart. |
+| **17** | **Edge protocols**: TLS passthrough by SNI (17.1 ✅) · TLSRoute (17.2) · UDP routes and UDPRoute (17.3) · request mirroring and RequestMirror (17.4) · chart, kind e2e and docs (17.5). See "Phase 17" below | An app holding its own certificate is reached on 443 next to envex's sites; UDP services and mirrored traffic work from labels, route files, the Connector and Kubernetes. |
 
 ---
 
@@ -427,6 +428,33 @@ Steps:
    matching stopped containers, the last 200 log lines (read proxy). Every
    action is on the timeline. Phase 9 is complete; Phase 10 next (the user
    marked both as very important).
+
+### Phase 17: edge protocols (2026-12-10)
+
+The user's choice after Phase 16: TLS passthrough (and TLSRoute), UDP
+(and UDPRoute), request mirroring. Several envex replicas in Kubernetes was
+explained and left for later (it matters only for multi-node production
+clusters).
+
+1. ✅ **TLS passthrough.** `TcpRoute.sni_hosts`: a route with names is
+   matched by SNI (tls_inspector) and forwarded still encrypted. Routes
+   with names share a port (one listener, a filter chain each, plus at
+   most one catch-all); on an HTTPS entrypoint's port they join its
+   listener next to the certificates' chains, so 443 serves both and
+   nothing new is published. xds_server rejects a name that is both a
+   certificate's and passed through there, a name twice on a port, and a
+   name-less route on an HTTPS port; the compiler holds such routes back
+   first (with `tls_hosts`, the names envex terminates). Labels
+   `edge.tcp.<name>.sni` (port optional), route files `sni:`, the
+   Connector's TCP block "TLS passthrough for"; the Routes page shows the
+   names and "HTTPS port".
+2. **TLSRoute** (v1alpha2/v1alpha3): `TLS` listeners in Passthrough mode,
+   hostnames → `sni_hosts`, status.
+3. **UDP**: `UdpRoute` in the IR, Envoy's UDP proxy, labels, route files,
+   the Connector, `ENVEX_UDP_PORTS`, UDPRoute.
+4. **Request mirroring**: `edge.mirror`, HTTPRoute `RequestMirror`, the
+   Connector's Service block.
+5. **Chart, kind e2e and docs.**
 
 ### Phase 16: Gateway API, part 2 (2026-12-10)
 

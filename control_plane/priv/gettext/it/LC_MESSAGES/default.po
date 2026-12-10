@@ -1262,11 +1262,6 @@ msgstr "Porta all'interno del container Envoy."
 msgid "Port inside the Envoy container; opened once the first certificate exists."
 msgstr "Porta all'interno del container Envoy; aperta non appena esiste il primo certificato."
 
-#: lib/envex_web/live/routes_live.ex
-#, elixir-autogen, elixir-format
-msgid "Ports Envoy forwards as plain TCP (databases and the like). Internal ones are reached from containers as envoy:<port>; public ones are published on this server (ENVEX_TCP_PORTS) and only answer allowed clients."
-msgstr "Porte che Envoy inoltra come TCP semplice (database e simili). Quelle interne si raggiungono dai container come envoy:<port>; quelle pubbliche sono pubblicate su questo server (ENVEX_TCP_PORTS) e rispondono solo ai client consentiti."
-
 #: lib/envex_web/live/tester_live.ex
 #, elixir-autogen, elixir-format
 msgid "Predicted match"
@@ -4025,4 +4020,40 @@ msgstr ""
 #: lib/envex_web/island_strings.ex
 #, elixir-autogen, elixir-format
 msgid "any method"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS port"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Host names (comma-separated, *.example.com allowed). Only TLS connections asking for these names are forwarded, still encrypted: the app holds the certificate. Leave the port empty to use the HTTPS port (443), next to envex's own sites; a name envex already serves over HTTPS can't be passed through."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Ports Envoy forwards as plain TCP (databases and the like). Internal ones are reached from containers as envoy:<port>; public ones are published on this server (ENVEX_TCP_PORTS) and only answer allowed clients. TLS passthrough routes are chosen by the name the client asks for and stay encrypted up to the app; on the HTTPS port they sit next to envex's own sites."
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Public on the HTTPS port: connections asking for these names go to the app still encrypted."
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "TLS passthrough for"
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "TLS passthrough: only connections asking for these names, still encrypted"
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "anyone"
 msgstr ""

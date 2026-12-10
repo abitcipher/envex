@@ -647,5 +647,60 @@ defmodule Envex.CompilerPolicyTest do
       refute Enum.any?(r.diagnostics, &(&1.code == :no_routes))
       assert [%{port: 5433}] = r.snapshot.tcp_routes
     end
+
+    test "TLS passthrough: by SNI on the HTTPS port, shared ports, never a name envex serves" do
+      opts = [
+        tcp_public: [{9443, 9443}],
+        entrypoints: [
+          %{name: "web", port: 8080},
+          %{name: "websecure", port: 8443, protocol: :https}
+        ]
+      ]
+
+      ws = [
+        w("shop", %{"edge.host" => "shop.test", "edge.tls" => "true"}, ip: "10.0.0.1"),
+        w("mail", %{"edge.tcp.mail.sni" => "Mail.test, *.mail.test"},
+          ip: "10.0.0.2",
+          at: ~U[2025-01-01 00:00:00Z]
+        ),
+        w(
+          "pg",
+          %{
+            "edge.tcp.pg.sni" => "db.test",
+            "edge.tcp.pg.port" => "9443",
+            "edge.tcp.pg.ipallow" => "10.0.0.0/8"
+          },
+          ip: "10.0.0.3"
+        ),
+        w("pg2", %{"edge.tcp.pg.sni" => "db2.test", "edge.tcp.pg.port" => "9443"},
+          ip: "10.0.0.4"
+        ),
+        w("clash", %{"edge.tcp.c.sni" => "mail.test"}, ip: "10.0.0.5"),
+        w("shop-raw", %{"edge.tcp.s.sni" => "shop.test"}, ip: "10.0.0.6"),
+        w("bare", %{"edge.tcp.b.port" => "8443"}, ip: "10.0.0.7"),
+        w("star", %{"edge.tcp.st.sni" => "*"}, ip: "10.0.0.8")
+      ]
+
+      r = Compiler.compile(ws, opts)
+      routes = Map.new(r.snapshot.tcp_routes, &{&1.name, &1})
+
+      assert %{port: 8443, public: false, sni_hosts: ["*.mail.test", "mail.test"]} =
+               routes["mail-tcp-mail"]
+
+      assert %{port: 9443, public: true, sni_hosts: ["db.test"]} = routes["pg-tcp-pg"]
+      assert map_size(routes) == 2
+
+      msgs = Map.new(r.diagnostics, &{&1.workload, &1.message})
+      assert msgs["pg2"] =~ "is published (ENVEX_TCP_PORTS): set tcp.pg.ipallow"
+      assert msgs["clash"] =~ "mail.test is already passed through on port 8443"
+      assert msgs["shop-raw"] =~ "shop.test is served over HTTPS by envex"
+      assert msgs["bare"] =~ "port 8443 is envex's HTTPS port: set tcp.b.sni"
+      assert msgs["star"] =~ "is not a host name"
+
+      no_https = Compiler.compile([w("mail", %{"edge.tcp.mail.sni" => "mail.test"})])
+      assert [] = no_https.snapshot.tcp_routes
+      assert [%{message: msg}] = Enum.filter(no_https.diagnostics, &(&1.workload == "mail"))
+      assert msg =~ "needs the HTTPS entrypoint"
+    end
   end
 end

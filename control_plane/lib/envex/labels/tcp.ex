@@ -9,6 +9,13 @@ defmodule Envex.Labels.Tcp do
       edge.tcp.mysql.backend.tls: "true"   # + .servername / .insecure, as for HTTP
       edge.tcp.mysql.servers: "main"       # which servers listen (default: all)
       edge.tcp.mysql.weight: "2"           # this replica's share (1-128, default 1)
+      edge.tcp.mail.sni: "mail.example.com" # TLS passthrough for these names
+
+  With `sni` (host names, comma-separated, `*.example.com` allowed) only
+  TLS connections asking for those names are forwarded, still encrypted:
+  the app holds the certificate. Without `port` such a route sits on the
+  HTTPS entrypoint (443) next to envex's own HTTPS sites; with one, routes
+  on that port share it by name.
 
   Route files and the Connector produce the same labels. Pure.
   """
@@ -28,12 +35,13 @@ defmodule Envex.Labels.Tcp do
       backend_tls: false,
       backend_tls_servername: nil,
       backend_tls_insecure: false,
-      servers: []
+      servers: [],
+      sni: []
     ]
   end
 
   @keys ~w(port target_port ipallow network backend.tls backend.tls.servername backend.tls.insecure servers
-            weight)
+            weight sni)
   @name ~r/^[a-z0-9][a-z0-9-]{0,40}$/
 
   def keys, do: @keys
@@ -83,13 +91,14 @@ defmodule Envex.Labels.Tcp do
 
     results = [
       check(Regex.match?(@name, name), "tcp route names are lowercase letters, digits and -"),
-      req_port(kv["port"], "port"),
+      if(kv["sni"], do: opt_port(kv["port"], "port"), else: req_port(kv["port"], "port")),
       opt_port(kv["target_port"], "target_port"),
       ipallow(kv["ipallow"]),
       opt_bool(kv["backend.tls"], "backend.tls"),
       opt_bool(kv["backend.tls.insecure"], "backend.tls.insecure"),
       if(kv["servers"], do: Envex.Labels.server_names(kv["servers"]), else: {:ok, []}),
-      weight(kv["weight"])
+      weight(kv["weight"]),
+      sni(kv["sni"])
     ]
 
     case for({:error, msg} <- results, do: msg) do
@@ -102,7 +111,8 @@ defmodule Envex.Labels.Tcp do
           {:ok, tls},
           {:ok, insecure},
           {:ok, servers},
-          {:ok, weight}
+          {:ok, weight},
+          {:ok, sni}
         ] = results
 
         servername =
@@ -132,7 +142,8 @@ defmodule Envex.Labels.Tcp do
                backend_tls_servername: servername,
                backend_tls_insecure: insecure,
                servers: servers,
-               weight: weight
+               weight: weight,
+               sni: sni
              }}
         end
 
@@ -163,6 +174,36 @@ defmodule Envex.Labels.Tcp do
       {w, ""} when w in 1..128 -> {:ok, w}
       _ -> {:error, "weight must be an integer 1-128"}
     end
+  end
+
+  defp sni(nil), do: {:ok, []}
+
+  defp sni(v) do
+    names =
+      v
+      |> String.split([",", " "], trim: true)
+      |> Enum.map(&(&1 |> String.trim() |> String.downcase()))
+      |> Enum.uniq()
+
+    cond do
+      names == [] ->
+        {:error, "sni needs at least one host name"}
+
+      bad = Enum.find(names, &(not host?(&1))) ->
+        {:error,
+         "sni: #{inspect(bad)} is not a host name (*.example.com is allowed, * alone isn't)"}
+
+      true ->
+        {:ok, Enum.sort(names)}
+    end
+  end
+
+  @label ~r/\A[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\z/
+  defp host?(name) do
+    bare = String.replace_prefix(name, "*.", "")
+
+    byte_size(bare) in 1..253 and
+      bare |> String.split(".") |> Enum.all?(&Regex.match?(@label, &1))
   end
 
   defp opt_bool(nil, _), do: {:ok, false}

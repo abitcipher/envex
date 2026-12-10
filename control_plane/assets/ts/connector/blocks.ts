@@ -107,7 +107,13 @@ export function summary(type: BlockType, d: Record<string, any>): string {
       return "Lua · " + t("lines: %{n}", { n: lines }) + (d.fail_open ? " · " + t("fail open") : "")
     }
     case "tcp":
-      return d.port ? t("port %{port}", { port: d.port }) + ((d.ipallow ?? []).length ? " · " + t("allowed: %{n}", { n: (d.ipallow ?? []).length }) : "") : t("enter a port")
+    {
+      const sni = (Array.isArray(d.sni) ? d.sni : []).filter(Boolean) as string[]
+      const where = d.port ? t("port %{port}", { port: d.port }) : sni.length ? t("HTTPS port") : null
+      if (!where) return t("enter a port")
+      return where + (sni.length ? " · 🔒 " + sni.join(", ") : "") +
+        ((d.ipallow ?? []).length ? " · " + t("allowed: %{n}", { n: (d.ipallow ?? []).length }) : "")
+    }
     case "redirect":
       return d.url ? `${d.code ?? "308"} → ${d.url}` : t("enter where to send visitors")
   }

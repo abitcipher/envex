@@ -96,7 +96,10 @@ defmodule Envex.Compiler do
       apply_tls(routes, tls_specs, certs, Keyword.get(opts, :acme, false))
 
     {tcp_services, tcp_routes, tcp_diags} =
-      Envex.Compiler.Tcp.compile(workloads, Keyword.put(opts, :entrypoints, entrypoints))
+      Envex.Compiler.Tcp.compile(
+        workloads,
+        opts |> Keyword.put(:entrypoints, entrypoints) |> Keyword.put(:tls_hosts, tls_hosts)
+      )
 
     snapshot = %IR.Snapshot{
       generation: 0,

@@ -247,14 +247,19 @@ defmodule Envex.Console do
     s = snapshot(state)
     services = Map.new(s.services, &{&1.name, &1})
 
-    for t <- Enum.sort_by(s.tcp_routes, & &1.port) do
+    https = for e <- s.entrypoints, e.protocol == :ENTRYPOINT_PROTOCOL_HTTPS, do: e.port
+
+    for t <- Enum.sort_by(s.tcp_routes, &{&1.port, &1.sni_hosts}) do
       eps = (services[t.service] && services[t.service].endpoints) || []
 
       %{
         id: "tcp-" <> dom_id(t.name),
         name: t.name,
         port: t.port,
-        public: t.public,
+        # TLS passthrough on envex's HTTPS port: public like its sites.
+        https: t.port in https,
+        public: t.public or t.port in https,
+        sni_hosts: t.sni_hosts,
         ip_allow: t.ip_allow,
         # "TCPRoute ns/name" for a TCPRoute's.
         kubernetes:

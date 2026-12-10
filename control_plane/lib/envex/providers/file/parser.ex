@@ -188,7 +188,7 @@ defmodule Envex.Providers.File.Parser do
 
   # A TCP route: the same keys as edge.tcp.<name>.* labels, plus backends:
   # or container: (Envex.Labels.Tcp). `kind: :tcp` routes make tcp labels.
-  @tcp_keys ~w(port target_port ipallow network backend.tls backend.tls.servername backend.tls.insecure)
+  @tcp_keys ~w(port target_port ipallow network backend.tls backend.tls.servername backend.tls.insecure sni)
 
   defp tcp_route(name, body, file) do
     {backends, body} = Map.pop(body, "backends")
@@ -216,9 +216,9 @@ defmodule Envex.Providers.File.Parser do
 
     case Map.keys(options) -- allowed do
       [] ->
-        if Map.has_key?(options, "port"),
+        if Map.has_key?(options, "port") or Map.has_key?(options, "sni"),
           do: :ok,
-          else: {:error, ["port: required (the port Envoy listens on)"]}
+          else: {:error, ["port: required (the port Envoy listens on), unless sni is set"]}
 
       ks ->
         {:error, Enum.map(ks, &"#{&1}: not a tcp option (use #{Enum.join(allowed, ", ")})")}

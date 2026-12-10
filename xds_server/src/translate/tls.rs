@@ -10,10 +10,7 @@
 use envoy_types::pb::envoy::config::core::v3::{
     DataSource, TransportSocket, data_source, transport_socket,
 };
-use envoy_types::pb::envoy::config::listener::v3::{
-    FilterChain, FilterChainMatch, Listener, ListenerFilter, listener_filter,
-};
-use envoy_types::pb::envoy::extensions::filters::listener::tls_inspector::v3::TlsInspector;
+use envoy_types::pb::envoy::config::listener::v3::{FilterChain, FilterChainMatch, Listener};
 use envoy_types::pb::envoy::extensions::transport_sockets::tls::v3::{
     CommonTlsContext, DownstreamTlsContext, SdsSecretConfig, Secret, TlsCertificate, secret,
 };
@@ -21,6 +18,7 @@ use envoy_types::util::pack_any;
 
 use super::ads_source;
 use super::listener::{bind_address, hcm_filter};
+use super::tcp;
 use crate::ir;
 
 pub fn secret(c: &ir::Certificate) -> Secret {
@@ -55,18 +53,23 @@ fn file(path: String) -> DataSource {
     })
 }
 
-pub fn https_listener(ep: &ir::Entrypoint, certs: &[ir::Certificate]) -> Listener {
+/// The HTTPS listener: a filter chain per certificate (TLS ends here), and
+/// one per TLS passthrough route on this port (bytes go on encrypted).
+pub fn https_listener(
+    ep: &ir::Entrypoint,
+    certs: &[ir::Certificate],
+    passthrough: &[&ir::TcpRoute],
+) -> Listener {
+    let mut chains: Vec<FilterChain> = certs.iter().map(|c| filter_chain(ep, c)).collect();
+    let mut pass: Vec<FilterChain> = passthrough.iter().map(|t| tcp::filter_chain(t)).collect();
+    pass.sort_by(|a, b| a.name.cmp(&b.name));
+    chains.extend(pass);
     msg!(Listener {
         name: ep.name.clone(),
         address: Some(bind_address(ep)),
         // Reads the SNI from the ClientHello so a filter chain can be chosen.
-        listener_filters: vec![msg!(ListenerFilter {
-            name: "envoy.filters.listener.tls_inspector".into(),
-            config_type: Some(listener_filter::ConfigType::TypedConfig(pack_any(
-                TlsInspector::default()
-            ))),
-        })],
-        filter_chains: certs.iter().map(|c| filter_chain(ep, c)).collect(),
+        listener_filters: vec![tcp::tls_inspector()],
+        filter_chains: chains,
     })
 }
 

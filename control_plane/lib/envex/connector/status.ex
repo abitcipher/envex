@@ -101,7 +101,11 @@ defmodule Envex.Connector.Status do
               _ -> nil
             end)
 
-        {to_string(id), %{public: port != nil and Envex.TcpPorts.member?(published, port)}}
+        # Passthrough names without a port: on envex's HTTPS port (443).
+        https = port == nil and sni?(d["sni"])
+
+        {to_string(id),
+         %{public: port != nil and Envex.TcpPorts.member?(published, port), https: https}}
       end
 
     ids = for n <- nodes_of(doc), do: to_string(n["id"])
@@ -212,4 +216,8 @@ defmodule Envex.Connector.Status do
     types = Map.new(nodes_of(doc), &{to_string(&1["id"]), &1["type"]})
     Enum.filter(route.nodes, &(types[&1] in ["container", "external"]))
   end
+
+  defp sni?(l) when is_list(l), do: Enum.any?(l, &(String.trim(to_string(&1)) != ""))
+  defp sni?(s) when is_binary(s), do: String.trim(s) != ""
+  defp sni?(_), do: false
 end

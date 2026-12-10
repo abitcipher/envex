@@ -187,7 +187,8 @@
                   "stat_prefix": "tcp_mysql2"
                 }
               }
-            ]
+            ],
+            "name": "tcp:mysql2"
           }
         ],
         "name": "tcp-3307"
@@ -406,7 +407,7 @@
         "name": "web"
       }
     ],
-    "version": "2f4053aed2dca92f"
+    "version": "9e6c1c191be39e5b"
   },
   "RDS": {
     "resources": [

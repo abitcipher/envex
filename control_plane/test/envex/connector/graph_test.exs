@@ -268,4 +268,19 @@ defmodule Envex.Connector.GraphTest do
     assert [{"p", "match.header.bad name" <> _}] =
              compile.(%{"headers" => [%{"name" => "bad name", "value" => "1"}]})
   end
+
+  test "a TCP block with names to pass through needs no port" do
+    nodes = [
+      n("t", "tcp", %{"sni" => ["mail.test", " "], "ipallow" => []}),
+      n("c", "container", %{"container" => "mail", "port" => 993})
+    ]
+
+    {[r], []} = Graph.compile(doc(nodes, [e("t", "c")]))
+    assert r.kind == :tcp
+    assert r.options == %{"sni" => "mail.test", "target_port" => "993"}
+
+    {_, ds} = Graph.compile(doc([n("t", "tcp", %{"sni" => []}) | tl(nodes)], [e("t", "c")]))
+
+    assert [{"t", "enter the port Envoy listens on, or names to pass through"}] = problems(ds)
+  end
 end

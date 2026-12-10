@@ -6,6 +6,11 @@ defmodule Envex.Compiler.Tcp do
   settings win. A route is held back (with a diagnostic) when its port is
   envex's own or another route's, or when it is published
   (`ENVEX_TCP_PORTS`) without an IP allow-list.
+
+  TLS passthrough routes (`sni`) without a port sit on the HTTPS
+  entrypoint, next to envex's certificates; routes with names share a
+  port, one name each. A name envex serves over HTTPS itself (`tls_hosts`)
+  is never passed through.
   """
 
   alias Envex.{Diagnostic, Workload}
@@ -20,7 +25,18 @@ defmodule Envex.Compiler.Tcp do
     prefix = Keyword.get(opts, :label_prefix, "edge.")
     network = Keyword.get(opts, :edge_network, "envex_edge")
     published = Keyword.get(opts, :tcp_public, [])
-    taken = MapSet.new([@admin_port | Enum.map(Keyword.get(opts, :entrypoints, []), & &1.port)])
+    entrypoints = Keyword.get(opts, :entrypoints, [])
+    https = for e <- entrypoints, e[:protocol] == :https, do: e.port
+    tls_hosts = MapSet.new(Keyword.get(opts, :tls_hosts, []))
+
+    # Ports never shared (envex's HTTP entrypoints, Envoy's admin), and per
+    # shared port whether its catch-all is taken and the names routed there.
+    taken = %{
+      reserved:
+        MapSet.new([@admin_port | for(e <- entrypoints, e.port not in https, do: e.port)]),
+      https: https,
+      ports: %{}
+    }
 
     {cands, diags} =
       workloads
@@ -49,15 +65,39 @@ defmodule Envex.Compiler.Tcp do
       |> Enum.reduce({[], [], [], taken}, fn {name, [leader | _] = group}, {ss, rs, ds, used} ->
         spec = leader.spec
         ctx = [workload: leader.workload.name, route: "tcp." <> spec.name]
-        public = Envex.TcpPorts.member?(published, spec.port)
+        port = spec.port || List.first(https)
+        on_https = port in https
+        public = not on_https and port != nil and Envex.TcpPorts.member?(published, port)
+        spec = %{spec | port: port}
+        # A name envex terminates itself can't also be passed through there.
+        terminated = on_https && Enum.find(spec.sni, &MapSet.member?(tls_hosts, &1))
 
         problem =
           cond do
-            MapSet.member?(used, spec.port) ->
-              "port #{spec.port} is already in use (envex itself or another TCP route); route held back"
+            port == nil ->
+              "tcp.#{spec.name}.sni without a port needs the HTTPS entrypoint, which is off; set tcp.#{spec.name}.port; route held back"
+
+            MapSet.member?(used.reserved, port) ->
+              "port #{port} is already in use (envex itself or another TCP route); route held back"
+
+            spec.sni == [] and on_https ->
+              "port #{port} is envex's HTTPS port: set tcp.#{spec.name}.sni (the names to pass through); route held back"
+
+            spec.sni == [] and get_in(used, [:ports, port, :catch_all]) ->
+              "port #{port} is already in use (envex itself or another TCP route); route held back"
+
+            dup =
+                Enum.find(
+                  spec.sni,
+                  &MapSet.member?(get_in(used, [:ports, port, :names]) || MapSet.new(), &1)
+                ) ->
+              "#{dup} is already passed through on port #{port} by another TCP route; route held back"
+
+            terminated ->
+              "#{terminated} is served over HTTPS by envex (edge.tls); it can't also be passed through; route held back"
 
             public and spec.ip_allow == [] ->
-              "port #{spec.port} is published (ENVEX_TCP_PORTS): set tcp.#{spec.name}.ipallow; route held back"
+              "port #{port} is published (ENVEX_TCP_PORTS): set tcp.#{spec.name}.ipallow; route held back"
 
             true ->
               nil
@@ -74,16 +114,25 @@ defmodule Envex.Compiler.Tcp do
                service: name,
                ip_allow: spec.ip_allow,
                public: public,
+               sni_hosts: spec.sni,
                servers:
                  if(leader.workload.server, do: [leader.workload.server], else: spec.servers),
                origin: %IR.Origin{provider: to_string(leader.workload.provider), ref: name}
              }
              | rs
-           ], ds, MapSet.put(used, spec.port)}
+           ], ds, claim(used, port, spec.sni)}
         end
       end)
 
     {Enum.reverse(services), Enum.sort_by(routes, & &1.port), diags ++ group_diags}
+  end
+
+  defp claim(used, port, sni) do
+    update_in(used, [:ports, Access.key(port, %{catch_all: false, names: MapSet.new()})], fn p ->
+      if sni == [],
+        do: %{p | catch_all: true},
+        else: %{p | names: MapSet.union(p.names, MapSet.new(sni))}
+    end)
   end
 
   defp enabled?(%Workload{labels: labels}, prefix),

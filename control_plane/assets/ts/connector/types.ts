@@ -38,7 +38,7 @@ export interface NodeStatus {
     containers: { id: string; name: string; health: string; state: string; on_edge: boolean }[]
   } | null
   domain: DomainHost[] | null
-  tcp: { public: boolean } | null
+  tcp: { public: boolean; https?: boolean } | null
 }
 
 export type LockedRoute = {

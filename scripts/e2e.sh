@@ -16,7 +16,7 @@ wait_for() {
   until [[ $(code "$1" "${4:-/}") == "$2" ]]; do (( $(date +%s) < deadline )) || return 1; sleep 0.02; done
   echo $(( ($(date +%s%N) - t0) / 1000000 ))
 }
-cleanup() { docker rm -f envex-e2e-probe envex-e2e-held envex-e2e-policy envex-e2e-auth envex-e2e-fa envex-e2e-si envex-e2e-si-ops envex-e2e-tls-insecure envex-e2e-tls-verify envex-e2e-cx envex-e2e-act envex-e2e-rw envex-e2e-redir envex-e2e-tf envex-e2e-tcp envex-e2e-tcp-pub envex-e2e-mw envex-e2e-wasm envex-e2e-wasm-after envex-e2e-srv envex-e2e-srv2 envex-e2e-envoy2 >/dev/null 2>&1 || true; docker network rm envex-e2e-app >/dev/null 2>&1 || true; rm -f deploy/routes/e2e-file.yaml deploy/routes/e2e-broken.yaml deploy/routes/e2e-internal.yaml; if [[ -n ${cx_added:-} ]]; then cx_rpc "$cx_del" >/dev/null || true; fi; if [[ -n ${si_user:-} ]]; then rpc "$si_user_del" >/dev/null || true; fi; }
+cleanup() { docker rm -f envex-e2e-probe envex-e2e-held envex-e2e-policy envex-e2e-auth envex-e2e-fa envex-e2e-si envex-e2e-si-ops envex-e2e-tls-insecure envex-e2e-tls-verify envex-e2e-pt envex-e2e-cx envex-e2e-act envex-e2e-rw envex-e2e-redir envex-e2e-tf envex-e2e-tcp envex-e2e-tcp-pub envex-e2e-mw envex-e2e-wasm envex-e2e-wasm-after envex-e2e-srv envex-e2e-srv2 envex-e2e-envoy2 >/dev/null 2>&1 || true; docker network rm envex-e2e-app >/dev/null 2>&1 || true; rm -f deploy/routes/e2e-file.yaml deploy/routes/e2e-broken.yaml deploy/routes/e2e-internal.yaml; if [[ -n ${cx_added:-} ]]; then cx_rpc "$cx_del" >/dev/null || true; fi; if [[ -n ${si_user:-} ]]; then rpc "$si_user_del" >/dev/null || true; fi; }
 trap cleanup EXIT
 
 "${DEMO[@]}" up -d --scale whoami=2 >/dev/null 2>&1
@@ -223,6 +223,22 @@ wait_for "tls-insecure.$DOMAIN" 200 15 >/dev/null || fail "backend TLS: self-sig
 wait_for "tls-verify.$DOMAIN" 503 15 >/dev/null || fail "backend TLS: unverifiable certificate accepted"
 docker rm -f envex-e2e-tls-insecure envex-e2e-tls-verify >/dev/null
 ok "backend TLS: HTTPS to a self-signed backend when insecure is set, refused (503) when its certificate must be verified"
+
+# TLS passthrough: on 443, a name the app holds the certificate for reaches
+# it still encrypted; envex's own HTTPS sites keep their certificates.
+docker run -d --name envex-e2e-pt --network envex_edge -v "$certs:/certs:ro" -l edge.enable=true \
+  -l "edge.tcp.pt.sni=pt.$DOMAIN" -l edge.tcp.pt.target_port=443 \
+  traefik/whoami --port 443 --cert /certs/cert.pem --key /certs/key.pem >/dev/null
+subject() { echo | openssl s_client -connect 127.0.0.1:443 -servername "$1" 2>/dev/null | openssl x509 -noout -subject 2>/dev/null; }
+pt_ok=
+for _ in $(seq 20); do [[ $(subject "pt.$DOMAIN") == *backend.e2e* ]] && { pt_ok=1; break; }; sleep 1; done
+[[ -n $pt_ok ]] || fail "TLS passthrough: pt.$DOMAIN didn't reach the app's own certificate"
+curl -sk --max-time 5 --resolve "pt.$DOMAIN:443:127.0.0.1" "https://pt.$DOMAIN/" | grep -q '^Hostname:' \
+  || fail "TLS passthrough: no answer from the app"
+own=$(subject "console.$DOMAIN")
+[[ -n $own && $own != *backend.e2e* ]] || fail "TLS passthrough: envex's own HTTPS site lost its certificate ($own)"
+docker rm -f envex-e2e-pt >/dev/null
+ok "TLS passthrough: on 443 by SNI to the app's own certificate, envex's sites unchanged"
 
 # Connector: a domain wired to an unlabelled container on its own network.
 # Held back until envex connects the container to envex_edge (the Docker

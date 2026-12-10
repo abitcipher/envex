@@ -27,6 +27,8 @@ use envoy_types::pb::envoy::config::{
 use envoy_types::pb::envoy::extensions::transport_sockets::tls::v3::Secret;
 use envoy_types::pb::google::protobuf::Duration;
 
+use std::collections::BTreeMap;
+
 use crate::ir;
 pub use validate::ValidationErrors;
 
@@ -53,15 +55,26 @@ pub fn translate(snapshot: &ir::Snapshot) -> Result<Resources, ValidationErrors>
     validate::validate(snapshot)?;
 
     let mut res = Resources::default();
+    // TCP routes by port; those on an HTTPS entrypoint's port (TLS
+    // passthrough) join its listener, the others get one per port.
+    let mut tcp_ports: BTreeMap<u32, Vec<&ir::TcpRoute>> = BTreeMap::new();
+    for t in &snapshot.tcp_routes {
+        tcp_ports.entry(t.port).or_default().push(t);
+    }
     for ep in &snapshot.entrypoints {
         if ep.protocol() == ir::EntrypointProtocol::Https {
-            // A TLS listener needs at least one certificate (filter chain);
-            // until one is issued the entrypoint simply isn't opened.
-            if snapshot.certificates.is_empty() {
+            let passthrough = tcp_ports.remove(&ep.port).unwrap_or_default();
+            // A TLS listener needs at least one filter chain; until a
+            // certificate is issued (or a passthrough route asks for it)
+            // the entrypoint simply isn't opened.
+            if snapshot.certificates.is_empty() && passthrough.is_empty() {
                 continue;
             }
-            res.listeners
-                .push(tls::https_listener(ep, &snapshot.certificates));
+            res.listeners.push(tls::https_listener(
+                ep,
+                &snapshot.certificates,
+                &passthrough,
+            ));
         } else {
             res.listeners.push(listener::listener(ep));
         }
@@ -76,9 +89,12 @@ pub fn translate(snapshot: &ir::Snapshot) -> Result<Resources, ValidationErrors>
         res.clusters.push(cluster::cluster(svc));
         res.endpoints.push(cluster::load_assignment(svc));
     }
-    // TCP routes: a listener each.
-    res.listeners
-        .extend(snapshot.tcp_routes.iter().map(tcp::listener));
+    // The other TCP routes: a listener per port.
+    res.listeners.extend(
+        tcp_ports
+            .iter()
+            .map(|(port, routes)| tcp::listener(*port, routes)),
+    );
     // Other servers' requests for backends here.
     if let Some(view) = &snapshot.tunnel_view {
         res.listeners.push(tunnel::listener(view));

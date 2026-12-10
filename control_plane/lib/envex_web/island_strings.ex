@@ -62,8 +62,9 @@ defmodule EnvexWeb.IslandStrings do
       "fail open" => gettext("fail open"),
       "lines: %{n}" => gettext("lines: %{n}", n: "%{n}"),
       "port %{port}" => gettext("port %{port}", port: "%{port}"),
-      "allowed: %{n}" => gettext("allowed: %{n}", n: "%{n}"),
+      "HTTPS port" => gettext("HTTPS port"),
       "enter a port" => gettext("enter a port"),
+      "allowed: %{n}" => gettext("allowed: %{n}", n: "%{n}"),
       "enter where to send visitors" => gettext("enter where to send visitors"),
       "Start" => gettext("Start"),
       "Stop" => gettext("Stop"),
@@ -344,10 +345,19 @@ defmodule EnvexWeb.IslandStrings do
           ports: "%{ports}"
         ),
       "none set" => gettext("none set"),
+      "TLS passthrough for" => gettext("TLS passthrough for"),
+      "Host names (comma-separated, *.example.com allowed). Only TLS connections asking for these names are forwarded, still encrypted: the app holds the certificate. Leave the port empty to use the HTTPS port (443), next to envex's own sites; a name envex already serves over HTTPS can't be passed through." =>
+        gettext(
+          "Host names (comma-separated, *.example.com allowed). Only TLS connections asking for these names are forwarded, still encrypted: the app holds the certificate. Leave the port empty to use the HTTPS port (443), next to envex's own sites; a name envex already serves over HTTPS can't be passed through."
+        ),
       "Allowed clients" => gettext("Allowed clients"),
       "Addresses or networks that may connect (10.0.0.0/8, 203.0.113.7/32), comma-separated. Required on a published port." =>
         gettext(
           "Addresses or networks that may connect (10.0.0.0/8, 203.0.113.7/32), comma-separated. Required on a published port."
+        ),
+      "Public on the HTTPS port: connections asking for these names go to the app still encrypted." =>
+        gettext(
+          "Public on the HTTPS port: connections asking for these names go to the app still encrypted."
         ),
       "Public: published on this server, limited to the allowed clients." =>
         gettext("Public: published on this server, limited to the allowed clients."),

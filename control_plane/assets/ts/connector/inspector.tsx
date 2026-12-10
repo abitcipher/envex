@@ -403,14 +403,20 @@ export function Inspector({ id, type, data: d, status, containers, dockerActions
           {fid => <input id={fid} inputMode="numeric" className={input} value={d.port ?? ""} placeholder="3307"
             onChange={e => onChange({ port: e.target.value })} />}
         </Field>
+        <Field label={t("TLS passthrough for")} hint={t("Host names (comma-separated, *.example.com allowed). Only TLS connections asking for these names are forwarded, still encrypted: the app holds the certificate. Leave the port empty to use the HTTPS port (443), next to envex's own sites; a name envex already serves over HTTPS can't be passed through.")}>
+          {fid => <input id={fid} className={input + " font-mono"} value={(d.sni ?? []).join(", ")} placeholder="mail.example.com"
+            onChange={e => onChange({ sni: list(e.target.value) })} />}
+        </Field>
         <ServersField value={d.servers} servers={servers} onChange={v => onChange({ servers: v })} />
         <Field label={t("Allowed clients")} hint={t("Addresses or networks that may connect (10.0.0.0/8, 203.0.113.7/32), comma-separated. Required on a published port.")}>
           {fid => <input id={fid} className={input + " font-mono"} value={(d.ipallow ?? []).join(", ")} placeholder="10.0.0.0/8"
             onChange={e => onChange({ ipallow: list(e.target.value) })} />}
         </Field>
         {status?.tcp && (
-          <p className={cn("rounded-field p-2 text-xs", status.tcp.public ? "bg-warning/10" : "bg-base-200")}>
-            {status.tcp.public
+          <p className={cn("rounded-field p-2 text-xs", status.tcp.public || status.tcp.https ? "bg-warning/10" : "bg-base-200")}>
+            {status.tcp.https
+              ? t("Public on the HTTPS port: connections asking for these names go to the app still encrypted.")
+              : status.tcp.public
               ? (d.ipallow ?? []).length ? t("Public: published on this server, limited to the allowed clients.") : t("Public port: add allowed clients, or the route stays off.")
               : t("Internal: reachable from containers on envex_edge as envoy:%{port}.", { port: d.port || "<port>" })}
           </p>

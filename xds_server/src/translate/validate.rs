@@ -655,18 +655,70 @@ fn check_servers(c: &mut Collector, path: &str, servers: &[String]) {
 
 fn check_tcp_routes(c: &mut Collector, s: &ir::Snapshot, services: &HashSet<&str>) {
     let mut names = HashSet::new();
-    let mut ports: HashSet<u32> = s.entrypoints.iter().map(|e| e.port).collect();
-    ports.insert(ADMIN_PORT);
+    // HTTP entrypoints and Envoy's admin port are never shared; an HTTPS
+    // entrypoint's port takes passthrough routes next to its certificates.
+    let mut reserved: HashSet<u32> = s
+        .entrypoints
+        .iter()
+        .filter(|e| e.protocol() != ir::EntrypointProtocol::Https)
+        .map(|e| e.port)
+        .collect();
+    reserved.insert(ADMIN_PORT);
+    let https: HashSet<u32> = s
+        .entrypoints
+        .iter()
+        .filter(|e| e.protocol() == ir::EntrypointProtocol::Https)
+        .map(|e| e.port)
+        .collect();
+    let cert_names: HashSet<&str> = s
+        .certificates
+        .iter()
+        .flat_map(|cert| cert.sni_hosts.iter().map(String::as_str))
+        .collect();
+    // Per port: is the SNI-less route taken, and the names routed so far.
+    let mut catch_all: HashSet<u32> = HashSet::new();
+    let mut sni_seen: HashSet<(u32, &str)> = HashSet::new();
     for (i, t) in s.tcp_routes.iter().enumerate() {
         let p = format!("tcp_routes[{i}]");
         c.unique(&mut names, &format!("{p}.name"), &t.name);
         check_port(c, &format!("{p}.port"), t.port);
         check_servers(c, &format!("{p}.servers"), &t.servers);
-        if !ports.insert(t.port) {
+        if reserved.contains(&t.port) {
             c.err(
                 format!("{p}.port"),
                 format!("port {} is already in use", t.port),
             );
+        } else if t.sni_hosts.is_empty() {
+            if https.contains(&t.port) {
+                c.err(
+                    format!("{p}.sni_hosts"),
+                    format!(
+                        "port {} is an HTTPS entrypoint: a route there needs sni_hosts",
+                        t.port
+                    ),
+                );
+            } else if !catch_all.insert(t.port) {
+                c.err(
+                    format!("{p}.port"),
+                    format!("port {} is already in use", t.port),
+                );
+            }
+        }
+        for (j, h) in t.sni_hosts.iter().enumerate() {
+            let hp = format!("{p}.sni_hosts[{j}]");
+            if h == "*" || !valid_host(h) || h.bytes().any(|b| b.is_ascii_uppercase()) {
+                c.err(&hp, format!("{h:?} is not a lower-case host name"));
+            } else if !sni_seen.insert((t.port, h.as_str())) {
+                c.err(
+                    &hp,
+                    format!("{h:?} is passed through twice on port {}", t.port),
+                );
+            } else if https.contains(&t.port) && cert_names.contains(h.as_str()) {
+                c.err(
+                    &hp,
+                    format!("{h:?} has a certificate here: it can't also be passed through"),
+                );
+            }
         }
         if !services.contains(t.service.as_str()) {
             c.err(
@@ -922,6 +974,95 @@ mod tests {
             "Envoy's admin port"
         );
         assert!(validate(&snap(3307, &["nope"], false)).is_err());
+    }
+
+    #[test]
+    fn tls_passthrough_rules() {
+        let route = |name: &str, port: u32, sni: &[&str]| ir::TcpRoute {
+            name: name.into(),
+            port,
+            service: "db".into(),
+            sni_hosts: sni.iter().map(|s| (*s).into()).collect(),
+            ..Default::default()
+        };
+        let snap = |routes: Vec<ir::TcpRoute>| ir::Snapshot {
+            entrypoints: vec![
+                ir::Entrypoint {
+                    name: "web".into(),
+                    port: 8080,
+                    ..Default::default()
+                },
+                ir::Entrypoint {
+                    name: "websecure".into(),
+                    port: 8443,
+                    protocol: ir::EntrypointProtocol::Https as i32,
+                    ..Default::default()
+                },
+            ],
+            services: vec![ir::Service {
+                name: "db".into(),
+                ..Default::default()
+            }],
+            certificates: vec![ir::Certificate {
+                name: "shop.test".into(),
+                sni_hosts: vec!["shop.test".into()],
+                source: Some(ir::certificate::Source::Files(ir::FileCertificate {
+                    cert_chain_path: "/c".into(),
+                    private_key_path: "/k".into(),
+                })),
+                ..Default::default()
+            }],
+            tcp_routes: routes,
+            ..Default::default()
+        };
+        let errors = |routes| match validate(&snap(routes)) {
+            Ok(()) => vec![],
+            Err(e) => e.0.into_iter().map(|e| e.message).collect::<Vec<_>>(),
+        };
+        assert_eq!(
+            errors(vec![
+                route("a", 8443, &["db.test", "*.db.test"]),
+                route("b", 8443, &["mail.test"]),
+                route("c", 9443, &["x.test"]),
+                route("d", 9443, &[]),
+            ]),
+            Vec::<String>::new(),
+            "next to certificates; SNI routes plus one catch-all on another port"
+        );
+        assert_eq!(
+            errors(vec![route("a", 8443, &[])]),
+            ["port 8443 is an HTTPS entrypoint: a route there needs sni_hosts"]
+        );
+        assert_eq!(
+            errors(vec![route("a", 8443, &["shop.test"])]),
+            ["\"shop.test\" has a certificate here: it can't also be passed through"]
+        );
+        assert_eq!(
+            errors(vec![
+                route("a", 9443, &["x.test"]),
+                route("b", 9443, &["x.test"])
+            ]),
+            ["\"x.test\" is passed through twice on port 9443"]
+        );
+        assert_eq!(
+            errors(vec![route("a", 9443, &[]), route("b", 9443, &[])]),
+            ["port 9443 is already in use"]
+        );
+        assert_eq!(
+            errors(vec![route("a", 8080, &["x.test"])]),
+            ["port 8080 is already in use"],
+            "never on an HTTP entrypoint"
+        );
+        assert_eq!(
+            errors(vec![
+                route("a", 9443, &["*"]),
+                route("b", 9444, &["X.test"])
+            ]),
+            [
+                "\"*\" is not a lower-case host name",
+                "\"X.test\" is not a lower-case host name"
+            ]
+        );
     }
 
     #[test]

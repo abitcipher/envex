@@ -174,6 +174,7 @@ defmodule Envex.Control.V1alpha1.TcpRoute do
   field(:public, 5, type: :bool)
   field(:origin, 6, type: Envex.Control.V1alpha1.Origin)
   field(:servers, 7, repeated: true, type: :string)
+  field(:sni_hosts, 8, repeated: true, type: :string, json_name: "sniHosts")
 end
 
 defmodule Envex.Control.V1alpha1.Entrypoint do
