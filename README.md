@@ -151,8 +151,8 @@ basic auth, forward auth to Authelia/Authentik/oauth2-proxy, and envex sign-in (
 + Translates the console into 22 languages. 
 + Users with roles, single sign-on through OpenID Connect, and per-route group limits for app sign-in. 
 + Makes envex an ingress controller for Kubernetes: a Helm chart, Ingresses with `edge.*` annotations, read-only access ([docs/KUBERNETES.md](docs/KUBERNETES.md)). 
-+ Gateway API: HTTPRoutes with header, query and method matches, weighted backends, filters and status. 
-+ GRPCRoutes and TCPRoutes and picks up CRDs installed while envex runs.
++ Gateway API: HTTPRoutes with header, query and method matches, weighted backends, filters and status; GRPCRoutes and TCPRoutes; Gateway API CRDs installed while envex runs are picked up without a restart. 
++ Header, query parameter and method matches everywhere: labels (`edge.match.*`), route files, Kubernetes and the Connector's Path block.
 
 Live traffic: Envoy pushes its access logs and stats to envex (no polling). The console shows requests per second, 5xx share and p95 latency per route and service, a live request log (`/requests`), and busy or failing links on the topology; scripts read `/api/v1/traffic`.
 

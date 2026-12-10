@@ -318,7 +318,7 @@ testable before any Elixir exists.
 | **13** ✅ | **Users & OIDC**: local users and roles (13.1 ✅) · role checks everywhere (13.2 ✅) · OIDC sign-in, role from the IdP's groups (13.3 ✅) · app sign-in for users, per-route groups (13.4 ✅) · docs and e2e (13.5 ✅). See "Phase 13" below | A viewer can't change anything; an IdP user gets the role their groups give, and loses it when the IdP drops them. |
 | **14** | **Kubernetes**: provider reading Ingresses, Services and EndpointSlices (14.1 ✅) · Ingress details: default backend, host-less rules, Prefix paths, TLS Secrets, status (14.2 ✅) · Helm chart, read-only RBAC, kind e2e (14.3 ✅) · console (14.4 ✅) · guide docs/KUBERNETES.md (14.5 ✅; the k3s live test was skipped, the kind e2e covers the chart) — PHASE 14 COMPLETE. See "Phase 14" below | An Ingress with `ingressClassName: envex` is routed to its pods with the same `edge.*` options as a container. |
 | **15** ✅ | **Gateway API**: header, query and method matches for every route (15.1 ✅) · HTTPRoutes of envex's Gateways, filters, weights, ReferenceGrants (15.2 ✅) · status writes and listener certificates (15.3 ✅) · Helm RBAC, GatewayClass, kind e2e (15.4 ✅) · console and docs (15.5 ✅) — PHASE 15 COMPLETE. See "Phase 15" below | An HTTPRoute attached to an envex Gateway is served with its matches and filters, and `kubectl describe` shows why one isn't. |
-| **16** | **Gateway API, part 2**: CRDs installed or removed while envex runs (16.1 ✅) · GRPCRoute (16.2 ✅) · TCPRoute (16.3 ✅) · header, query and method matches in the Connector (16.4 ✅) · chart, kind e2e, console and docs (16.5). See "Phase 16" below | A GRPCRoute or TCPRoute attached to an envex Gateway is served; CRDs installed later are picked up without a restart. |
+| **16** ✅ | **Gateway API, part 2**: CRDs installed or removed while envex runs (16.1 ✅) · GRPCRoute (16.2 ✅) · TCPRoute (16.3 ✅) · header, query and method matches in the Connector (16.4 ✅) · chart, kind e2e, console and docs (16.5 ✅). See "Phase 16" below | A GRPCRoute or TCPRoute attached to an envex Gateway is served; CRDs installed later are picked up without a restart. |
 
 ---
 
@@ -461,7 +461,12 @@ Steps:
    bad header name or regex, one name matched twice) show on the block.
    Importing a route with `edge.match.*` puts them on its Path block (a
    Path block is drawn even for `/`) instead of a policy block.
-5. **Chart, kind e2e, console and docs.**
+5. ✅ **Chart, kind e2e, console and docs.** Chart 0.16.0 (RBAC for
+   GRPCRoutes / TCPRoutes and their status, `tcp.ports`); `just k8s-e2e`
+   16/16 with the experimental CRDs installed after envex; the console's
+   route pills, Settings → Kubernetes counts and the Connector's locked
+   blocks cover every route kind; the Path block's matches checked in a
+   browser. Phase 16 is complete.
 
 ### Phase 15: Gateway API (2026-12-09)
 
