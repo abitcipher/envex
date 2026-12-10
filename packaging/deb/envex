@@ -1,0 +1,303 @@
+#!/usr/bin/env bash
+# envex: manage the envex edge proxy installed by the Debian package.
+# The stack (Envoy, xds_server, control plane, Docker socket proxies) runs
+# with Docker Compose from /opt/envex; settings live in /etc/envex/envex.env.
+set -euo pipefail
+
+ROOT=/opt/envex
+CONF_DIR=/etc/envex
+CONF=$CONF_DIR/envex.env
+RELEASE=$ROOT/deploy/release.env
+MIN_COMPOSE=2.17.0
+
+die() { echo "envex: $*" >&2; exit 1; }
+note() { echo "  $*"; }
+need_root() { [[ $EUID -eq 0 ]] || die "run it as root: sudo envex $*"; }
+
+version() { sed -n 's/^ENVEX_VERSION=//p' "$RELEASE"; }
+
+# docker compose with the package's files and settings.
+dc() {
+  local files=(-f "$ROOT/deploy/compose.yaml")
+  [[ -f $ROOT/deploy/compose.tcp.yaml ]] && files+=(-f "$ROOT/deploy/compose.tcp.yaml")
+  docker compose --project-directory "$ROOT/deploy" --env-file "$RELEASE" --env-file "$CONF" "${files[@]}" "$@"
+}
+
+# The value of KEY in the settings file ("" if unset).
+get() { sed -n "s/^$1=//p" "$CONF" 2>/dev/null | tail -1; }
+get_or() { local v; v=$(get "$1"); echo "${v:-$2}"; }  # get_or KEY DEFAULT
+
+# Sets KEY=VALUE in the settings file (replaces it, or uncomments or appends).
+set_var() {
+  local key=$1 value=$2 tmp
+  tmp=$(mktemp "$CONF_DIR/.envex.env.XXXXXX")
+  awk -v k="$key" -v v="$value" '
+    BEGIN { done = 0 }
+    $0 ~ "^"k"=" { if (!done) { print k"="v; done = 1 }; next }
+    $0 ~ "^# ?"k"=" && !done { print k"="v; done = 1; next }
+    { print }
+    END { if (!done) print k"="v }' "$CONF" > "$tmp"
+  chmod 600 "$tmp"
+  mv "$tmp" "$CONF"
+}
+
+version_ge() { [[ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -1)" == "$2" ]]; }
+
+check_docker() {
+  command -v docker >/dev/null || die "Docker isn't installed (apt install docker.io, or Docker's own packages)"
+  docker info >/dev/null 2>&1 || die "Docker isn't running or not reachable (systemctl start docker)"
+  local v
+  v=$(docker compose version --short 2>/dev/null | sed 's/^v//') || true
+  [[ -n $v ]] || die "the Docker Compose plugin is missing (apt install docker-compose-v2, docker-compose-plugin or docker-compose >= 2)"
+  version_ge "$v" "$MIN_COMPOSE" || die "Docker Compose $v is too old; envex needs $MIN_COMPOSE or newer"
+}
+
+configured() { [[ -f $CONF ]] && grep -q '^ENVEX_SETUP_DONE=1' "$CONF"; }
+
+# systemd runs the stack when there is one; otherwise (containers, WSL)
+# envex starts and stops it itself (Docker restarts it after a reboot).
+has_systemd() { [[ -d /run/systemd/system ]]; }
+svc() { # svc start|stop|restart
+  if has_systemd; then
+    [[ $1 == stop ]] || systemctl enable envex.service >/dev/null 2>&1 || true
+    systemctl "$1" envex.service
+  else
+    case $1 in start|restart) up ;; stop) check_docker; dc stop ;; esac
+  fi
+}
+running() { if has_systemd; then systemctl is-active --quiet envex.service; else dc ps -q 2>/dev/null | grep -q .; fi; }
+
+up() {
+  check_docker
+  (cd "$ROOT" && scripts/compose-tcp.sh)
+  dc up -d --remove-orphans --pull missing
+}
+
+console_url() {
+  local d; d=$(get ENVEX_DOMAIN); d=${d:-localhost}
+  if [[ $(get ENVEX_CONSOLE_PUBLIC) == true ]]; then
+    echo "https://console.$d"
+  else
+    echo "http://127.0.0.1:4000 (on this server; from your computer: ssh -L 4000:127.0.0.1:4000 <server>)"
+  fi
+}
+
+# Downloads the images this version needs that aren't on the host yet.
+pull_missing() {
+  local img missing=()
+  for img in $(dc config --images 2>/dev/null | sort -u); do
+    docker image inspect "$img" >/dev/null 2>&1 || missing+=("$img")
+  done
+  (( ${#missing[@]} )) || return 0
+  echo "Downloading ${#missing[@]} image(s) (first time: a minute or two)..."
+  for img in "${missing[@]}"; do docker pull -q "$img" >/dev/null || die "couldn't download $img"; done
+}
+
+# Hashes a password read from stdin with the control plane's own code.
+hash_password() {
+  dc run --rm --no-deps -T control_plane bin/envex eval 'Envex.Auth.hash_stdin()' 2>/dev/null \
+    | grep -E '^pbkdf2-sha256:[0-9]+:[A-Za-z0-9_-]+:[A-Za-z0-9_-]+$' | tail -1
+}
+
+read_password() { # prompts twice (no echo), or reads one line from stdin with --stdin
+  local pw pw2
+  if [[ ${1:-} == --stdin ]]; then
+    IFS= read -r pw || true
+  else
+    read -rsp "Console password for $(get_or ENVEX_ADMIN_USER admin) (12+ characters): " pw; echo >&2
+    read -rsp "Type it again: " pw2; echo >&2
+    [[ $pw == "$pw2" ]] || die "the two entries differ; nothing changed"
+  fi
+  (( ${#pw} >= 12 )) || die "use at least 12 characters"
+  printf '%s' "$pw"
+}
+
+set_admin_password() { # [--stdin]
+  local pw hash
+  pw=$(read_password "${1:-}")
+  check_docker
+  hash=$(printf '%s' "$pw" | hash_password) || true
+  unset pw
+  [[ -n $hash ]] || die "hashing the password failed (are the images available? try: envex pull)"
+  set_var ENVEX_ADMIN_PASSWORD_HASH "$hash"
+}
+
+ask() { # ask VAR "question" default
+  local answer
+  read -rp "$2 [$3]: " answer
+  printf -v "$1" '%s' "${answer:-$3}"
+}
+
+yes_no() { # yes_no "question" y|n → 0 for yes
+  local answer
+  read -rp "$1 [$([[ $2 == y ]] && echo Y/n || echo y/N)]: " answer
+  answer=${answer:-$2}
+  [[ ${answer,,} == y* ]]
+}
+
+cmd_setup() {
+  need_root setup
+  local domain="" email="" acme="" public="" pw_stdin=0 assume_yes=0
+  while (( $# )); do
+    case $1 in
+      --domain) domain=$2; shift 2 ;;
+      --email) email=$2; shift 2 ;;
+      --acme) acme=$2; shift 2 ;;               # production | staging | off
+      --console-public) public=true; shift ;;
+      --console-private) public=false; shift ;;
+      --admin-password-stdin) pw_stdin=1; shift ;;
+      --yes|-y) assume_yes=1; shift ;;
+      *) die "setup: unknown option $1 (see envex help)" ;;
+    esac
+  done
+  check_docker
+  local interactive=0
+  [[ -t 0 && $assume_yes -eq 0 ]] && interactive=1
+
+  echo "envex $(version) setup. Settings go to $CONF."
+  if (( interactive )); then
+    [[ -n $domain ]] || ask domain "Your domain (apps get <name>.<domain>, the console console.<domain>)" "$(get_or ENVEX_DOMAIN localhost)"
+    if [[ -z $acme ]]; then
+      if [[ $domain != localhost && $domain == *.* ]] && yes_no "Get free HTTPS certificates from Let's Encrypt (needs DNS pointing here and port 80 open)?" y; then
+        acme=production
+      else
+        acme=off
+      fi
+    fi
+    if [[ $acme != off && -z $email ]]; then
+      ask email "E-mail for certificate expiry warnings (optional)" "$(get ENVEX_ACME_EMAIL)"
+    fi
+    if [[ -z $public ]]; then
+      if [[ $acme != off ]] && yes_no "Open the console at https://console.$domain (password protected)?" y; then
+        public=true
+      else
+        public=false
+      fi
+    fi
+  fi
+  domain=${domain:-$(get ENVEX_DOMAIN)}; domain=${domain:-localhost}
+  acme=${acme:-off}; public=${public:-false}
+  [[ $domain =~ ^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$ ]] || die "not a domain: $domain"
+
+  set_var ENVEX_DOMAIN "$domain"
+  case $acme in
+    production) set_var ENVEX_ACME_DIRECTORY https://acme-v02.api.letsencrypt.org/directory ;;
+    staging) set_var ENVEX_ACME_DIRECTORY https://acme-staging-v02.api.letsencrypt.org/directory ;;
+    off) sed -i 's/^ENVEX_ACME_DIRECTORY=/# ENVEX_ACME_DIRECTORY=/' "$CONF" ;;
+    *) die "--acme is production, staging or off" ;;
+  esac
+  [[ -n $email ]] && set_var ENVEX_ACME_EMAIL "$email"
+  set_var ENVEX_CONSOLE_PUBLIC "$public"
+
+  # A public console always needs a password; a private one gets one too
+  # when asked (or kept when already set).
+  if [[ -z $(get ENVEX_ADMIN_PASSWORD_HASH) || $pw_stdin -eq 1 ]]; then
+    if (( pw_stdin )); then
+      pull_missing
+      set_admin_password --stdin
+    elif (( interactive )); then
+      pull_missing
+      set_admin_password
+    elif [[ $public == true ]]; then
+      die "a public console needs a password: add --admin-password-stdin"
+    fi
+  fi
+
+  set_var ENVEX_SETUP_DONE 1
+  svc restart || die "envex didn't start$(has_systemd && echo ': journalctl -u envex')"
+  echo
+  echo "envex is running."
+  note "Console: $(console_url)"
+  note "Route a container: put it on the network envex_edge with the labels"
+  note "  edge.enable=true  edge.host=app.$domain  edge.port=<its port>$([[ $acme != off ]] && echo '  edge.tls=true')"
+  note "Settings: sudo envex edit · status: envex status · help: envex help"
+  doctor_dns "$domain" || true
+}
+
+# Warns when the domain's names don't point at this server.
+doctor_dns() {
+  local domain=$1 ips mine
+  [[ $domain == localhost || $domain != *.* ]] && return 0
+  mine=$(hostname -I 2>/dev/null; curl -fsS -m 3 https://api.ipify.org 2>/dev/null || true)
+  ips=$(getent ahostsv4 "console.$domain" 2>/dev/null | awk '{print $1}' | sort -u)
+  if [[ -z $ips ]]; then
+    note "Note: console.$domain doesn't resolve yet. Point *.$domain (or each name) at this server."
+  elif ! grep -qwFf <(echo "$ips") <(echo "$mine" | tr ' ' '\n'); then
+    note "Note: console.$domain resolves to $(echo $ips), which doesn't look like this server."
+  fi
+}
+
+cmd_doctor() {
+  local ok=1
+  echo "envex $(version)"
+  if check_docker 2>/dev/null; then
+    note "docker: $(docker version --format '{{.Server.Version}}'), compose $(docker compose version --short)"
+  else
+    ok=0; (check_docker) || true
+  fi
+  [[ -f $CONF ]] && note "settings: $CONF" || { ok=0; note "settings: $CONF is missing (reinstall the package)"; }
+  configured && note "setup: done" || note "setup: not yet (sudo envex setup)"
+  running && note "running: yes" || note "running: no"
+  local p
+  for p in "$(get_or ENVEX_HTTP_PORT 80)" "$(get_or ENVEX_HTTPS_PORT 443)"; do
+    if ss -ltnpH "sport = :$p" 2>/dev/null | grep -v docker-proxy | grep -q .; then
+      ok=0; note "port $p: in use by $(ss -ltnpH "sport = :$p" | sed -n 's/.*users:(("\([^"]*\)".*/\1/p' | head -1) (stop it, or set ENVEX_HTTP_PORT/ENVEX_HTTPS_PORT)"
+    fi
+  done
+  if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^envex-'; then
+    dc ps --format '  {{.Service}}: {{.Status}}' 2>/dev/null || true
+  fi
+  doctor_dns "$(get ENVEX_DOMAIN)" || true
+  (( ok ))
+}
+
+usage() {
+  cat <<EOF
+envex $(version 2>/dev/null || echo '?'): the envex edge proxy
+
+  sudo envex setup              set it up (domain, certificates, console, password) and start
+  sudo envex start|stop|restart the stack (also: systemctl start envex)
+  envex status                  containers and their state
+  envex logs [service] [-f]     logs (services: envoy, control_plane, xds_server)
+  sudo envex admin-password     set the console password
+  sudo envex edit               edit $CONF, then restart
+  sudo envex pull               download this version's images
+  envex doctor                  check Docker, ports, DNS and the service
+  envex console                 where the console is
+  envex version
+
+setup options (for scripts): --domain D --email E --acme production|staging|off
+  --console-public|--console-private --admin-password-stdin --yes
+EOF
+}
+
+main() {
+  local cmd=${1:-help}; shift || true
+  case $cmd in
+    setup) cmd_setup "$@" ;;
+    up) need_root up; up ;;
+    start) need_root start; configured || die "not set up yet: sudo envex setup"; svc start ;;
+    stop) need_root stop; svc stop ;;
+    restart) need_root restart; svc restart ;;
+    reload) need_root reload  # restart only if running (upgrades)
+          if configured && running; then echo "envex: switching to $(version)..."; svc restart; fi ;;
+    down) need_root down; check_docker; dc stop ;;
+    status|ps) check_docker; dc ps ;;
+    logs) check_docker; local svc=() follow=(); for a in "$@"; do [[ $a == -f ]] && follow=(-f) || svc+=("$a"); done
+          dc logs --tail 200 "${follow[@]}" "${svc[@]}" ;;
+    admin-password) need_root admin-password; set_admin_password "${1:-}"
+          if running; then dc up -d control_plane >/dev/null; fi
+          echo "Password set. The console now requires signing in." ;;
+    edit) need_root edit; "${EDITOR:-${VISUAL:-nano}}" "$CONF"; chmod 600 "$CONF"
+          if running; then svc restart; echo "restarted"; fi ;;
+    pull) need_root pull; check_docker; dc pull ;;
+    doctor) cmd_doctor ;;
+    console) echo "$(console_url)" ;;
+    remote-kit) need_root remote-kit; cd "$ROOT" && exec scripts/remote-kit.sh "$@" ;;
+    version|--version|-v) echo "envex $(version)" ;;
+    help|--help|-h) usage ;;
+    *) usage >&2; exit 2 ;;
+  esac
+}
+
+main "$@"

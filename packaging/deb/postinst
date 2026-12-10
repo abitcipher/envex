@@ -1,0 +1,40 @@
+#!/bin/sh
+# envex postinst: settings on first install (kept on upgrades), the .env
+# link the scripts expect, systemd; a running envex restarts on upgrade.
+set -e
+
+CONF_DIR=/etc/envex
+CONF=$CONF_DIR/envex.env
+
+case "$1" in
+  configure)
+    install -d -m 0755 "$CONF_DIR" "$CONF_DIR/routes" "$CONF_DIR/wasm"
+    if [ ! -f "$CONF" ]; then
+      umask 077
+      {
+        cat /usr/share/envex/envex.env.head
+        echo "SECRET_KEY_BASE=$(head -c 48 /dev/urandom | base64 -w0)"
+        echo "ENVEX_ROUTES_DIR=$CONF_DIR/routes"
+        echo "ENVEX_WASM_DIR=$CONF_DIR/wasm"
+        echo "ENVEX_DOMAIN=localhost"
+        echo
+        cat /usr/share/envex/envex.env.options
+      } > "$CONF"
+      chmod 600 "$CONF"
+    fi
+    ln -sfn "$CONF" /opt/envex/.env
+    if [ -d /run/systemd/system ]; then systemctl daemon-reload >/dev/null 2>&1 || true; fi
+    # Upgrade: a running envex moves to the new version's images.
+    if [ -n "$2" ] && grep -q '^ENVEX_SETUP_DONE=1' "$CONF"; then
+      /usr/bin/envex reload || echo "envex: restart failed; see: envex status, envex logs" >&2
+    fi
+    if ! grep -q '^ENVEX_SETUP_DONE=1' "$CONF"; then
+      echo
+      echo "envex is installed. Set it up and start it with:"
+      echo "    sudo envex setup"
+      echo
+    fi
+    ;;
+esac
+
+exit 0

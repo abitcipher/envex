@@ -1,0 +1,23 @@
+envex for Debian and Ubuntu
+===========================
+
+envex runs as a Docker Compose stack of its release images:
+
+  /opt/envex/deploy/       the compose file, the images' versions, Envoy's bootstrap
+  /etc/envex/envex.env     your settings (secrets: keep it private)
+  /etc/envex/routes/       route files: backends outside Docker
+  /etc/envex/wasm/         Wasm middleware modules
+
+Start with:
+
+  sudo envex setup         domain, certificates, console, password; starts envex
+  envex help               the other commands
+
+Upgrading: install the next envex_*.deb; a running envex restarts with the
+new images. Removing the package stops envex and keeps your settings and
+data; `apt purge envex` deletes the settings (/etc/envex). The data volumes
+(users, certificates, Connector drafts) are always kept; see the message
+printed on purge to delete them.
+
+Docker publishes ports itself, past ufw: envex's IP allow-lists protect
+published TCP and UDP ports.

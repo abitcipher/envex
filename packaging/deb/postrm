@@ -1,0 +1,29 @@
+#!/bin/sh
+# envex postrm: purge deletes the settings (/etc/envex: secrets, route
+# files, Wasm modules) and files made at run time. Docker volumes (users,
+# certificates, Connector drafts) are kept: delete them yourself.
+set -e
+
+# dpkg removes the package's folders before this runs and keeps those that
+# still held files made at run time: clean those, then the empty folders.
+tidy() {
+  rm -f /opt/envex/.env /opt/envex/deploy/compose.tcp.yaml
+  rmdir /opt/envex/deploy/envoy /opt/envex/deploy /opt/envex/scripts /opt/envex 2>/dev/null || true
+}
+
+case "$1" in
+  remove)
+    tidy
+    ;;
+  purge)
+    tidy
+    rm -rf /etc/envex || echo "envex: couldn't delete /etc/envex completely" >&2
+    if [ -d /run/systemd/system ]; then systemctl daemon-reload >/dev/null 2>&1 || true; fi
+    if command -v docker >/dev/null 2>&1 && docker volume ls -q --filter label=com.docker.compose.project=envex 2>/dev/null | grep -q .; then
+      echo "envex: its data volumes are kept (users, certificates, Connector). To delete them:"
+      echo "    docker volume rm \$(docker volume ls -q --filter label=com.docker.compose.project=envex)"
+    fi
+    ;;
+esac
+
+exit 0

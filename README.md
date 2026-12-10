@@ -39,6 +39,24 @@ routes:
     signin: envex
 ```
 
+### Install on Debian or Ubuntu
+
+The package runs envex as a Docker Compose stack of the release images
+(needs Docker and the Compose plugin, version 2.17 or newer):
+
+```sh
+sudo apt install ./envex_0.18.0_all.deb   # from GitHub Releases
+sudo envex setup                          # domain, certificates, console, password; starts envex
+envex help                                # status, logs, doctor, admin-password, edit, ...
+```
+
+Settings live in `/etc/envex/envex.env` and are kept on upgrades and on
+removal; `apt purge envex` deletes them. Route files go in
+`/etc/envex/routes/`. `scripts/build-deb.sh` builds the package, and
+`scripts/deb-test.sh` tests install, setup, upgrade, removal and purge on a
+clean distribution in containers (run it on a server, not your desktop:
+it starts a privileged Docker engine).
+
 ### Kubernetes
 
 envex is also an ingress controller. Install it with Helm, then give an Ingress the class `envex`; route options are `edge.*` annotations:

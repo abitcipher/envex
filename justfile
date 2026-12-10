@@ -20,6 +20,10 @@ release-images *args:
 compose-release dir:
     scripts/compose-release.py {{dir}}
 
+# The Debian/Ubuntu package into dist/
+deb *version:
+    scripts/build-deb.sh {{version}}
+
 down:
     docker compose --env-file .env -f deploy/compose.yaml down
 

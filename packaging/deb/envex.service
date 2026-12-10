@@ -1,0 +1,19 @@
+[Unit]
+Description=envex edge proxy (Envoy, xDS server, control plane)
+Documentation=https://github.com/abitcipher/envex
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/envex
+# Pulls this version's images the first time (they are cached afterwards).
+ExecStart=/usr/bin/envex up
+ExecReload=/usr/bin/envex up
+ExecStop=/usr/bin/envex down
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target

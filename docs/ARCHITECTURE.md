@@ -470,9 +470,29 @@ Steps:
    start before `xds_server` had a DNS name and then stall on the host's
    search domain: Envoy `depends_on` xds_server, and its resolver skips
    search domains. Not pushed yet: publishing is asked first.
-2. **The package**: `.deb` layout, systemd unit, `envex` command with the
-   setup wizard, maintainer scripts (config kept on upgrade and removal,
-   purged only with `purge`).
+2. ✅ **The package.** `scripts/build-deb.sh [VERSION]` →
+   `dist/envex_<version>_all.deb` (no binaries, so one package for amd64
+   and arm64; depends on `docker.io | docker-ce` and `docker-compose-v2 |
+   docker-compose-plugin | docker-compose (>= 2.17)`). Layout: the release
+   compose file, `release.env` and Envoy's bootstrap in `/opt/envex/deploy`;
+   `compose-tcp.sh` and `remote-kit.sh` in `/opt/envex/scripts`; settings
+   in `/etc/envex/envex.env` (made on first install: a random
+   `SECRET_KEY_BASE`, routes and Wasm folders in `/etc/envex`, every option
+   from `.env.example` commented; mode 600; `/opt/envex/.env` links to it);
+   `envex.service` (oneshot, `envex up`/`envex down`). The `envex` command:
+   `setup` (wizard, or flags for scripts: `--domain`, `--acme
+   production|staging|off`, `--console-public|private`,
+   `--admin-password-stdin`, `--yes`), `start|stop|restart`, `status`,
+   `logs`, `admin-password`, `edit`, `pull`, `doctor` (Docker, Compose
+   version, ports 80/443 taken, DNS of `console.<domain>`), `console`,
+   `remote-kit`. It works without systemd too (containers, WSL): then it
+   runs Compose itself. Upgrade: a running envex restarts on the new
+   images, settings untouched; remove stops it and keeps settings and data
+   volumes; purge deletes `/etc/envex` and prints how to delete the
+   volumes. Only missing images are pulled. `scripts/deb-test.sh DIR
+   [DISTRO]` runs all of this on a clean distribution (a plain container
+   installs, a docker:dind container is the engine; 24 checks): passed on
+   Debian 13 on the VPS.
 3. **Tests and release**: install, upgrade and removal on clean Debian 12/13
    and Ubuntu 22.04/24.04; a GitHub Release with the .deb (asked first).
 4. **User guide (English)**: overview, install, first route, the console,

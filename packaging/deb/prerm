@@ -1,0 +1,20 @@
+#!/bin/sh
+# envex prerm: on removal, stop and remove the containers (their data
+# volumes stay). Upgrades leave everything running.
+set -e
+
+case "$1" in
+  remove|deconfigure)
+    if [ -d /run/systemd/system ]; then
+      systemctl disable --now envex.service >/dev/null 2>&1 || true
+    fi
+    if command -v docker >/dev/null 2>&1 && [ -f /opt/envex/deploy/compose.yaml ]; then
+      cd /opt/envex/deploy
+      files="-f compose.yaml"
+      [ -f compose.tcp.yaml ] && files="$files -f compose.tcp.yaml"
+      docker compose --env-file release.env --env-file /etc/envex/envex.env $files down >/dev/null 2>&1 || true
+    fi
+    ;;
+esac
+
+exit 0
