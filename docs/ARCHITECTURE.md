@@ -508,10 +508,12 @@ Steps:
    QEMU (software emulation inside a plain container, no /dev/kvm; ~1 h)
    and checks what containers can't: setup enables `envex.service`,
    `systemctl restart|stop|start`, envex back after a reboot, removal
-   disables it, purge leaves no unit. Passed on the VPS (systemd 257). Its
-   upgrade step was skipped in that run (files in /tmp, emptied on reboot;
-   fixed: /var/tmp); upgrades passed in the container tests. Release: not
-   yet (asked first).
+   disables it, purge leaves no unit. Passed on the VPS (systemd 257), 24 checks
+   including the upgrade through systemd after a reboot.
+   ✅ Released 2026-12-11: tag `v0.18.0`, GitHub Release with
+   `envex_0.18.0_all.deb` and `SHA256SUMS`, public images on ghcr.io
+   (amd64 and arm64). The published package, installed from the release
+   page with images pulled from ghcr.io, passed `deb-test.sh` on Debian 13.
 4. **User guide (English)**: overview, install, first route, the console,
    labels and route files, policies and sign-in, the Connector, TCP/UDP and
    TLS passthrough, certificates, users, several servers, Kubernetes,
