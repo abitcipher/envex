@@ -504,8 +504,14 @@ Steps:
    | Ubuntu 24.04 | docker.io 29.1, docker-compose-v2 2.40 (Ubuntu) | passed |
    | Ubuntu 22.04 | docker.io 29.1, docker-compose-v2 2.40 (Ubuntu) | passed |
 
-   The test containers have no systemd: `envex.service` itself (boot,
-   `systemctl`) still needs a real host. Release: not yet (asked first).
+   systemd: `scripts/deb-vm-test.sh DIR` boots a Debian 13 cloud image in
+   QEMU (software emulation inside a plain container, no /dev/kvm; ~1 h)
+   and checks what containers can't: setup enables `envex.service`,
+   `systemctl restart|stop|start`, envex back after a reboot, removal
+   disables it, purge leaves no unit. Passed on the VPS (systemd 257). Its
+   upgrade step was skipped in that run (files in /tmp, emptied on reboot;
+   fixed: /var/tmp); upgrades passed in the container tests. Release: not
+   yet (asked first).
 4. **User guide (English)**: overview, install, first route, the console,
    labels and route files, policies and sign-in, the Connector, TCP/UDP and
    TLS passthrough, certificates, users, several servers, Kubernetes,

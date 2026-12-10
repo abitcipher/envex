@@ -61,7 +61,8 @@ removal; `apt purge envex` deletes them. Route files go in
 `/etc/envex/routes/`. `scripts/build-deb.sh` builds the package, and
 `scripts/deb-test.sh` tests install, setup, upgrade, removal and purge on a
 clean distribution in containers (run it on a server, not your desktop:
-it starts a privileged Docker engine).
+it starts a privileged Docker engine); `scripts/deb-vm-test.sh` does the
+same with systemd and a reboot in an emulated VM.
 
 ### Kubernetes
 
