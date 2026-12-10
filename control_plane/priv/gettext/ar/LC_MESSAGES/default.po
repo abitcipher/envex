@@ -1,0 +1,4053 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Appearance"
+msgstr "المظهر"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Attempting to reconnect"
+msgstr "جارٍ إعادة الاتصال"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Browser language"
+msgstr "لغة المتصفح"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Browser language follows your browser's preferred languages and falls back to English. Saved in this browser (a cookie), so even the first page is in your language."
+msgstr "يتبع خيار «لغة المتصفح» اللغات المفضلة في متصفحك، وإلا فالإنجليزية. يُحفظ في هذا المتصفح (ملف تعريف ارتباط)، لذا تظهر حتى الصفحة الأولى بلغتك."
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Certificates"
+msgstr "الشهادات"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connector"
+msgstr "الموصِّل"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Console"
+msgstr "وحدة التحكم"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy control plane"
+msgstr "مستوى التحكم في Envoy"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy proxies"
+msgstr "وكلاء Envoy"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoys"
+msgstr "Envoy"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Generation"
+msgstr "الجيل"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Inspector"
+msgstr "المُفتِّش"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Language"
+msgstr "اللغة"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Policies"
+msgstr "السياسات"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Requests"
+msgstr "الطلبات"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Route tester"
+msgstr "مختبِر المسارات"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Routes"
+msgstr "المسارات"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Servers"
+msgstr "الخوادم"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Services"
+msgstr "الخدمات"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/certificates_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Settings"
+msgstr "الإعدادات"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Skip to content"
+msgstr "انتقل إلى المحتوى"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Something went wrong!"
+msgstr "حدث خطأ ما!"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "This browser"
+msgstr "هذا المتصفح"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Timeline"
+msgstr "الخط الزمني"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "We can't find the internet"
+msgstr "لا يوجد اتصال بالإنترنت"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "beta"
+msgstr "تجريبي"
+
+#: lib/envex_web/components/core_components.ex
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "close"
+msgstr "إغلاق"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} change"
+msgid_plural "%{count} changes"
+msgstr[0] "%{count} تغيير"
+msgstr[1] "%{count} تغيير"
+msgstr[2] "%{count} تغييران"
+msgstr[3] "%{count} تغييرات"
+msgstr[4] "%{count} تغييرًا"
+msgstr[5] "%{count} تغيير"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} container"
+msgid_plural "%{count} containers"
+msgstr[0] "%{count} حاوية"
+msgstr[1] "%{count} حاوية"
+msgstr[2] "%{count} حاويتان"
+msgstr[3] "%{count} حاويات"
+msgstr[4] "%{count} حاوية"
+msgstr[5] "%{count} حاوية"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} endpoint"
+msgid_plural "%{count} endpoints"
+msgstr[0] "%{count} نقطة نهاية"
+msgstr[1] "%{count} نقطة نهاية"
+msgstr[2] "%{count} نقطتا نهاية"
+msgstr[3] "%{count} نقاط نهاية"
+msgstr[4] "%{count} نقطة نهاية"
+msgstr[5] "%{count} نقطة نهاية"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} event"
+msgid_plural "%{count} events"
+msgstr[0] "%{count} حدث"
+msgstr[1] "%{count} حدث"
+msgstr[2] "%{count} حدثان"
+msgstr[3] "%{count} أحداث"
+msgstr[4] "%{count} حدثًا"
+msgstr[5] "%{count} حدث"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} rejected a config"
+msgid_plural "%{count} rejected a config"
+msgstr[0] "%{count} رفضت الإعداد"
+msgstr[1] "%{count} رفض الإعداد"
+msgstr[2] "%{count} رفضا الإعداد"
+msgstr[3] "%{count} رفضت الإعداد"
+msgstr[4] "%{count} رفضت الإعداد"
+msgstr[5] "%{count} رفضت الإعداد"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} request"
+msgid_plural "%{count} requests"
+msgstr[0] "%{count} طلب"
+msgstr[1] "%{count} طلب"
+msgstr[2] "%{count} طلبان"
+msgstr[3] "%{count} طلبات"
+msgstr[4] "%{count} طلبًا"
+msgstr[5] "%{count} طلب"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} resource"
+msgid_plural "%{count} resources"
+msgstr[0] "%{count} مورد"
+msgstr[1] "%{count} مورد"
+msgstr[2] "%{count} موردان"
+msgstr[3] "%{count} موارد"
+msgstr[4] "%{count} موردًا"
+msgstr[5] "%{count} مورد"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} route"
+msgid_plural "%{count} routes"
+msgstr[0] "%{count} مسار"
+msgstr[1] "%{count} مسار"
+msgstr[2] "%{count} مساران"
+msgstr[3] "%{count} مسارات"
+msgstr[4] "%{count} مسارًا"
+msgstr[5] "%{count} مسار"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} warning"
+msgid_plural "%{count} warnings"
+msgstr[0] "%{count} تحذير"
+msgstr[1] "%{count} تحذير"
+msgstr[2] "%{count} تحذيران"
+msgstr[3] "%{count} تحذيرات"
+msgstr[4] "%{count} تحذيرًا"
+msgstr[5] "%{count} تحذير"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{errors} of %{count} request"
+msgid_plural "%{errors} of %{count} requests"
+msgstr[0] "%{errors} من %{count} طلب"
+msgstr[1] "%{errors} من %{count} طلب"
+msgstr[2] "%{errors} من %{count} طلب"
+msgstr[3] "%{errors} من %{count} طلبات"
+msgstr[4] "%{errors} من %{count} طلبًا"
+msgstr[5] "%{errors} من %{count} طلب"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} has no certificate."
+msgstr "لا توجد شهادة لـ %{name}."
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{name}: %{rate} requests per second now, peak %{peak} in the last minute"
+msgstr "%{name}: الآن %{rate} طلب في الثانية، والذروة %{peak} في الدقيقة الأخيرة"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} draining"
+msgstr "%{n} قيد التفريغ"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} err"
+msgstr "%{n} خطأ"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} from files"
+msgstr "%{n} من الملفات"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} min"
+msgstr "%{n} د"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} of %{total} differ"
+msgstr "%{n} من %{total} مختلفة"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} only here"
+msgstr "%{n} هنا فقط"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{n}d ago"
+msgstr "قبل %{n} يوم"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{n}h ago"
+msgstr "قبل %{n} س"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{n}m ago"
+msgstr "قبل %{n} د"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{n}s ago"
+msgstr "قبل %{n} ث"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{req} req · %{conn} conn"
+msgstr "%{req} طلب · %{conn} اتصال"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{type} rejected: %{error}"
+msgstr "رُفض %{type}: %{error}"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{type} version %{version} accepted"
+msgstr "قُبل %{type} الإصدار %{version}"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{type} version %{version} sent, awaiting ACK"
+msgstr "أُرسل %{type} الإصدار %{version}، بانتظار ACK"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{type}: not subscribed"
+msgstr "%{type}: غير مشترك"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{up}/%{all} serving"
+msgstr "%{up}/%{all} في الخدمة"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "(compressed body, %{n} bytes)"
+msgstr "(محتوى مضغوط، %{n} بايت)"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "95th percentile latency"
+msgstr "زمن الاستجابة عند المئين 95"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "A rate limit is counted by each Envoy for the whole route, separately for GET/HEAD/OPTIONS and for other methods."
+msgstr "يحسب كل Envoy حد المعدل للمسار كله، بشكل منفصل لـ GET/HEAD/OPTIONS وللطرق الأخرى."
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "A remote server: its Envoy and agent connect to %{endpoint} with mutual TLS."
+msgstr "خادم بعيد: يتصل Envoy الخاص به ووكيله بـ %{endpoint} عبر TLS متبادل."
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "A route's own options (e.g. `edge.ratelimit`) come last."
+msgstr "تُطبق خيارات المسار الخاصة به (مثل `edge.ratelimit`) في النهاية."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "ACME contact email"
+msgstr "بريد ACME للتواصل"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "ACME directory"
+msgstr "دليل ACME"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "ACME is off: set `ENVEX_ACME_DIRECTORY`."
+msgstr "ACME متوقف: اضبط `ENVEX_ACME_DIRECTORY`."
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "ACME off"
+msgstr "ACME متوقف"
+
+#: lib/envex/settings.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "API tokens"
+msgstr "رموز API"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "About %{topic}"
+msgstr "حول «%{topic}»"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Accepted version"
+msgstr "الإصدار المقبول"
+
+#: lib/envex_web/components/core_components.ex
+#, elixir-autogen, elixir-format
+msgid "Actions"
+msgstr "إجراءات"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Add `edge.tls=true` to a container. Its hosts get certificates, then HTTP redirects to HTTPS."
+msgstr "أضف `edge.tls=true` إلى حاوية. تحصل مضيفاتها على شهادات، ثم يُعاد توجيه HTTP إلى HTTPS."
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Add a server"
+msgstr "إضافة خادم"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Add labels to a container on the `envex_edge` network:"
+msgstr "أضف تسميات إلى حاوية على الشبكة `envex_edge`:"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Additions are batched for this long; drains and removals are pushed at once."
+msgstr "تُجمع الإضافات طوال هذه المدة؛ ويُرسل التفريغ والإزالة فورًا."
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Address"
+msgstr "العنوان"
+
+#: lib/envex_web/live/proxies_live.ex
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Admin"
+msgstr "الإدارة"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Admin password"
+msgstr "كلمة مرور المشرف"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Admin user name"
+msgstr "اسم مستخدم المشرف"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Agent"
+msgstr "الوكيل"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "All %{n} in sync"
+msgstr "كل الـ %{n} متزامنة"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Allowed clients"
+msgstr "العملاء المسموح لهم"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Answered by Envoy with this redirect"
+msgstr "يجيب Envoy بإعادة التوجيه هذه"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Any status"
+msgstr "أي حالة"
+
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Applied version %{version}."
+msgstr "طُبق الإصدار %{version}."
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "As sent to Envoy (proto JSON)"
+msgstr "كما أُرسل إلى Envoy (proto JSON)"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Attempt %{n} · next try in %{time}"
+msgstr "المحاولة %{n} · التالية بعد %{time}"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Browser preferences reset to defaults"
+msgstr "أُعيدت تفضيلات المتصفح إلى الافتراضي"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Busiest routes"
+msgstr "أكثر المسارات ازدحامًا"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Can't add %{name}: %{reason}"
+msgstr "تعذرت إضافة %{name}: %{reason}"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Can't reach xds_server"
+msgstr "تعذر الوصول إلى xds_server"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Can't read Envoy's admin API"
+msgstr "تعذرت قراءة واجهة إدارة Envoy"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Certificate"
+msgstr "الشهادة"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Certificate authority for edge.tls=true routes, e.g. Let's Encrypt. Off: only certificates already on disk are served."
+msgstr "جهة إصدار الشهادات لمسارات edge.tls=true، مثل Let's Encrypt. متوقف: تُستخدم فقط الشهادات الموجودة على القرص."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Certificate directory"
+msgstr "دليل الشهادات"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Change debounce (ms)"
+msgstr "تأخير تجميع التغييرات (مللي ثانية)"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Classic"
+msgstr "كلاسيكي"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Client"
+msgstr "العميل"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Color theme"
+msgstr "سمة الألوان"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Compare intended vs. running config"
+msgstr "قارن الإعداد المقصود بالإعداد العامل"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connected"
+msgstr "متصل"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connected data-plane nodes and the config version each one accepted."
+msgstr "عقد مستوى البيانات المتصلة وإصدار الإعداد الذي قبلته كل منها."
+
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connected to the edge network; Envoy can reach it now."
+msgstr "اتصلت بشبكة edge؛ يمكن لـ Envoy الوصول إليها الآن."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Console access"
+msgstr "الوصول إلى وحدة التحكم"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Container"
+msgstr "الحاوية"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Copy"
+msgstr "نسخ"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Copy it now: it is stored only as a hash and won't be shown again."
+msgstr "انسخه الآن: يُحفظ كتجزئة فقط ولن يُعرض مرة أخرى."
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Create kit"
+msgstr "إنشاء الحزمة"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Create token"
+msgstr "إنشاء رمز"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Creates the server's certificate and a kit to install there: Envoy, the agent (it reports that server's containers) and a read-only Docker socket proxy. They connect to %{endpoint}; this server must publish that port (ENVEX_REMOTE_PORT) and allow the new server's address through its firewall. Adding a name again replaces its certificate (the old kit stops working)."
+msgstr "ينشئ شهادة الخادم وحزمة لتثبيتها هناك: Envoy، والوكيل (يبلغ عن حاويات ذلك الخادم)، ووكيل مقبس Docker للقراءة فقط. تتصل هذه بـ %{endpoint}؛ يجب على هذا الخادم نشر ذلك المنفذ (ENVEX_REMOTE_PORT) والسماح بعنوان الخادم الجديد في جداره الناري. إضافة الاسم مجددًا تستبدل شهادته (وتتوقف الحزمة القديمة عن العمل)."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Dark"
+msgstr "داكن"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Data plane"
+msgstr "مستوى البيانات"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Declared in the route file %{file}"
+msgstr "مُعلن في ملف المسارات %{file}"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Default topology view"
+msgstr "عرض الطوبولوجيا الافتراضي"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Define one on any container, then attach it by name:"
+msgstr "عرّفها على أي حاوية، ثم أرفقها بالاسم:"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Defined by"
+msgstr "عرّفها"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Detail"
+msgstr "تفصيل"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Details"
+msgstr "التفاصيل"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Docker API"
+msgstr "واجهة Docker"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Docker discovery"
+msgstr "اكتشاف Docker"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Docker labels starting with this prefix are read."
+msgstr "تُقرأ تسميات Docker التي تبدأ بهذه البادئة."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Docker network shared by Envoy and routed containers."
+msgstr "شبكة Docker المشتركة بين Envoy والحاويات الموجّهة."
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Done"
+msgstr "تم"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Download %{file}"
+msgstr "تنزيل %{file}"
+
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Draw routes: drag blocks and containers onto the canvas and connect them. Apply shows what changes in Envoy first."
+msgstr "ارسم المسارات: اسحب الكتل والحاويات إلى اللوحة وصِلها. يعرض «تطبيق» أولًا ما سيتغير في Envoy."
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Duration"
+msgstr "المدة"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Edge network"
+msgstr "شبكة Edge"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Endpoints"
+msgstr "نقاط النهاية"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Endpoints of %{service}"
+msgstr "نقاط نهاية %{service}"
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "Enter a user name and password."
+msgstr "أدخل اسم المستخدم وكلمة المرور."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Enter a valid host and path."
+msgstr "أدخل مضيفًا ومسارًا صالحين."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy HTTP listener port"
+msgstr "منفذ مستمع HTTP في Envoy"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy HTTPS listener port"
+msgstr "منفذ مستمع HTTPS في Envoy"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy admin APIs"
+msgstr "واجهات إدارة Envoy"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy answers 503 for this service. Check the containers' health."
+msgstr "يرد Envoy بـ 503 لهذه الخدمة. تحقق من سلامة الحاويات."
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy config (intended)"
+msgstr "إعداد Envoy (المقصود)"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy connects to xds_server on startup. Check the envoy container's logs."
+msgstr "يتصل Envoy بـ xds_server عند الإقلاع. راجع سجلات حاوية envoy."
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy details"
+msgstr "تفاصيل Envoy"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy dials xds_server (port 18000) from its bootstrap. If xds_server is down, the status bar says so."
+msgstr "يتصل Envoy بـ xds_server (المنفذ 18000) وفق bootstrap الخاص به. إذا توقف xds_server يظهر ذلك في شريط الحالة."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy listener the route tester sends requests to."
+msgstr "مستمع Envoy الذي يرسل إليه مختبر المسارات الطلبات."
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy response flags: %{flags}"
+msgstr "أعلام استجابة Envoy: %{flags}"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy's answer"
+msgstr "رد Envoy"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "Error:"
+msgstr "خطأ:"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Every labelled container is routed as declared."
+msgstr "كل حاوية ذات تسميات موجّهة كما أُعلن."
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Every option of the console in one place. Preferences apply to this browser; server settings come from the deployment's environment."
+msgstr "كل خيارات وحدة التحكم في مكان واحد. تنطبق التفضيلات على هذا المتصفح؛ وتأتي إعدادات الخادم من بيئة النشر."
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Every server with an Envoy managed by envex: this one and remote ones. A route is served by every server unless it names some (edge.servers, the Connector's Servers field); a remote server's own containers are served there only."
+msgstr "كل خادم فيه Envoy يديره envex: هذا الخادم والخوادم البعيدة. تخدم كل الخوادم المسار ما لم يسمِّ خوادم بعينها (edge.servers، حقل «الخوادم» في الموصل)؛ وتُخدم حاويات الخادم البعيد الخاصة به هناك فقط."
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Everything"
+msgstr "الكل"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Expires"
+msgstr "ينتهي"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Filter by host, path, route or service"
+msgstr "صفِّ حسب المضيف أو المسار أو الوجهة أو الخدمة"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Filter by host, path, service, policy…"
+msgstr "صفِّ حسب المضيف، المسار، الخدمة، السياسة…"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Filter routes"
+msgstr "تصفية المسارات"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Filter timeline"
+msgstr "تصفية الخط الزمني"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Fix the labels; envex picks up the change at once"
+msgstr "صحح تسمياتك؛ يلتقط envex التغيير فورًا"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the routing plan, using Envoy's matching order"
+msgstr "من خطة التوجيه، بترتيب مطابقة Envoy"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Full resync interval (ms)"
+msgstr "فاصل إعادة المزامنة الكاملة (مللي ثانية)"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Full snapshot JSON"
+msgstr "JSON اللقطة كاملة"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Full timeline"
+msgstr "الخط الزمني كاملًا"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Generation %{n}"
+msgstr "الجيل %{n}"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Generations"
+msgstr "الأجيال"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Goes to"
+msgstr "يذهب إلى"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS & certificates"
+msgstr "HTTPS والشهادات"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS for routes labelled edge.tls=true. Certificates are issued and renewed automatically (ACME HTTP-01 through Envoy)."
+msgstr "HTTPS للمسارات ذات التسمية edge.tls=true. تُصدر الشهادات وتُجدد تلقائيًا (ACME HTTP-01 عبر Envoy)."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS to backend"
+msgstr "HTTPS إلى الخلفية"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS to the backend without checking its certificate (backend.tls.insecure)"
+msgstr "HTTPS إلى الخلفية دون التحقق من شهادتها (backend.tls.insecure)"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS to the backend, certificate checked for %{name}"
+msgstr "HTTPS إلى الخلفية، والشهادة يُتحقق منها لـ %{name}"
+
+#: lib/envex_web/live/certificates_live.ex
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Host"
+msgstr "المضيف"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Host and path rules, in the order Envoy evaluates them."
+msgstr "قواعد المضيف والمسار بالترتيب الذي يقيّمها به Envoy."
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Host header"
+msgstr "ترويسة Host"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Host must be a hostname, optionally with :port."
+msgstr "يجب أن يكون المضيف اسم مضيف، مع :منفذ اختياريًا."
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Host, path, route, service…"
+msgstr "مضيف، مسار، وجهة، خدمة…"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hosts"
+msgstr "المضيفات"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hover or focus a node to trace its path · select it to open details"
+msgstr "مرر المؤشر أو ركّز على عقدة لتتبع مسارها · اخترها لفتح التفاصيل"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "How policies combine"
+msgstr "كيف تتجمع السياسات"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Inspector views"
+msgstr "عروض المفتش"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Intended vs. running"
+msgstr "المقصود مقابل العامل"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Interactive"
+msgstr "تفاعلي"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Interactive adds pan, zoom and path tracing (loads ~190 KB once). Classic is a plain drawing with no extra download. If Interactive fails to load, Classic is shown automatically."
+msgstr "يضيف التفاعلي التحريك والتكبير وتتبع المسارات (يحمّل نحو 190 ك.ب مرة واحدة). الكلاسيكي رسم بسيط دون تنزيل إضافي. إذا تعذر تحميل التفاعلي يُعرض الكلاسيكي تلقائيًا."
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Issuer"
+msgstr "المُصدر"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Kept in memory: the last 500 events"
+msgstr "محفوظة في الذاكرة: آخر 500 حدث"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Kit for %{name} is ready (one download, within 15 minutes)."
+msgstr "حزمة %{name} جاهزة (تنزيل واحد خلال 15 دقيقة)."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Label prefix"
+msgstr "بادئة التسميات"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Labelled but not routed"
+msgstr "ذات تسميات لكن غير موجّهة"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Last 30 kept"
+msgstr "يُحتفظ بآخر 30"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Last minute, as Envoy reports it (pushed every second)"
+msgstr "الدقيقة الأخيرة كما يبلغ عنها Envoy (تُرسل كل ثانية)"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Latency p95"
+msgstr "زمن الاستجابة p95"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Let's Encrypt staging · untrusted test certificates"
+msgstr "بيئة اختبار Let's Encrypt · شهادات اختبار غير موثوقة"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Light"
+msgstr "فاتح"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Live requests"
+msgstr "الطلبات المباشرة"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Live routing state, from Docker labels to what every Envoy runs."
+msgstr "حالة التوجيه مباشرة، من تسميات Docker إلى ما يشغله كل Envoy."
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Live · newest first · up to %{rows} rows · sampled to at most %{rate} per second"
+msgstr "مباشر · الأحدث أولًا · حتى %{rows} صف · عينات بحد أقصى %{rate} في الثانية"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Live, as Envoy reports them. In memory only; query strings are never kept."
+msgstr "مباشرة كما يبلغ عنها Envoy. في الذاكرة فقط؛ ولا تُحفظ سلاسل الاستعلام أبدًا."
+
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Loading the editor…"
+msgstr "جارٍ تحميل المحرر…"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Loading…"
+msgstr "جارٍ التحميل…"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Look inside every stage: plan → rendered Envoy config → what Envoy actually runs."
+msgstr "انظر داخل كل مرحلة: الخطة ← إعداد Envoy المُولد ← ما يشغّله Envoy فعلًا."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Lua middleware, in order"
+msgstr "برمجيات Lua الوسيطة، بالترتيب"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "More information"
+msgstr "مزيد من المعلومات"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "New API token"
+msgstr "رمز API جديد"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "New token name"
+msgstr "اسم الرمز الجديد"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "No Envoy admin endpoint configured (ENVOY_ADMIN_URLS)."
+msgstr "لم تُضبط أي نقطة نهاية لإدارة Envoy (ENVOY_ADMIN_URLS)."
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "No Envoy connected"
+msgstr "لا يوجد Envoy متصل"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "No HTTPS routes yet"
+msgstr "لا مسارات HTTPS بعد"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "No container defines a policy yet"
+msgstr "لا توجد حاوية تعرّف سياسة بعد"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "No endpoints"
+msgstr "لا نقاط نهاية"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "No events match"
+msgstr "لا أحداث مطابقة"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "No named policies"
+msgstr "لا سياسات مسماة"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "No plan yet"
+msgstr "لا خطة بعد"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "No problems"
+msgstr "لا مشكلات"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "No requests in the last minute."
+msgstr "لا طلبات في الدقيقة الأخيرة."
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "No requests yet"
+msgstr "لا طلبات بعد"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "No response"
+msgstr "لا رد"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "No routes"
+msgstr "لا مسارات"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "No services"
+msgstr "لا خدمات"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "No tokens yet."
+msgstr "لا رموز بعد."
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "No upstream services yet"
+msgstr "لا خدمات upstream بعد"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "None: the request goes straight to the service."
+msgstr "لا شيء: يذهب الطلب مباشرة إلى الخدمة."
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing asks for HTTPS"
+msgstr "لا شيء يطلب HTTPS"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing is routed yet"
+msgstr "لم يُوجّه شيء بعد"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing yet"
+msgstr "لا شيء بعد"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "OK"
+msgstr "حسنًا"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Optional. The CA may send expiry warnings here."
+msgstr "اختياري. يمكن لجهة الإصدار إرسال تنبيهات انتهاء الصلاحية إلى هنا."
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Options"
+msgstr "الخيارات"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Options and policies"
+msgstr "الخيارات والسياسات"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Options for a single route go on its own labels, e.g. `edge.cors.origins=https://app.example.com`."
+msgstr "توضع خيارات مسار واحد في تسمياته الخاصة، مثل `edge.cors.origins=https://app.example.com`."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Options set on this route's own labels"
+msgstr "خيارات مضبوطة في تسميات هذا المسار الخاصة"
+
+#: lib/envex_web/controllers/session_html.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Password"
+msgstr "كلمة المرور"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Path"
+msgstr "المسار"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Path is too long."
+msgstr "المسار طويل جدًا."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Path must not contain spaces or #."
+msgstr "لا يمكن أن يحتوي المسار على مسافات أو #."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Path must start with /."
+msgstr "يجب أن يبدأ المسار بـ /."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Path rule"
+msgstr "قاعدة المسار"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Paused · %{count} new request not shown"
+msgid_plural "Paused · %{count} new requests not shown"
+msgstr[0] "متوقف مؤقتًا · %{count} طلب جديد غير معروض"
+msgstr[1] "متوقف مؤقتًا · %{count} طلب جديد غير معروض"
+msgstr[2] "متوقف مؤقتًا · %{count} طلبان جديدان غير معروضين"
+msgstr[3] "متوقف مؤقتًا · %{count} طلبات جديدة غير معروضة"
+msgstr[4] "متوقف مؤقتًا · %{count} طلبًا جديدًا غير معروض"
+msgstr[5] "متوقف مؤقتًا · %{count} طلب جديد غير معروض"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Peer"
+msgstr "النظير"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Per Envoy, per resource type"
+msgstr "لكل Envoy، لكل نوع مورد"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Policies on the way"
+msgstr "السياسات على الطريق"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Policy %{name}"
+msgstr "السياسة %{name}"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Port"
+msgstr "المنفذ"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Port inside the Envoy container."
+msgstr "منفذ داخل حاوية Envoy."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Port inside the Envoy container; opened once the first certificate exists."
+msgstr "منفذ داخل حاوية Envoy؛ يُفتح فور وجود أول شهادة."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Ports Envoy forwards as plain TCP (databases and the like). Internal ones are reached from containers as envoy:<port>; public ones are published on this server (ENVEX_TCP_PORTS) and only answer allowed clients."
+msgstr "منافذ يمررها Envoy كـ TCP عادي (قواعد البيانات وما شابه). الداخلية يُوصل إليها من الحاويات بصيغة envoy:<port>؛ والعامة تُنشر على هذا الخادم (ENVEX_TCP_PORTS) ولا تجيب إلا العملاء المسموح لهم."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Predicted match"
+msgstr "المطابقة المتوقعة"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/policies_live.ex
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Problems"
+msgstr "المشكلات"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Public console"
+msgstr "وحدة تحكم عامة"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Pushes & ACKs"
+msgstr "الإرسالات وACK"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Re-read config_dump"
+msgstr "إعادة قراءة config_dump"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Reach"
+msgstr "النطاق"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Read-only access (through the socket proxy in compose)."
+msgstr "وصول للقراءة فقط (عبر وكيل المقبس في compose)."
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Read-only access to /api/v1 for scripts and monitoring: Authorization: Bearer <token>. Uptime checks can use /healthz without a token."
+msgstr "وصول للقراءة فقط إلى /api/v1 للبرامج النصية والمراقبة: Authorization: Bearer <token>. يمكن لفحوص التوفر استخدام /healthz دون رمز."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Read-only endpoints polled for health and config, as node-id=url pairs."
+msgstr "نقاط نهاية للقراءة فقط يُستعلم منها عن السلامة والإعداد، كأزواج node-id=url."
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Recent activity"
+msgstr "النشاط الأخير"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Recent requests, newest first"
+msgstr "أحدث الطلبات، الأحدث أولًا"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Replicas may define the same policy; two different definitions of one name conflict."
+msgstr "يمكن للنسخ المتماثلة تعريف السياسة نفسها؛ أما تعريفان مختلفان للاسم نفسه فيتعارضان."
+
+#: lib/envex_web/live/requests_live.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Request"
+msgstr "الطلب"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Request failed: %{reason}"
+msgstr "فشل الطلب: %{reason}"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Requests appear here as Envoy handles them."
+msgstr "تظهر الطلبات هنا عندما يعالجها Envoy."
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Requests per second"
+msgstr "الطلبات في الثانية"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Requests per second, last 60 seconds: now %{rate}, peak %{peak}"
+msgstr "الطلبات في الثانية، آخر 60 ثانية: الآن %{rate}، الذروة %{peak}"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Reset browser preferences"
+msgstr "إعادة تعيين تفضيلات المتصفح"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Resume"
+msgstr "استئناف"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Reusable route options, defined and attached with labels. A route that asks for a policy that can't be used is held back, never served without it."
+msgstr "خيارات مسارات قابلة لإعادة الاستخدام، تُعرّف وتُرفق بالتسميات. المسار الذي يطلب سياسة غير صالحة يُحجز ولا يُخدم أبدًا من دونها."
+
+#: lib/envex_web/live/servers_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Revoke"
+msgstr "إبطال"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Revoke server “%{name}”? Its Envoy is disconnected at once and keeps its last config until you stop it; its containers are no longer routed."
+msgstr "إبطال الخادم «%{name}»؟ يُفصل Envoy الخاص به فورًا ويحتفظ بآخر إعداد حتى توقفه؛ ولن تُوجّه حاوياته بعد الآن."
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Revoke “%{name}”? Scripts using it will get 401 at once."
+msgstr "إبطال «%{name}»؟ ستتلقى البرامج النصية التي تستخدمه 401 فورًا."
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/requests_live.ex
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Route"
+msgstr "المسار"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Route tester target"
+msgstr "هدف مختبر المسارات"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Route → service"
+msgstr "المسار ← الخدمة"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Routes served"
+msgstr "المسارات المخدومة"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Routing changes"
+msgstr "تغييرات التوجيه"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Routing plan (IR)"
+msgstr "خطة التوجيه (IR)"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Safety net: re-list all containers periodically in case an event was missed."
+msgstr "شبكة أمان: إعادة سرد كل الحاويات دوريًا تحسبًا لتفويت حدث."
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Saved: %{setting}"
+msgstr "حُفظ: %{setting}"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Sending…"
+msgstr "جارٍ الإرسال…"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Server %{name} revoked: its Envoy and agent are refused from now on."
+msgstr "أُبطل الخادم %{name}: سيُرفض Envoy الخاص به ووكيله من الآن."
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "Server errors"
+msgstr "أخطاء الخادم"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Server errors (5xx)"
+msgstr "أخطاء الخادم (5xx)"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Server name"
+msgstr "اسم الخادم"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Server · read-only"
+msgstr "الخادم · للقراءة فقط"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Service"
+msgstr "الخدمة"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Settings sections"
+msgstr "أقسام الإعدادات"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Shared read-only with Envoy. Keys are readable by Envoy's group only."
+msgstr "مشتركة مع Envoy للقراءة فقط. لا يقرأ المفاتيح إلا مجموعة Envoy."
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Show password"
+msgstr "إظهار كلمة المرور"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Showing %{shown} of %{count} route"
+msgid_plural "Showing %{shown} of %{count} routes"
+msgstr[0] "عرض %{shown} من %{count} مسار"
+msgstr[1] "عرض %{shown} من %{count} مسار"
+msgstr[2] "عرض %{shown} من %{count} مسار"
+msgstr[3] "عرض %{shown} من %{count} مسارات"
+msgstr[4] "عرض %{shown} من %{count} مسارًا"
+msgstr[5] "عرض %{shown} من %{count} مسار"
+
+#: lib/envex_web/controllers/session_controller.ex
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "تسجيل الدخول"
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Sign in to continue"
+msgstr "سجّل الدخول للمتابعة"
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Sign in to the console"
+msgstr "تسجيل الدخول إلى وحدة التحكم"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Source"
+msgstr "المصدر"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "State"
+msgstr "الحالة"
+
+#: lib/envex_web/live/certificates_live.ex
+#: lib/envex_web/live/requests_live.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Status"
+msgstr "الحالة"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Stored as a PBKDF2 hash only. Set or change it with `just admin-password`; changing it signs every session out."
+msgstr "تُحفظ كتجزئة PBKDF2 فقط. اضبطها أو غيّرها بـ `just admin-password`؛ تغييرها يسجل خروج كل الجلسات."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "System"
+msgstr "النظام"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "System follows your operating system's light or dark setting."
+msgstr "«النظام» يتبع إعداد الفاتح أو الداكن في نظام التشغيل."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "TCP routes"
+msgstr "مسارات TCP"
+
+#: lib/envex_web/controllers/kit_controller.ex
+#, elixir-autogen, elixir-format
+msgid "That kit was already downloaded or has expired. Create it again."
+msgstr "نُزّلت تلك الحزمة من قبل أو انتهت صلاحيتها. أنشئها مجددًا."
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "That value isn't allowed."
+msgstr "هذه القيمة غير مسموح بها."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "The one console account."
+msgstr "الحساب الوحيد لوحدة التحكم."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "The path the app receives instead"
+msgstr "المسار الذي يتلقاه التطبيق بدلًا من ذلك"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "The planner hasn't produced a generation yet"
+msgstr "لم يُنتج المخطط أي جيل بعد"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "The same data is listed in:"
+msgstr "البيانات نفسها موجودة في:"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "The test request below comes from the console's own address, so the IP allow-list may answer it differently than it would answer you."
+msgstr "طلب الاختبار أدناه يأتي من عنوان وحدة التحكم نفسها، لذا قد تجيبه قائمة السماح بعناوين IP بشكل مختلف عما تجيبك."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "The test request below has no session, so expect the auth service's answer (usually a redirect to its login page, or 401)."
+msgstr "طلب الاختبار أدناه بلا جلسة، فتوقع رد خدمة المصادقة (عادة إعادة توجيه إلى صفحة تسجيل الدخول الخاصة بها، أو 401)."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "The test request below isn't signed in, so expect a redirect to the console login."
+msgstr "طلب الاختبار أدناه غير مسجل الدخول، فتوقع إعادة توجيه إلى تسجيل الدخول في وحدة التحكم."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "The test request below sends no credentials, so expect 401 here."
+msgstr "طلب الاختبار أدناه لا يرسل بيانات اعتماد، فتوقع 401 هنا."
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Then, on the new server:"
+msgstr "ثم، على الخادم الجديد:"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "These containers asked for traffic but aren't getting any"
+msgstr "طلبت هذه الحاويات حركة مرور لكنها لا تتلقاها"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "This server: envex runs here (ENVEX_SERVER)."
+msgstr "هذا الخادم: يعمل envex هنا (ENVEX_SERVER)."
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Time"
+msgstr "الوقت"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Time (UTC)"
+msgstr "الوقت (UTC)"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Token revoked"
+msgstr "أُبطل الرمز"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Token “%{name}” created"
+msgstr "أُنشئ الرمز «%{name}»"
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "Too many failed attempts. Try again in %{n} s."
+msgstr "محاولات فاشلة كثيرة جدًا. أعد المحاولة بعد %{n} ث."
+
+#: lib/envex/settings.ex
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Topology"
+msgstr "الطوبولوجيا"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Topology view"
+msgstr "عرض الطوبولوجيا"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Traffic"
+msgstr "حركة المرور"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Traffic (last minute)"
+msgstr "حركة المرور (الدقيقة الأخيرة)"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Type"
+msgstr "النوع"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Upstream"
+msgstr "Upstream"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Upstream clusters and their endpoints, as Docker, route files and each Envoy see them."
+msgstr "عناقيد upstream ونقاط نهايتها، كما يراها Docker وملفات المسارات وكل Envoy."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Upstream path"
+msgstr "مسار upstream"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Used by"
+msgstr "يستخدمها"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Used by browsers that haven't chosen a view."
+msgstr "للمتصفحات التي لم تختر عرضًا."
+
+#: lib/envex_web/controllers/session_html.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "User name"
+msgstr "اسم المستخدم"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Value"
+msgstr "القيمة"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "View settings"
+msgstr "إعدادات العرض"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Virtual host"
+msgstr "المضيف الافتراضي"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Waiting for Envoy"
+msgstr "بانتظار Envoy"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Waiting for the next plan…"
+msgstr "بانتظار الخطة التالية…"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Waiting for traffic"
+msgstr "بانتظار حركة المرور"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "Warning:"
+msgstr "تحذير:"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Weight"
+msgstr "الوزن"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "What changed, what was pushed, and what each Envoy said. Newest first."
+msgstr "ما الذي تغيّر وما الذي أُرسل وبمَ أجاب كل Envoy. الأحدث أولًا."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Where routing snapshots are applied."
+msgstr "حيث تُطبق لقطات التوجيه."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Which route handles a request? Computed from the current plan, then confirmed through Envoy."
+msgstr "أي مسار يعالج الطلب؟ يُحسب من الخطة الحالية ثم يُؤكد عبر Envoy."
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "Wrong user name or password."
+msgstr "اسم المستخدم أو كلمة المرور غير صحيحة."
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "`edge.policies=a,b` applies `a` then `b`; a later one wins for the same option, headers add up."
+msgstr "`edge.policies=a,b` يطبّق `a` ثم `b`؛ في الخيار نفسه يغلب اللاحق، وتُجمع الترويسات."
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "active health check %{check}"
+msgstr "فحص سلامة نشط %{check}"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "all in sync"
+msgstr "الكل متزامن"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "all serving"
+msgstr "الكل في الخدمة"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "anyone on envex_edge"
+msgstr "أي أحد على envex_edge"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/live/proxies_live.ex
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "applying"
+msgstr "قيد التطبيق"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "backend cert not checked"
+msgstr "شهادة الخلفية غير مُتحقق منها"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "cluster %{name}"
+msgstr "العنقود %{name}"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "compared with #%{n}"
+msgstr "مقارنة بـ #%{n}"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "config rejected"
+msgstr "رُفض الإعداد"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "conflicting definitions"
+msgstr "تعريفات متعارضة"
+
+#: lib/envex_web/live/servers_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "connected"
+msgstr "متصل"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "created %{date}"
+msgstr "أُنشئ %{date}"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "currently"
+msgstr "حاليًا"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "custom ACME CA"
+msgstr "جهة ACME مخصصة"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "dark"
+msgstr "داكن"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "default · set `%{env}` to change"
+msgstr "افتراضي · اضبط `%{env}` للتغيير"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "differs"
+msgstr "يختلف"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "down"
+msgstr "متوقف"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "draining"
+msgstr "قيد التفريغ"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "e.g. uptime-kuma, ci-deploy"
+msgstr "مثل uptime-kuma، ci-deploy"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "fingerprint %{fp}"
+msgstr "البصمة %{fp}"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "first generation kept"
+msgstr "أول جيل محفوظ"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "generation %{n}"
+msgstr "الجيل %{n}"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "healthy"
+msgstr "سليم"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "in %{count} day"
+msgid_plural "in %{count} days"
+msgstr[0] "خلال %{count} يوم"
+msgstr[1] "خلال %{count} يوم"
+msgstr[2] "خلال %{count} يومين"
+msgstr[3] "خلال %{count} أيام"
+msgstr[4] "خلال %{count} يومًا"
+msgstr[5] "خلال %{count} يوم"
+
+#: lib/envex_web/live/inspector_live.ex
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "in sync"
+msgstr "متزامن"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "in use"
+msgstr "قيد الاستخدام"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "intended"
+msgstr "المقصود"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "internal"
+msgstr "داخلي"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "invalid options"
+msgstr "خيارات غير صالحة"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "issued %{date}"
+msgstr "أُصدرت %{date}"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "just now"
+msgstr "الآن"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "last used"
+msgstr "آخر استخدام"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "light"
+msgstr "فاتح"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "median %{ms}"
+msgstr "الوسيط %{ms}"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "never used"
+msgstr "لم يُستخدم قط"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "no Envoy"
+msgstr "لا Envoy"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "no certificate"
+msgstr "لا شهادة"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "no container"
+msgstr "لا حاوية"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "no endpoint"
+msgstr "لا نقطة نهاية"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "no report yet"
+msgstr "لا تقرير بعد"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "no response"
+msgstr "لا رد"
+
+#: lib/envex_web/live/policies_live.ex
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "no route"
+msgstr "لا مسار"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "no traffic in the last minute"
+msgstr "لا حركة مرور في الدقيقة الأخيرة"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "none (refused)"
+msgstr "لا أحد (مرفوض)"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "none connected"
+msgstr "لا متصل"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "not defined"
+msgstr "غير معرّفة"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "not in Envoy"
+msgstr "ليس في Envoy"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "not in Envoy yet"
+msgstr "ليس في Envoy بعد"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "not set: console reachable only directly (SSH tunnel), never through Envoy"
+msgstr "غير مضبوط: لا يُوصل إلى وحدة التحكم إلا مباشرة (نفق SSH)، ولا يُوصل إليها عبر Envoy أبدًا"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "not subscribed"
+msgstr "غير مشترك"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "nothing"
+msgstr "لا شيء"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "only in Envoy"
+msgstr "في Envoy فقط"
+
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "own options"
+msgstr "خيارات خاصة"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name}"
+msgstr "السياسة %{name}"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "priority %{n}"
+msgstr "الأولوية %{n}"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "public"
+msgstr "عام"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "redirect"
+msgstr "إعادة توجيه"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "rejected"
+msgstr "مرفوض"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "running"
+msgstr "يعمل"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "sent"
+msgstr "أُرسل"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "serial %{serial}"
+msgstr "الرقم التسلسلي %{serial}"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "set (hidden)"
+msgstr "مضبوط (مخفي)"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "set by `%{env}`"
+msgstr "مضبوط بواسطة `%{env}`"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "starting"
+msgstr "قيد البدء"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "strip prefix"
+msgstr "إزالة البادئة"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "this server"
+msgstr "هذا الخادم"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "timeout %{ms} ms"
+msgstr "مهلة %{ms} مللي ثانية"
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "to %{host}, which uses envex sign-in"
+msgstr "إلى %{host}، الذي يستخدم تسجيل دخول envex"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "true: the console is routed at console.<domain> over HTTPS (needs a password)."
+msgstr "true: تُوجّه وحدة التحكم على console.<domain> عبر HTTPS (تتطلب كلمة مرور)."
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "under a minute"
+msgstr "أقل من دقيقة"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "unhealthy"
+msgstr "غير سليم"
+
+#: lib/envex_web/live/proxies_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "unreachable"
+msgstr "تعذر الوصول"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "up %{uptime}"
+msgstr "يعمل منذ %{uptime}"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "xDS state of %{node}"
+msgstr "حالة xDS لـ %{node}"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "xDS sync"
+msgstr "مزامنة xDS"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "xds_server bridge not running"
+msgstr "جسر xds_server لا يعمل"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "xds_server control API"
+msgstr "واجهة تحكم xds_server"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "− intended (xds_server) · + running (Envoy config_dump) · proto defaults omitted"
+msgstr "− المقصود (xds_server) · + العامل (config_dump في Envoy) · حُذفت قيم proto الافتراضية"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} nodes."
+msgstr "%{count} عقدة."
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{from} → %{to}: %{rps} req/s, %{err}% 5xx"
+msgstr "%{from} → %{to}: %{rps} طلب/ث، %{err}% 5xx"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{from} → %{to}: no traffic in the last 10 s"
+msgstr "%{from} → %{to}: لا حركة مرور في آخر 10 ث"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Endpoint"
+msgstr "نقطة النهاية"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "No routes yet. Start a container with edge.enable=true."
+msgstr "لا مسارات بعد. شغّل حاوية مع edge.enable=true."
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "The interactive view failed to load; showing the classic view."
+msgstr "تعذّر تحميل العرض التفاعلي؛ يُعرض العرض الكلاسيكي."
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Topology minimap"
+msgstr "خريطة مصغّرة للطوبولوجيا"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Topology: %{parts}."
+msgstr "الطوبولوجيا: %{parts}."
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "no healthy endpoint"
+msgstr "لا نقطة نهاية سليمة"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "status: %{status}"
+msgstr "الحالة: %{status}"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Declared in"
+msgstr "مُعلن في"
+
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Disable"
+msgstr "تعطيل"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Disable route %{name}? Envoy stops serving it until you enable it again."
+msgstr "تعطيل المسار %{name}؟ يتوقف Envoy عن خدمته حتى تفعّله مرة أخرى."
+
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Enable"
+msgstr "تفعيل"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Held back"
+msgstr "المحجوبة"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Route %{name} is disabled. It is listed under Held back until you enable it."
+msgstr "المسار %{name} معطّل. يظهر ضمن «المحجوبة» حتى تفعّله."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Route %{name} is enabled again."
+msgstr "المسار %{name} مفعّل مجددًا."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Routes envex leaves out on purpose: switched off here, or managed in the Connector instead of their labels or route file."
+msgstr "مسارات يستبعدها envex عمدًا: معطّلة هنا، أو تُدار في الموصِّل بدلًا من تسمياتها أو ملف المسارات."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Stop serving this route; its labels, route file or blocks stay as they are"
+msgstr "إيقاف خدمة هذا المسار؛ تبقى تسمياته أو ملف المسارات أو الكتل كما هي"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Why"
+msgstr "السبب"
+
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "disabled"
+msgstr "معطّل"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "managed in the Connector"
+msgstr "يُدار في الموصِّل"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "remove its blocks there to hand it back"
+msgstr "احذف كتله هناك لإعادته"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "%{action} %{name}? Requests to it fail meanwhile."
+msgstr "%{action} %{name}؟ ستفشل الطلبات إليه في هذه الأثناء."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "%{action}: %{name} — done."
+msgstr "%{action}: %{name} — تم."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} (all replicas)"
+msgstr "%{name} (كل النسخ المتماثلة)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} (not running)"
+msgstr "%{name} (لا يعمل)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "+%{n} more"
+msgstr "+%{n} أخرى"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "/ to one app, /api to another (path stripped)"
+msgstr "/ إلى تطبيق، و/api إلى آخر (مع حذف المسار)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "/api/x reaches the app as /x"
+msgstr "يصل /api/x إلى التطبيق بصيغة /x"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "301 permanent"
+msgstr "301 دائمة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "302 temporary"
+msgstr "302 مؤقتة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "307 temporary (keeps the method)"
+msgstr "307 مؤقتة (تحتفظ بالطريقة)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "308 permanent (keeps the method)"
+msgstr "308 دائمة (تحتفظ بالطريقة)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A .wasm file in deploy/wasm on this server."
+msgstr "ملف ‎.wasm في deploy/wasm على هذا الخادم."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A Docker container on this host"
+msgstr "حاوية Docker على هذا المضيف"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A URL like https://example.com (the visitor's path and query are kept) or https://example.com/new-page (the path is replaced)."
+msgstr "عنوان URL مثل https://example.com (يُحتفظ بمسار الزائر واستعلامه) أو https://example.com/new-page (يُستبدل المسار)."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A certificate is requested after Apply, once DNS points here."
+msgstr "تُطلب شهادة بعد التطبيق، حالما يشير DNS إلى هنا."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A host name pointed at this server"
+msgstr "اسم مضيف يشير إلى هذا الخادم"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A path on a domain (/api, /app…)"
+msgstr "مسار على نطاق (/api، /app…)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A service with a health check over two containers"
+msgstr "خدمة مع فحص سلامة على حاويتين"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A site on its own domain, with HTTPS"
+msgstr "موقع على نطاقه الخاص، مع HTTPS"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A test request didn't come back here: %{detail}. Check firewalls and anything in front (CDN, another proxy)."
+msgstr "لم يعد طلب الاختبار إلى هنا: %{detail}. تحقّق من الجدران النارية وكل ما يقع في الأمام (CDN، وكيل آخر)."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "About %{label}"
+msgstr "حول %{label}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Add"
+msgstr "إضافة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Addresses or networks that may connect (10.0.0.0/8, 203.0.113.7/32), comma-separated. Required on a published port."
+msgstr "العناوين أو الشبكات المسموح لها بالاتصال (10.0.0.0/8، 203.0.113.7/32)، مفصولة بفواصل. مطلوبة على المنفذ المنشور."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Another server, a URL, the host itself"
+msgstr "خادم آخر، عنوان URL، المضيف نفسه"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Apply"
+msgstr "تطبيق"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Apply to Envoy?"
+msgstr "التطبيق على Envoy؟"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Apply…"
+msgstr "تطبيق…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Arrange blocks in columns"
+msgstr "ترتيب الكتل في أعمدة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Auth service URL"
+msgstr "عنوان URL لخدمة المصادقة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Automatic certificates are off on this server (ENVEX_ACME_DIRECTORY)."
+msgstr "الشهادات التلقائية معطّلة على هذا الخادم (ENVEX_ACME_DIRECTORY)."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Basic auth"
+msgstr "Basic auth"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Basic auth (user names and password hashes)"
+msgstr "Basic auth (أسماء المستخدمين وتجزئات كلمات المرور)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Basic auth, Authelia & co, envex sign-in"
+msgstr "Basic auth وAuthelia وما شابه، تسجيل دخول envex"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Block id:"
+msgstr "معرّف الكتلة:"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Blocks"
+msgstr "الكتل"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Blocks and containers"
+msgstr "الكتل والحاويات"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "By default an error in this middleware answers 503 (fail-closed), so a broken check never lets anything through. Turn this on only for optional middleware (logging, extra headers)."
+msgstr "افتراضيًا، يُرجع الخطأ في هذه البرمجية الوسيطة الرمز 503 (fail-closed)، فلا يمرّر فحص معطوب أي شيء أبدًا. فعّل هذا فقط للبرمجيات الوسيطة الاختيارية (التسجيل، الترويسات الإضافية)."
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Canvas"
+msgstr "لوحة الرسم"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Certificate ready."
+msgstr "الشهادة جاهزة."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Certificate valid; renewing soon."
+msgstr "الشهادة صالحة؛ سيتم تجديدها قريبًا."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Check again"
+msgstr "تحقّق مجددًا"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Checking…"
+msgstr "جارٍ التحقق…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Checks"
+msgstr "الفحوصات"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Close"
+msgstr "إغلاق"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Comma-separated names"
+msgstr "أسماء مفصولة بفواصل"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Config"
+msgstr "الإعداد"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Connect"
+msgstr "توصيل"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Connect it now"
+msgstr "وصّلها الآن"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Container or compose service"
+msgstr "حاوية أو خدمة compose"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Containers"
+msgstr "الحاويات"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Containers on this host"
+msgstr "الحاويات على هذا المضيف"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Couldn't get a certificate: %{detail}. envex retries automatically."
+msgstr "تعذّر الحصول على شهادة: %{detail}. يعيد envex المحاولة تلقائيًا."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "DNS"
+msgstr "DNS"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Define on_request(handle) and/or on_response(handle) with Envoy's Lua API: handle:headers():get/add/replace/remove, handle:respond({[':status'] = '403'}, 'body') (then return true to stop), handle:httpCall(...), handle:logInfo(...). Each middleware runs in its own scope; syntax is checked before anything reaches Envoy."
+msgstr "عرّف on_request(handle) و/أو on_response(handle) باستخدام Lua API الخاصة بـ Envoy: handle:headers():get/add/replace/remove، handle:respond({[':status'] = '403'}, 'body') (ثم أعِد true للإيقاف)، handle:httpCall(...)، handle:logInfo(...). تعمل كل برمجية وسيطة في نطاقها الخاص؛ ويُفحص بناء الجملة قبل أن يصل أي شيء إلى Envoy."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Defined by labels or route files, e.g. baseline"
+msgstr "معرّفة بالتسميات أو ملفات المسارات، مثل baseline"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Delete"
+msgstr "حذف"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Domain"
+msgstr "النطاق"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Domain + paths"
+msgstr "نطاق + مسارات"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Domain checks"
+msgstr "فحوصات النطاق"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Domain names"
+msgstr "أسماء النطاقات"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Domain → container"
+msgstr "نطاق ← حاوية"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Don't check its certificate"
+msgstr "لا تتحقق من شهادتها"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Download as a route file (YAML)"
+msgstr "تنزيل كملف مسارات (YAML)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Drag them in from the left (or click them), then connect the Domain's right dot to the container. Add a Path, a Policy or Sign-in in between when you need them."
+msgstr "اسحبها من اليسار (أو انقر عليها)، ثم صِل النقطة اليمنى للنطاق بالحاوية. أضف مسارًا أو سياسة أو تسجيل دخول بينهما عند الحاجة."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Draw every route from labels and files as blocks; once applied, the Connector manages them"
+msgstr "ارسم كل المسارات من التسميات والملفات ككتل؛ بعد تطبيقها يديرها الموصِّل"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Draw this route as blocks; once applied, the Connector manages it and its labels or file entry are ignored"
+msgstr "ارسم هذا المسار ككتل؛ بعد تطبيقه يديره الموصِّل، وتُتجاهل تسمياته أو إدخاله في الملف"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy can't reach this container yet: connect it to the edge network"
+msgstr "لا يستطيع Envoy الوصول إلى هذه الحاوية بعد: وصّلها بشبكة edge"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy can't reach this container: it isn't on the %{network} network."
+msgstr "لا يستطيع Envoy الوصول إلى هذه الحاوية: ليست على الشبكة %{network}."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy listens on this port. Other containers reach it as envoy:<port> on envex_edge; from outside only if it is one of this server's published ports (ENVEX_TCP_PORTS): %{ports}."
+msgstr "يستمع Envoy على هذا المنفذ. تصل إليه الحاويات الأخرى بصيغة envoy:<port> على envex_edge؛ ومن الخارج فقط إذا كان أحد المنافذ المنشورة لهذا الخادم (ENVEX_TCP_PORTS): %{ports}."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy stops sending traffic to failing replicas"
+msgstr "يتوقف Envoy عن إرسال حركة المرور إلى النسخ المتماثلة الفاشلة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Export"
+msgstr "تصدير"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Exposed: %{ports}"
+msgstr "المكشوفة: %{ports}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "External"
+msgstr "خارجي"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Forward a port to a database or other TCP service (on this host or another server)"
+msgstr "تمرير منفذ إلى قاعدة بيانات أو خدمة TCP أخرى (على هذا المضيف أو خادم آخر)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Forward auth"
+msgstr "Forward auth"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Forward auth (Authelia, Authentik, oauth2-proxy)"
+msgstr "Forward auth (Authelia، Authentik، oauth2-proxy)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Get a certificate automatically"
+msgstr "الحصول على شهادة تلقائيًا"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Getting a certificate…"
+msgstr "جارٍ الحصول على شهادة…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTP/2 without TLS (h2c)"
+msgstr "HTTP/2 بدون TLS (h2c)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS"
+msgstr "HTTPS"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS is off for this domain."
+msgstr "HTTPS معطّل لهذا النطاق."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS to app"
+msgstr "HTTPS إلى التطبيق"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS to the app"
+msgstr "HTTPS إلى التطبيق"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Headers passed to the app"
+msgstr "الترويسات المُمرّرة إلى التطبيق"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Health check path"
+msgstr "مسار فحص السلامة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Held back until fixed (the rest applies):"
+msgstr "محجوبة حتى الإصلاح (يُطبَّق الباقي):"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Import"
+msgstr "استيراد"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Import all into the Connector"
+msgstr "استيراد الكل إلى الموصِّل"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Import failed."
+msgstr "فشل الاستيراد."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Internal: reachable from containers on envex_edge as envoy:%{port}."
+msgstr "داخلي: يمكن الوصول إليه من الحاويات على envex_edge بصيغة envoy:%{port}."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "JSON given to the plugin, e.g. {\"header\": \"x-a\", \"value\": \"1\"}. If Envoy can't start the plugin with it, envex holds back the routes using it (see Timeline) until you change it."
+msgstr "JSON يُمرَّر إلى الإضافة، مثل {\"header\": \"x-a\", \"value\": \"1\"}. إذا تعذّر على Envoy تشغيل الإضافة به، يحجب envex المسارات التي تستخدمها (انظر الخط الزمني) حتى تغيّره."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Kind"
+msgstr "النوع"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Leave empty to pass the visitor's"
+msgstr "اتركه فارغًا لتمرير ترويسة الزائر"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Let requests through if it fails"
+msgstr "السماح بمرور الطلبات إذا فشلت"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Live: version %{n}"
+msgstr "الحالية: الإصدار %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Load-balanced"
+msgstr "موزّع الحمل"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Logs"
+msgstr "السجلات"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Looking…"
+msgstr "جارٍ البحث…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Lua"
+msgstr "Lua"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Lua runs a short script; Wasm runs a compiled proxy-wasm plugin from deploy/wasm (Rust, Go, C++...). Lua middleware runs first, then Wasm, in the order of the blocks."
+msgstr "تشغّل Lua نصًا برمجيًا قصيرًا؛ وتشغّل Wasm إضافة proxy-wasm مُصرَّفة من deploy/wasm (Rust، Go، C++...). تعمل البرمجيات الوسيطة Lua أولًا، ثم Wasm، بترتيب الكتل."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Lua script"
+msgstr "نص Lua البرمجي"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Make a hash with %{command}; never a plain password."
+msgstr "أنشئ تجزئة باستخدام %{command}؛ لا تستخدم أبدًا كلمة مرور نصية صريحة."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Match"
+msgstr "المطابقة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Middleware"
+msgstr "البرمجية الوسيطة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Module"
+msgstr "الوحدة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Name in its certificate"
+msgstr "الاسم في شهادتها"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Named policies"
+msgstr "السياسات المسمّاة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "No DNS record yet. Add an A record: %{host} → %{here}."
+msgstr "لا يوجد سجل DNS بعد. أضف سجل A: %{host} → %{here}."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "No container matches."
+msgstr "لا توجد حاوية مطابقة."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "No output."
+msgstr "لا يوجد مخرَج."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "No running containers match."
+msgstr "لا توجد حاوية قيد التشغيل مطابقة."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Not carried over: %{options}"
+msgstr "لم يُنقل: %{options}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Not on envex_edge yet"
+msgstr "ليست على envex_edge بعد"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing applied yet"
+msgstr "لم يُطبَّق شيء بعد"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing applied yet."
+msgstr "لم يُطبَّق شيء بعد."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing selected"
+msgstr "لا شيء محدد"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "One per line. Point their DNS at this server first."
+msgstr "واحد في كل سطر. وجّه DNS الخاص بها إلى هذا الخادم أولًا."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Only for self-signed certificates"
+msgstr "للشهادات الموقّعة ذاتيًا فقط"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Only you get in (envex sign-in)"
+msgstr "أنت وحدك من يدخل (تسجيل دخول envex)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Permanent redirects are remembered by browsers and search engines; temporary ones aren't. 307/308 keep the request method (a POST stays a POST)."
+msgstr "تتذكر المتصفحات ومحركات البحث عمليات إعادة التوجيه الدائمة؛ أما المؤقتة فلا. يحتفظ 307/308 بطريقة الطلب (يبقى POST طلب POST)."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Points at %{addresses}, not this server (%{here}). Change the A record."
+msgstr "يشير إلى %{addresses}، لا إلى هذا الخادم (%{here}). غيّر سجل A."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Points at this server (%{addresses})."
+msgstr "يشير إلى هذا الخادم (%{addresses})."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Policy"
+msgstr "السياسة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Protected app"
+msgstr "تطبيق محمي"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Protocol to the app"
+msgstr "البروتوكول إلى التطبيق"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Protocol, health check, HTTPS to the app"
+msgstr "البروتوكول، فحص السلامة، HTTPS إلى التطبيق"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Public port: add allowed clients, or the route stays off."
+msgstr "منفذ عام: أضف العملاء المسموح لهم، وإلا يبقى المسار معطّلًا."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Public: published on this server, limited to the allowed clients."
+msgstr "عام: منشور على هذا الخادم، ومقصور على العملاء المسموح لهم."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Query parameters to remove"
+msgstr "معاملات الاستعلام المراد إزالتها"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Query parameters to set"
+msgstr "معاملات الاستعلام المراد تعيينها"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Rate limit, IP allow-list, CORS, headers…"
+msgstr "تحديد المعدل، قائمة IP المسموح بها، CORS، الترويسات…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Realm"
+msgstr "Realm"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Redirect"
+msgstr "إعادة التوجيه"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Redirect HTTP to HTTPS"
+msgstr "إعادة توجيه HTTP إلى HTTPS"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Redo"
+msgstr "إعادة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Redo (Ctrl+Shift+Z)"
+msgstr "إعادة (Ctrl+Shift+Z)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Refresh"
+msgstr "تحديث"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Remove"
+msgstr "إزالة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Request headers to remove"
+msgstr "ترويسات الطلب المراد إزالتها"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Request headers to set"
+msgstr "ترويسات الطلب المراد تعيينها"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Requests to it arrive at this Envoy."
+msgstr "تصل الطلبات إليه إلى Envoy هذا."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Resolves to %{addresses}; this server's address is unknown (set ENVEX_PUBLIC_IPS to compare)."
+msgstr "يُحلّ إلى %{addresses}؛ عنوان هذا الخادم غير معروف (عيّن ENVEX_PUBLIC_IPS للمقارنة)."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Response headers to remove"
+msgstr "ترويسات الاستجابة المراد إزالتها"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Response headers to set"
+msgstr "ترويسات الاستجابة المراد تعيينها"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Restart"
+msgstr "إعادة التشغيل"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Rewrite to"
+msgstr "إعادة الكتابة إلى"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Route %{name} drawn into the draft. Apply to let the Connector manage it."
+msgstr "رُسم المسار %{name} في المسودة. طبّقها ليديره الموصِّل."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Routes drawn into the draft: %{n}. Apply to let the Connector manage them."
+msgstr "المسارات المرسومة في المسودة: %{n}. طبّقها ليديرها الموصِّل."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Search blocks and containers"
+msgstr "البحث في الكتل والحاويات"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Search blocks, containers"
+msgstr "ابحث في الكتل والحاويات"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Select a block to change its settings. Select a connection and press Delete to remove it."
+msgstr "حدّد كتلة لتغيير إعداداتها. حدّد اتصالًا واضغط Delete لإزالته."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Selected block"
+msgstr "الكتلة المحددة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Send visitors to"
+msgstr "إرسال الزوار إلى"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Send visitors to another address (www → main domain, moved pages)"
+msgstr "إرسال الزوار إلى عنوان آخر (www ← النطاق الرئيسي، صفحات منقولة)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Set or remove headers and query parameters, with values like {client_ip} or {query:db}"
+msgstr "تعيين الترويسات ومعاملات الاستعلام أو إزالتها، بقيم مثل {client_ip} أو {query:db}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Sign-in"
+msgstr "تسجيل الدخول"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Start"
+msgstr "تشغيل"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Start with a Domain and a container"
+msgstr "ابدأ بنطاق وحاوية"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Start, stop and restart need Docker changes enabled (ENVEX_DOCKER_WRITE_HOST)."
+msgstr "يتطلب التشغيل والإيقاف وإعادة التشغيل تفعيل تغييرات Docker (ENVEX_DOCKER_WRITE_HOST)."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Stop"
+msgstr "إيقاف"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Strip the path"
+msgstr "حذف المسار"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "TCP port"
+msgstr "منفذ TCP"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Templates"
+msgstr "القوالب"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Tested once DNS points here."
+msgstr "يُختبر حالما يشير DNS إلى هنا."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The draft changed while this page was disconnected; showing the latest."
+msgstr "تغيّرت المسودة أثناء انقطاع اتصال هذه الصفحة؛ تُعرض الأحدث."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The draft was changed in another window; showing that version."
+msgstr "غُيّرت المسودة في نافذة أخرى؛ يُعرض ذلك الإصدار."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The editor failed to load. Reload the page; if it persists, check the browser console."
+msgstr "تعذّر تحميل المحرر. أعد تحميل الصفحة؛ وإذا استمر ذلك، تحقّق من وحدة تحكم المتصفح."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The path the app receives instead of the matched one: with /anower → /route123, /anower/x reaches the app as /route123/x. Leave empty to keep the path."
+msgstr "المسار الذي يستلمه التطبيق بدل المسار المطابق: مع /anower → /route123، يصل /anower/x إلى التطبيق بصيغة /route123/x. اتركه فارغًا للإبقاء على المسار."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The path the app receives instead. Leave empty to keep it."
+msgstr "المسار الذي يستلمه التطبيق بدلًا منه. اتركه فارغًا للإبقاء عليه."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The port the app listens on"
+msgstr "المنفذ الذي يستمع عليه التطبيق"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Tidy up"
+msgstr "ترتيب"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Timeout"
+msgstr "المهلة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Transform"
+msgstr "التحويل"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Undo"
+msgstr "تراجع"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Undo (Ctrl+Z)"
+msgstr "تراجع (Ctrl+Z)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Updated from another window."
+msgstr "حُدِّث من نافذة أخرى."
+
+#: lib/envex/settings.ex
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Users"
+msgstr "المستخدمون"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Values may use variables: {client_ip} (the visitor's address), {host}, {path} (with the query), {method}, {header:x-name} (a request header), {query:name} (a query parameter). Anything else is literal text."
+msgstr "يمكن أن تستخدم القيم متغيرات: {client_ip} (عنوان الزائر)، {host}، {path} (مع الاستعلام)، {method}، {header:x-name} (ترويسة طلب)، {query:name} (معامل استعلام). وكل ما عدا ذلك نص حرفي."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Version %{n} loaded into the draft; Apply to make it live."
+msgstr "حُمِّل الإصدار %{n} في المسودة؛ طبّقها لجعله الحالي."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Versions"
+msgstr "الإصدارات"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Waiting for its turn at the certificate authority."
+msgstr "ينتظر دوره لدى سلطة الشهادات."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Wasm plugin"
+msgstr "إضافة Wasm"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Which servers serve this; empty = all of them. Comma-separated. Connected now: %{servers}."
+msgstr "أي الخوادم تخدم هذا؛ فارغ = جميعها. مفصولة بفواصل. المتصلة الآن: %{servers}."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Working"
+msgstr "جارٍ العمل"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Your own code on each request and response: Lua, or a Wasm plugin from deploy/wasm (change headers, answer early, call another service)"
+msgstr "شيفرتك الخاصة على كل طلب واستجابة: Lua، أو إضافة Wasm من deploy/wasm (تغيير الترويسات، الرد مبكرًا، استدعاء خدمة أخرى)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "all servers"
+msgstr "كل الخوادم"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "allowed: %{n}"
+msgstr "المسموح: %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "also routed by its own labels"
+msgstr "يُوجَّه أيضًا بتسمياته الخاصة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "bcrypt/argon2id hash"
+msgstr "تجزئة bcrypt/argon2id"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "choose a container"
+msgstr "اختر حاوية"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "choose a kind"
+msgstr "اختر نوعًا"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "choose a module"
+msgstr "اختر وحدة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "choose…"
+msgstr "اختر…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "draft = live"
+msgstr "المسودة = الحالية"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "draft has changes"
+msgstr "في المسودة تغييرات"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "draft saved"
+msgstr "حُفظت المسودة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "e.g. 30s (default 15s)"
+msgstr "مثل 30s (الافتراضي 15s)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "enter a port"
+msgstr "أدخل منفذًا"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "enter an address"
+msgstr "أدخل عنوانًا"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "enter where to send visitors"
+msgstr "أدخل أين يُرسَل الزوار"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "envex sign-in"
+msgstr "تسجيل دخول envex"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "envex sign-in (your console account)"
+msgstr "تسجيل دخول envex (حسابك في وحدة التحكم)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "fail open"
+msgstr "تمرير عند الفشل"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "file %{name}"
+msgstr "ملف %{name}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "header"
+msgstr "ترويسة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "health %{path}"
+msgstr "السلامة %{path}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "host:port, https://host, or host.docker.internal:port for a service on this server"
+msgstr "host:port أو https://host أو host.docker.internal:port لخدمة على هذا الخادم"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "image %{image}"
+msgstr "الصورة %{image}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "is exactly"
+msgstr "يساوي تمامًا"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "labels"
+msgstr "التسميات"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "last 200 lines · stderr marked on the left"
+msgstr "آخر 200 سطر · stderr مُعلَّم على اليسار"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "lines: %{n}"
+msgstr "الأسطر: %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "no answer"
+msgstr "لا رد"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "no domain yet"
+msgstr "لا نطاق بعد"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "no exposed port"
+msgstr "لا منفذ مكشوف"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "no options yet"
+msgstr "لا خيارات بعد"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "none"
+msgstr "لا شيء"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "none set"
+msgstr "غير مضبوط"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "not on envex_edge"
+msgstr "ليست على envex_edge"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "not on envex_edge yet (Connect it from its block)"
+msgstr "ليست على envex_edge بعد (وصّلها من كتلتها)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "not running"
+msgstr "لا يعمل"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "nothing changed yet"
+msgstr "لم يتغير شيء بعد"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "off edge"
+msgstr "خارج edge"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "on envex_edge"
+msgstr "على envex_edge"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "option"
+msgstr "خيار"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "parameter"
+msgstr "معامل"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "port %{port}"
+msgstr "المنفذ %{port}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "ports %{ports}"
+msgstr "المنافذ %{ports}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "query %{n}"
+msgstr "الاستعلام %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "regular expression"
+msgstr "تعبير نمطي"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "request %{n}"
+msgstr "الطلب %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "response %{n}"
+msgstr "الاستجابة %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "routes: %{n}"
+msgstr "المسارات: %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "running: %{n}"
+msgstr "قيد التشغيل: %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "saving…"
+msgstr "جارٍ الحفظ…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "see Certificates"
+msgstr "انظر الشهادات"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "standalone"
+msgstr "مستقلة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "starts with"
+msgstr "يبدأ بـ"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "strip"
+msgstr "حذف المسار"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "unhealthy: %{n}"
+msgstr "غير سليمة: %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "user"
+msgstr "مستخدم"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "value"
+msgstr "قيمة"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "values"
+msgstr "القيم"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "www → main domain"
+msgstr "www ← النطاق الرئيسي"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "www.example.com redirects to example.com, which serves the app"
+msgstr "يعيد www.example.com التوجيه إلى example.com، الذي يقدّم التطبيق"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Add user"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Change password"
+msgstr ""
+
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Changes routing: the Connector, disabling routes, Docker actions."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Current password"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Delete “%{name}”? They are signed out at once."
+msgstr ""
+
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Everything, including users, API tokens and servers."
+msgstr ""
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Forgot your password? An admin can set a new one in Settings → Users. For the built-in admin, run `just admin-password` on the server; it also signs out its sessions."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "New password"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "New password for %{name}"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "No users yet: only the built-in admin can sign in."
+msgstr ""
+
+#: lib/envex_web/auth.ex
+#, elixir-autogen, elixir-format
+msgid "Only admins can do that."
+msgstr ""
+
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Operator"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Password changed. Sign in with the new one."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Password set; that user's sessions ended"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "People who can sign in to the console. Changing someone's password, role or status signs them out everywhere."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Role"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Role changed"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Role of %{name}"
+msgstr ""
+
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Sees everything, changes nothing."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Set"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Set password"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "The built-in admin, from the server's environment. Change its password with `just admin-password` on the server."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "The current password is wrong."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "This signs you out everywhere, here too."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "User deleted"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "User disabled"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "User enabled"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "User “%{name}” created"
+msgstr ""
+
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Viewer"
+msgstr ""
+
+#: lib/envex/settings.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Your account"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "built-in, from the server's environment"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "never signed in"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "signed in"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "View only: your role can't change routing"
+msgstr ""
+
+#: lib/envex_web/auth.ex
+#, elixir-autogen, elixir-format
+msgid "Your role can only view. Operators and admins can change this."
+msgstr ""
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} isn't in a group that may use envex. Ask an admin to add you to one."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "People sign in with your identity provider (OpenID Connect) and get the highest role of their groups; anyone in none of these groups is refused. Set in the server's environment (ENVEX_OIDC_*). These sessions last 12 hours."
+msgstr ""
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Sign in with %{name}"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Single sign-on"
+msgstr ""
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "Single sign-on is not set up."
+msgstr ""
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "The sign-in expired or came from elsewhere. Try again."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "off"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "on"
+msgstr ""
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "or with a password"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Comma-separated user names"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Comma-separated, as your identity provider names them. Empty: anyone signed in"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Only these groups"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Or these users"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Visitors sign in with the envex console account; the app receives Remote-User, and Remote-Groups for single sign-on users."
+msgstr ""
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} Kubernetes pod"
+msgid_plural "%{count} Kubernetes pods"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+msgstr[4] ""
+msgstr[5] ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{routed} of %{ingresses} Ingresses use the class %{class}; %{pods} pods receive traffic."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "(in the cluster: the pod's service account)"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "(not written)"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Certificates from TLS Secrets"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connection"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Default class"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Docker provider"
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes Ingress %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Ingress class"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Ingress status address"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Ingresses with this ingressClassName are routed; edge.* annotations are their options."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Kubeconfig"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Kubernetes"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Kubernetes %{name}"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Kubernetes provider"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Path of a kubeconfig when envex runs outside the cluster (token or client certificate)."
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Show routes from labels, files and Kubernetes (%{n})"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "What envex currently sees in the cluster. Routes from Ingresses show their Ingress on the Routes page; the Connector shows them read-only."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Written into each Ingress's status, so kubectl get ingress shows it."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "connecting"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "false: no Docker discovery at all (envex in a Kubernetes cluster)."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "true: also route Ingresses that name no class."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "true: route Ingresses of envex's class to their pods. Read-only, except the two options below that say otherwise."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "true: serve the certificates in the Secrets Ingresses name (reads Secrets); otherwise their tls hosts get ACME certificates."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Requests must also match this"
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{method} is only predicted: the tester doesn't send requests that could change an app."
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "At most 20 headers."
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Extra request headers, one “Name: value” per line, for routes that match on headers. Query parameters go in the path."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes HTTPRoute %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes Service %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Headers"
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Headers: one “Name: value” per line."
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Method"
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Send %{method} through Envoy"
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Unknown method."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Gateway API: not installed in the cluster, or envex may not read it. envex looks again every 30 seconds."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes GRPCRoute %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{gateways} Gateways use envex; %{httproutes} HTTPRoutes, %{grpcroutes} GRPCRoutes and %{tcproutes} TCPRoutes attach to them."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes TCPRoute %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Gateway API: HTTPRoutes, GRPCRoutes and TCPRoutes attached to Gateways whose GatewayClass names the controller %{controller}. envex writes their status (kubectl describe httproute shows why one isn't served)."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "anyone in the cluster"
+msgstr ""
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Collapse the menu"
+msgstr ""
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Expand the menu"
+msgstr ""
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Main menu"
+msgstr ""

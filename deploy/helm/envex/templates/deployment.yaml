@@ -1,0 +1,135 @@
+# One pod: control plane + xDS server + Envoy, talking over localhost and
+# sharing the certificate directory (group 101, Envoy's).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "envex.name" . }}
+  namespace: {{ .Release.Namespace }}
+  labels: {{- include "envex.labels" . | nindent 4 }}
+spec:
+  replicas: 1
+  # The data volume is ReadWriteOnce: never two pods at once.
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {{- include "envex.selector" . | nindent 6 }}
+  template:
+    metadata:
+      labels: {{- include "envex.selector" . | nindent 8 }}
+      annotations:
+        checksum/envoy: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      serviceAccountName: {{ include "envex.name" . }}
+      securityContext:
+        fsGroup: 101
+        fsGroupChangePolicy: OnRootMismatch
+      {{- with .Values.nodeSelector }}
+      nodeSelector: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: control-plane
+          image: "{{ .Values.images.controlPlane.repository }}:{{ .Values.images.controlPlane.tag }}"
+          imagePullPolicy: {{ .Values.images.pullPolicy }}
+          env:
+            - {name: PHX_SERVER, value: "true"}
+            - {name: PHX_HOST, value: "console.{{ .Values.domain }}"}
+            - {name: ENVEX_DOMAIN, value: {{ .Values.domain | quote }}}
+            - {name: ENVEX_KUBERNETES, value: "true"}
+            - {name: ENVEX_DOCKER, value: "false"}
+            - {name: ENVEX_INGRESS_CLASS, value: {{ .Values.ingressClass.name | quote }}}
+            - {name: ENVEX_INGRESS_DEFAULT, value: {{ .Values.ingressClass.default | quote }}}
+            - {name: ENVEX_INGRESS_SECRETS, value: {{ .Values.tls.secrets | quote }}}
+            - {name: ENVEX_INGRESS_ADDRESS, value: {{ join "," .Values.ingressAddress | quote }}}
+            - {name: ENVEX_GATEWAY_API, value: {{ .Values.gatewayAPI.enabled | quote }}}
+            - {name: ENVEX_GATEWAY_CONTROLLER, value: {{ .Values.gatewayAPI.controllerName | quote }}}
+            - {name: ENVEX_GATEWAY_STATUS, value: {{ .Values.gatewayAPI.status | quote }}}
+            # Envoy's group (fsGroup) on certificate files: the certs subPath
+            # isn't setgid.
+            - {name: ENVEX_CERTS_GID, value: "101"}
+            {{- with .Values.tcp.ports }}
+            - {name: ENVEX_TCP_PORTS, value: {{ join "," . | quote }}}
+            {{- end }}
+            - {name: ENVEX_ACME_DIRECTORY, value: {{ .Values.tls.acmeDirectory | quote }}}
+            - {name: ENVEX_ACME_EMAIL, value: {{ .Values.tls.acmeEmail | quote }}}
+            - {name: ENVEX_CONSOLE_PUBLIC, value: {{ .Values.console.public | quote }}}
+            - {name: ENVEX_ADMIN_USER, value: {{ .Values.console.adminUser | quote }}}
+            - {name: ENVEX_XDS_CONTROL, value: "127.0.0.1:18001"}
+            - {name: ENVOY_ADMIN_URLS, value: "envoy-edge-1=http://127.0.0.1:9901"}
+            - {name: ENVEX_PROBE_URL, value: "http://127.0.0.1:8080"}
+            - {name: ENVEX_SIGNIN_CHECK_URL, value: "http://127.0.0.1:4000/signin/check"}
+            {{- if not .Values.console.public }}
+            # Only kubectl port-forward (and Envoy in this pod) reach it.
+            - {name: ENVEX_LISTEN, value: loopback}
+            {{- end }}
+            {{- range $k, $v := .Values.env }}
+            - {name: {{ $k }}, value: {{ $v | toString | quote }}}
+            {{- end }}
+          envFrom:
+            - secretRef: {name: {{ include "envex.secretName" . }}}
+          ports:
+            - {name: console, containerPort: 4000}
+          readinessProbe:
+            exec:
+              command: ["bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/4000"]
+            periodSeconds: 5
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/envex/data, subPath: data}
+            - {name: data, mountPath: /var/lib/envex/certs, subPath: certs}
+          resources: {{- toYaml .Values.resources.controlPlane | nindent 12 }}
+        - name: xds-server
+          image: "{{ .Values.images.xdsServer.repository }}:{{ .Values.images.xdsServer.tag }}"
+          imagePullPolicy: {{ .Values.images.pullPolicy }}
+          env:
+            - {name: RUST_LOG, value: info}
+            - {name: ENVEX_ADS_ADDR, value: "127.0.0.1:18000"}
+            - {name: ENVEX_CONTROL_ADDR, value: "127.0.0.1:18001"}
+            - {name: ENVEX_STATE_DIR, value: /var/lib/envex-xds}
+          volumeMounts:
+            - {name: xds-state, mountPath: /var/lib/envex-xds}
+          resources: {{- toYaml .Values.resources.xdsServer | nindent 12 }}
+        - name: envoy
+          image: "{{ .Values.images.envoy.repository }}:{{ .Values.images.envoy.tag }}"
+          imagePullPolicy: {{ .Values.images.pullPolicy }}
+          args: ["-c", "/etc/envoy/envoy.yaml", "--service-node", "envoy-edge-1", "--service-cluster", "main"]
+          ports:
+            - name: http
+              containerPort: 8080
+              {{- if .Values.hostPorts }}
+              hostPort: 80
+              {{- end }}
+            - name: https
+              containerPort: 8443
+              {{- if .Values.hostPorts }}
+              hostPort: 443
+              {{- end }}
+          # The admin port listens on localhost only (see the ConfigMap).
+          readinessProbe:
+            exec:
+              command:
+                - bash
+                - -c
+                - >-
+                  exec 3<>/dev/tcp/127.0.0.1/9901 &&
+                  printf 'GET /ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 &&
+                  grep -q LIVE <&3
+            periodSeconds: 5
+          volumeMounts:
+            - {name: envoy-config, mountPath: /etc/envoy}
+            - {name: data, mountPath: /var/lib/envex/certs, subPath: certs, readOnly: true}
+          resources: {{- toYaml .Values.resources.envoy | nindent 12 }}
+      volumes:
+        - name: envoy-config
+          configMap: {name: {{ include "envex.name" . }}-envoy}
+        - name: xds-state
+          emptyDir: {}
+        - name: data
+          {{- if .Values.persistence.enabled }}
+          persistentVolumeClaim: {claimName: {{ include "envex.name" . }}-data}
+          {{- else }}
+          emptyDir: {}
+          {{- end }}

@@ -1,0 +1,60 @@
+{
+  "Id": "e2f614c43232c059c35cdd735fc533983ae24d918c230037906be7ee48f4ce6f",
+  "Name": "/envex-demo-api-1",
+  "Created": "2026-12-05T00:01:16.816075623Z",
+  "State": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 52819,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-05T00:01:17.205986169Z",
+    "FinishedAt": "0001-01-01T00:00:00Z",
+    "Health": {
+      "Status": "healthy"
+    }
+  },
+  "Config": {
+    "Labels": {
+      "com.docker.compose.config-hash": "ff9d4c74300e0ed06b4f9e44e57698b4b67c5d2e4c5b8ce860257de026a5c65c",
+      "com.docker.compose.container-number": "1",
+      "com.docker.compose.depends_on": "",
+      "com.docker.compose.image": "sha256:cd370f99dbfb63a9541c3787c576352d0d22e78fa33ef9d831f97cbeee9667e9",
+      "com.docker.compose.oneoff": "False",
+      "com.docker.compose.project": "envex-demo",
+      "com.docker.compose.project.config_files": "/home/claude/envex/deploy/demo/compose.yaml",
+      "com.docker.compose.project.environment_file": "/home/claude/envex/.env",
+      "com.docker.compose.project.working_dir": "/home/claude/envex/deploy/demo",
+      "com.docker.compose.replace": "api-1",
+      "com.docker.compose.service": "api",
+      "com.docker.compose.version": "5.0.0",
+      "edge.enable": "true",
+      "edge.host": "localhost,app.localhost",
+      "edge.path": "/api",
+      "edge.port": "4000",
+      "edge.strip_prefix": "true",
+      "org.opencontainers.image.created": "2026-07-29T15:40:56Z",
+      "org.opencontainers.image.description": "Tiny Go webserver that prints OS information and HTTP request to output",
+      "org.opencontainers.image.documentation": "https://github.com/traefik/whoami",
+      "org.opencontainers.image.revision": "1ce75d01b6978863647da42557a707a479da3a51",
+      "org.opencontainers.image.source": "https://github.com/traefik/whoami",
+      "org.opencontainers.image.title": "whoami",
+      "org.opencontainers.image.url": "https://github.com/traefik/whoami",
+      "org.opencontainers.image.version": "1.12.0"
+    },
+    "ExposedPorts": {
+      "80/tcp": {}
+    }
+  },
+  "NetworkSettings": {
+    "Networks": {
+      "envex_edge": {
+        "IPAddress": "172.19.0.5"
+      }
+    }
+  }
+}

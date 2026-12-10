@@ -1,0 +1,496 @@
+defmodule Envex.Providers.Kubernetes.GatewayTest do
+  use ExUnit.Case, async: true
+
+  alias Envex.Compiler
+  alias Envex.Control.V1alpha1, as: IR
+  alias Envex.Providers.Kubernetes.{Gateway, Mapper}
+
+  @created "2026-12-01T10:00:00Z"
+
+  defp meta(ns, name, extra \\ %{}),
+    do: Map.merge(%{"namespace" => ns, "name" => name, "creationTimestamp" => @created}, extra)
+
+  defp class(name, controller \\ "envex.io/gateway-controller"),
+    do: %{"metadata" => %{"name" => name}, "spec" => %{"controllerName" => controller}}
+
+  defp gateway(listeners, opts \\ []) do
+    %{
+      "metadata" => meta(opts[:ns] || "infra", opts[:name] || "edge"),
+      "spec" => %{"gatewayClassName" => opts[:class] || "envex", "listeners" => listeners}
+    }
+  end
+
+  defp listener(name, protocol, port, opts \\ []) do
+    %{"name" => name, "protocol" => protocol, "port" => port}
+    |> then(&if(opts[:hostname], do: Map.put(&1, "hostname", opts[:hostname]), else: &1))
+    |> then(
+      &if(opts[:from], do: Map.put(&1, "allowedRoutes", %{"namespaces" => opts[:from]}), else: &1)
+    )
+  end
+
+  defp httproute(name, rules, opts \\ []) do
+    %{
+      "metadata" =>
+        meta(opts[:ns] || "shop", name, %{"annotations" => opts[:annotations] || %{}}),
+      "spec" => %{
+        "parentRefs" => opts[:parents] || [%{"name" => "edge", "namespace" => "infra"}],
+        "hostnames" => opts[:hostnames] || ["shop.example.com"],
+        "rules" => rules
+      }
+    }
+  end
+
+  defp backend(name, port, opts \\ []),
+    do:
+      %{"name" => name, "port" => port}
+      |> then(&if(opts[:weight], do: Map.put(&1, "weight", opts[:weight]), else: &1))
+      |> then(&if(opts[:ns], do: Map.put(&1, "namespace", opts[:ns]), else: &1))
+
+  defp service(name, port, ns \\ "shop"),
+    do: %{
+      "metadata" => %{"namespace" => ns, "name" => name},
+      "spec" => %{"type" => "ClusterIP", "ports" => [%{"name" => "http", "port" => port}]}
+    }
+
+  defp slice(svc, port, ips, ns \\ "shop"),
+    do: %{
+      "metadata" => %{
+        "namespace" => ns,
+        "name" => svc <> "-x",
+        "labels" => %{"kubernetes.io/service-name" => svc}
+      },
+      "addressType" => "IPv4",
+      "ports" => [%{"name" => "http", "port" => port, "protocol" => "TCP"}],
+      "endpoints" => Enum.map(ips, &%{"addresses" => [&1], "conditions" => %{"ready" => true}})
+    }
+
+  defp objects(httproutes, extra \\ []) do
+    %{
+      ingresses: [],
+      services: [service("web", 80), service("canary", 80)],
+      slices: [slice("web", 8080, ["10.1.0.5", "10.1.0.6"]), slice("canary", 8080, ["10.1.0.9"])],
+      gatewayclasses: [class("envex"), class("other", "example.com/other")],
+      gateways: [
+        gateway([
+          listener("http", "HTTP", 80,
+            hostname: "*.example.com",
+            from: %{"from" => "All"}
+          )
+        ])
+      ],
+      httproutes: httproutes,
+      referencegrants: [],
+      namespaces: []
+    }
+    |> Map.merge(Map.new(extra))
+  end
+
+  defp compile(objects) do
+    {ws, diags} = Mapper.workloads(objects)
+    %{snapshot: snap, diagnostics: cdiags} = Compiler.compile(ws, edge_network: "k8s")
+    {snap, diags, cdiags}
+  end
+
+  test "an HTTPRoute's matches become routes to its Service's pods" do
+    rules = [
+      %{
+        "matches" => [
+          %{
+            "path" => %{"type" => "PathPrefix", "value" => "/api"},
+            "headers" => [%{"name" => "X-Env", "value" => "canary"}],
+            "queryParams" => [
+              %{"type" => "RegularExpression", "name" => "v", "value" => "[0-9]+"}
+            ],
+            "method" => "POST"
+          },
+          %{"path" => %{"type" => "Exact", "value" => "/health"}}
+        ],
+        "backendRefs" => [backend("web", 80)]
+      }
+    ]
+
+    hr = httproute("web", rules, hostnames: ["shop.example.com", "elsewhere.org"])
+    {snap, diags, cdiags} = compile(objects([hr]))
+    assert diags == []
+    assert Enum.filter(cdiags, &(&1.level == :error)) == []
+
+    [api, health] = Enum.sort_by(snap.routes, & &1.name)
+    assert api.name == "hr-shop-web-0-0"
+    # The listener's *.example.com leaves out elsewhere.org.
+    assert api.hosts == ["shop.example.com"]
+    assert api.path.kind == {:prefix, "/api"}
+    assert api.method == "POST"
+    assert [%IR.ValueMatch{name: "x-env", value: "canary", regex: false}] = api.headers
+    assert [%IR.ValueMatch{name: "v", value: "[0-9]+", regex: true}] = api.query
+    assert health.path.kind == {:exact, "/health"}
+
+    [svc] = Enum.filter(snap.services, &(&1.name == api.service))
+
+    assert Enum.map(svc.endpoints, &{&1.address, &1.port}) == [
+             {"10.1.0.5", 8080},
+             {"10.1.0.6", 8080}
+           ]
+
+    # The console knows where it comes from.
+    assert Mapper.ingresses(objects([hr]))[{"shop/web", "hr-shop-web-0-0"}] ==
+             "HTTPRoute shop/web"
+  end
+
+  test "a GRPCRoute: method matches are paths, backends spoken to over HTTP/2" do
+    gr =
+      httproute(
+        "rpc",
+        [
+          %{
+            "matches" => [
+              %{"method" => %{"service" => "shop.v1.Cart", "method" => "Add"}},
+              %{
+                "method" => %{"service" => "shop.v1.Cart"},
+                "headers" => [%{"name" => "X-Env", "value" => "canary"}]
+              },
+              %{"method" => %{"type" => "RegularExpression", "method" => "Get.*"}}
+            ],
+            "filters" => [
+              %{
+                "type" => "RequestHeaderModifier",
+                "requestHeaderModifier" => %{"set" => [%{"name" => "x-via", "value" => "gw"}]}
+              }
+            ],
+            "backendRefs" => [backend("web", 80)]
+          },
+          %{
+            "filters" => [
+              %{"type" => "URLRewrite", "urlRewrite" => %{"hostname" => "x"}}
+            ],
+            "backendRefs" => [backend("web", 80)]
+          }
+        ],
+        hostnames: ["rpc.example.com"],
+        annotations: %{"edge.protocol" => "http", "edge.timeout" => "1h"}
+      )
+
+    # An HTTPRoute of the same name is a different object.
+    hr =
+      httproute("rpc", [%{"backendRefs" => [backend("web", 80)]}], hostnames: ["web.example.com"])
+
+    objs = objects([hr], grpcroutes: [gr])
+    a = Gateway.analyze(objs)
+    assert a.routes[{"shop", "rpc"}].parents |> hd() |> Map.get(:accepted) == :ok
+    assert [why] = a.grpcroutes[{"shop", "rpc"}].invalid
+    assert why =~ "URLRewrite is not part of GRPCRoute"
+    assert [%{attached: 2}] = a.gateways[{"infra", "edge"}]
+
+    {snap, diags, cdiags} = compile(objs)
+    assert Enum.any?(diags, &(&1.message =~ "edge.protocol ignored"))
+    assert Enum.filter(cdiags, &(&1.level == :error)) == []
+
+    grpc =
+      snap.routes |> Enum.filter(&String.starts_with?(&1.name, "gr-")) |> Enum.sort_by(& &1.name)
+
+    assert Enum.map(grpc, & &1.path.kind) == [
+             {:exact, "/shop.v1.Cart/Add"},
+             {:regex, "/shop\\.v1\\.Cart/[^/]+"},
+             {:regex, "/[^/]+/Get.*"}
+           ]
+
+    [one | _] = grpc
+    assert one.hosts == ["rpc.example.com"]
+    assert one.timeout_ms == 3_600_000
+    assert [%IR.ValueMatch{name: "x-env"}] = Enum.at(grpc, 1).headers
+    [svc] = Enum.filter(snap.services, &(&1.name == one.service))
+    assert svc.protocol == :UPSTREAM_PROTOCOL_GRPC
+
+    assert Mapper.ingresses(objs)[{"shop/web", one.name}] == "GRPCRoute shop/rpc"
+  end
+
+  test "a listener's allowedRoutes.kinds decides which route kinds attach" do
+    only_http =
+      gateway([
+        listener("http", "HTTP", 80, from: %{"from" => "All"})
+        |> Map.update!("allowedRoutes", &Map.put(&1, "kinds", [%{"kind" => "HTTPRoute"}]))
+      ])
+
+    gr = httproute("rpc", [%{"backendRefs" => [backend("web", 80)]}])
+    a = Gateway.analyze(objects([], grpcroutes: [gr], gateways: [only_http]))
+    assert [%{accepted: {"NotAllowedByListeners", why}}] = a.grpcroutes[{"shop", "rpc"}].parents
+    assert why =~ "GRPCRoutes"
+    assert a.entries == []
+  end
+
+  test "a TCPRoute forwards its TCP listener's port to its backends" do
+    gw =
+      gateway([
+        listener("http", "HTTP", 80, from: %{"from" => "All"}),
+        listener("pg", "TCP", 15432, from: %{"from" => "All"}),
+        listener("low", "TCP", 80, from: %{"from" => "All"})
+      ])
+
+    tr = %{
+      "metadata" =>
+        meta("shop", "db", %{
+          "annotations" => %{"edge.ipallow" => "10.0.0.0/8", "edge.timeout" => "5s"}
+        }),
+      "spec" => %{
+        "parentRefs" => [%{"name" => "edge", "namespace" => "infra", "sectionName" => "pg"}],
+        "rules" => [
+          %{"backendRefs" => [backend("web", 80, weight: 3), backend("canary", 80, weight: 1)]}
+        ]
+      }
+    }
+
+    # Not on an HTTP listener; an HTTPRoute not on a TCP one.
+    stray =
+      put_in(tr, ["spec", "parentRefs"], [
+        %{"name" => "edge", "namespace" => "infra", "sectionName" => "http"}
+      ])
+
+    stray = put_in(stray, ["metadata", "name"], "stray")
+
+    hr =
+      httproute("web", [%{"backendRefs" => [backend("web", 80)]}],
+        parents: [%{"name" => "edge", "namespace" => "infra", "sectionName" => "pg"}]
+      )
+
+    objs = objects([hr], gateways: [gw], tcproutes: [tr, stray])
+    a = Gateway.analyze(objs)
+
+    [http, pg, low] = a.gateways[{"infra", "edge"}]
+    assert pg.kinds == ["TCPRoute"] and pg.attached == 1
+    assert http.kinds == ["HTTPRoute", "GRPCRoute"]
+    assert {"PortUnavailable", _} = low.accepted
+    assert [%{accepted: {"NotAllowedByListeners", _}}] = a.tcproutes[{"shop", "stray"}].parents
+    assert [%{accepted: {"NotAllowedByListeners", _}}] = a.routes[{"shop", "web"}].parents
+
+    {ws, diags} = Mapper.workloads(objs)
+    assert Enum.any?(diags, &(&1.message =~ "edge.timeout is not a TCPRoute option"))
+
+    %{snapshot: snap} =
+      Compiler.compile(ws, edge_network: "k8s", tcp_public: [{15432, 15432}])
+
+    assert [route] = snap.tcp_routes
+    assert route.port == 15432 and route.public
+    assert route.ip_allow == ["10.0.0.0/8"]
+    assert route.name == "tcp-tr-shop-db-15432"
+    [svc] = Enum.filter(snap.services, &(&1.name == route.service))
+
+    # web's 2 pods share 3/4, canary's one pod 1/4: 3/2 against 1, scaled to 128.
+    assert Enum.map(svc.endpoints, &{&1.address, &1.port, &1.weight}) == [
+             {"10.1.0.5", 8080, 128},
+             {"10.1.0.6", 8080, 128},
+             {"10.1.0.9", 8080, 85}
+           ]
+
+    # Without the allow-list a published port is held back.
+    bare = update_in(tr, ["metadata", "annotations"], &Map.delete(&1, "edge.ipallow"))
+    {ws, _} = Mapper.workloads(objects([], gateways: [gw], tcproutes: [bare]))
+
+    %{snapshot: snap, diagnostics: cd} =
+      Compiler.compile(ws, edge_network: "k8s", tcp_public: [{15432, 15432}])
+
+    assert snap.tcp_routes == []
+    assert Enum.any?(cd, &(&1.message =~ "set tcp.tr-shop-db-15432.ipallow"))
+  end
+
+  test "weighted backendRefs share one route in proportion" do
+    rules = [
+      %{
+        "backendRefs" => [
+          backend("web", 80, weight: 90),
+          backend("canary", 80, weight: 10)
+        ]
+      }
+    ]
+
+    {snap, diags, _} = compile(objects([httproute("split", rules)]))
+    assert diags == []
+    [route] = snap.routes
+    [svc] = snap.services
+    assert svc.name == route.service
+
+    weights = Map.new(svc.endpoints, &{&1.address, &1.weight})
+    # web: 90 over 2 pods (45 each), canary: 10 on 1 pod.
+    assert weights == %{"10.1.0.5" => 128, "10.1.0.6" => 128, "10.1.0.9" => 28}
+
+    # Weight 0 takes a backend out.
+    rules0 = [%{"backendRefs" => [backend("web", 80), backend("canary", 80, weight: 0)]}]
+    {snap, _, _} = compile(objects([httproute("split", rules0)]))
+    assert [%{endpoints: eps}] = snap.services
+    assert Enum.map(eps, & &1.address) == ["10.1.0.5", "10.1.0.6"]
+  end
+
+  test "filters: headers, rewrites and redirects" do
+    rules = [
+      %{
+        "matches" => [%{"path" => %{"value" => "/old"}}],
+        "filters" => [
+          %{
+            "type" => "RequestRedirect",
+            "requestRedirect" => %{
+              "scheme" => "https",
+              "path" => %{"type" => "ReplacePrefixMatch", "replacePrefixMatch" => "/new"},
+              "statusCode" => 301
+            }
+          }
+        ]
+      },
+      %{
+        "matches" => [%{"path" => %{"value" => "/app"}}],
+        "filters" => [
+          %{
+            "type" => "RequestHeaderModifier",
+            "requestHeaderModifier" => %{
+              "set" => [%{"name" => "X-Env", "value" => "prod"}],
+              "add" => [%{"name" => "X-Tag", "value" => "a"}],
+              "remove" => ["X-Debug"]
+            }
+          },
+          %{
+            "type" => "URLRewrite",
+            "urlRewrite" => %{
+              "hostname" => "internal.example",
+              "path" => %{"type" => "ReplacePrefixMatch", "replacePrefixMatch" => "/"}
+            }
+          },
+          %{"type" => "RequestMirror", "requestMirror" => %{}}
+        ],
+        "backendRefs" => [backend("web", 80)]
+      }
+    ]
+
+    {snap, diags, cdiags} = compile(objects([httproute("f", rules)]))
+    assert [%{code: :gateway_unsupported, level: :warning}] = diags
+    assert Enum.filter(cdiags, &(&1.level == :error)) == []
+
+    routes = Map.new(snap.routes, &{&1.name, &1})
+    redirect = routes["hr-shop-f-0-0"]
+    assert redirect.service == ""
+
+    assert %IR.Redirect{scheme: "https", host: "", prefix: "/new", path: "", code: 301} =
+             redirect.redirect
+
+    app = routes["hr-shop-f-1-0"]
+    assert app.host_rewrite == "internal.example"
+    assert app.path_rewrite == "/"
+    p = app.policy
+
+    assert Enum.map(p.request_headers_set, &{&1.name, &1.value, &1.append}) == [
+             {"x-env", "prod", false},
+             {"x-tag", "a", true}
+           ]
+
+    assert p.request_headers_remove == ["x-debug"]
+  end
+
+  test "edge.* annotations add envex options; the spec's own fields win" do
+    hr =
+      httproute("a", [%{"backendRefs" => [backend("web", 80)]}],
+        annotations: %{"edge.ratelimit" => "10/s", "edge.path" => "/x", "edge.bogus" => "1"}
+      )
+
+    {snap, diags, _} = compile(objects([hr]))
+    assert Enum.map(diags, & &1.code) == [:k8s_annotation, :k8s_annotation]
+    [route] = snap.routes
+    assert route.path.kind == {:prefix, "/"}
+    assert route.policy.rate_limit
+  end
+
+  test "HTTP and HTTPS listeners: tls without the redirect" do
+    gw =
+      gateway([
+        listener("http", "HTTP", 80, from: %{"from" => "All"}),
+        listener("https", "HTTPS", 443, from: %{"from" => "All"}),
+        listener("odd", "HTTP", 8081),
+        listener("udp", "UDP", 5432)
+      ])
+
+    {ws, diags} =
+      Mapper.workloads(
+        objects([httproute("t", [%{"backendRefs" => [backend("web", 80)]}])],
+          gateways: [gw]
+        )
+      )
+
+    assert Enum.count(diags, &(&1.code == :gateway_listener)) == 2
+    [w | _] = ws
+    assert w.labels["edge.routes.hr-shop-t-0-0.tls"] == "true"
+    assert w.labels["edge.routes.hr-shop-t-0-0.tls.redirect"] == "false"
+  end
+
+  test "only our GatewayClass, allowed namespaces and granted backends" do
+    hr = httproute("r", [%{"backendRefs" => [backend("web", 80)]}])
+
+    # Another controller's Gateway: not ours, nothing said.
+    other = gateway([listener("http", "HTTP", 80)], class: "other")
+    assert {[], []} = Mapper.workloads(objects([hr], gateways: [other]))
+
+    # Same-namespace listener (the default): the route lives in "shop".
+    same = gateway([listener("http", "HTTP", 80)])
+    {[], [d]} = Mapper.workloads(objects([hr], gateways: [same]))
+    assert d.message =~ "doesn't allow HTTPRoutes from namespace shop"
+
+    # A selector on namespace labels.
+    sel = %{"from" => "Selector", "selector" => %{"matchLabels" => %{"team" => "shop"}}}
+    gw = gateway([listener("http", "HTTP", 80, from: sel)])
+    ns = [%{"metadata" => %{"name" => "shop", "labels" => %{"team" => "shop"}}}]
+    {ws, []} = Mapper.workloads(objects([hr], gateways: [gw], namespaces: ns))
+    assert length(ws) == 2
+
+    # A Service in another namespace needs a ReferenceGrant there.
+    cross = httproute("x", [%{"backendRefs" => [backend("db", 80, ns: "data")]}])
+
+    objs =
+      objects([cross],
+        services: [service("db", 80, "data")],
+        slices: [slice("db", 5000, ["10.2.0.1"], "data")]
+      )
+
+    {[], diags} = Mapper.workloads(objs)
+    assert Enum.any?(diags, &(&1.message =~ "no ReferenceGrant"))
+
+    grant = %{
+      "metadata" => %{"namespace" => "data", "name" => "shop-to-db"},
+      "spec" => %{
+        "from" => [
+          %{"group" => "gateway.networking.k8s.io", "kind" => "HTTPRoute", "namespace" => "shop"}
+        ],
+        "to" => [%{"group" => "", "kind" => "Service"}]
+      }
+    }
+
+    {[w], []} = Mapper.workloads(%{objs | referencegrants: [grant]})
+    assert w.networks == %{"k8s" => "10.2.0.1"}
+  end
+
+  test "unsupported filters hold the rule back" do
+    rules = [
+      %{
+        "filters" => [
+          %{"type" => "ExtensionRef", "extensionRef" => %{"kind" => "Auth", "name" => "x"}}
+        ],
+        "backendRefs" => [backend("web", 80)]
+      }
+    ]
+
+    {[], [d]} = Mapper.workloads(objects([httproute("e", rules)]))
+    assert d.level == :error
+    assert d.message =~ "rule held back"
+  end
+
+  test "hostname intersection" do
+    assert Gateway.intersect([], nil) == ["*"]
+    assert Gateway.intersect([], "*.a.test") == ["*.a.test"]
+    assert Gateway.intersect(["x.a.test"], nil) == ["x.a.test"]
+    assert Gateway.intersect(["x.a.test", "a.test", "b.test"], "*.a.test") == ["x.a.test"]
+    assert Gateway.intersect(["*.a.test"], "x.a.test") == ["x.a.test"]
+    assert Gateway.intersect(["*.x.a.test"], "*.a.test") == ["*.x.a.test"]
+    assert Gateway.intersect(["*.a.test"], "*.a.test") == ["*.a.test"]
+  end
+
+  test "durations" do
+    assert Gateway.duration_ms("1h30m") == {:ok, 5_400_000}
+    assert Gateway.duration_ms("500ms") == {:ok, 500}
+    assert Gateway.duration_ms("10s") == {:ok, 10_000}
+    assert Gateway.duration_ms("10") == :error
+    assert Gateway.duration_ms("1x") == :error
+  end
+end

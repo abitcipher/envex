@@ -1,0 +1,1317 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: yi\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} diagnostic error"
+msgid_plural "%{count} diagnostic errors"
+msgstr[0] "%{count} דיאַגנאָסטיק־טעות"
+msgstr[1] "%{count} דיאַגנאָסטיק־טעותים"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} resource"
+msgid_plural "%{count} resources"
+msgstr[0] "%{count} רעסורס"
+msgstr[1] "%{count} רעסורסן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} retry"
+msgid_plural "%{count} retries"
+msgstr[0] "%{count} איבערפּרוּוו"
+msgstr[1] "%{count} איבערפּרוּוון"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} routing problem"
+msgid_plural "%{count} routing problems"
+msgstr[0] "%{count} רוטינג־פּראָבלעם"
+msgstr[1] "%{count} רוטינג־פּראָבלעמען"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{envoy_version} from %{address}"
+msgstr "%{envoy_version} פֿון %{address}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{first} (and %{count} more)"
+msgid_plural "%{first} (and %{count} more)"
+msgstr[0] "%{first} (און נאָך %{count})"
+msgstr[1] "%{first} (און נאָך %{count})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{from} can't connect to %{to}"
+msgstr "%{from} קען זיך ניט פֿאַרבינדן מיט %{to}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} %{kind} %{value} is also claimed by %{winner}, which wins (priority/age)"
+msgstr "%{host} %{kind} %{value} ווערט אויך פֿאָדערט פֿון %{winner}, וואָס געווינט (פּריאָריטעט/עלטער)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} has no DNS record yet; point an A record at %{addresses}"
+msgstr "%{host} האָט נאָך ניט קיין DNS־רעקאָרד; ווײַז אַן A־רעקאָרד אויף %{addresses}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} is not a valid host"
+msgstr "%{host} איז ניט קיין גילטיקער האָסט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} points at %{addresses}, not this server (%{public})"
+msgstr "%{host} ווײַזט אויף %{addresses}, ניט אויף דעם סערווער (%{public})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host}: no certificate yet; HTTPS (and the redirect to it) starts once it is issued"
+msgstr "%{host}: נאָך קיין סערטיפֿיקאַט; HTTPS (און די ווײַטערפֿירונג צו אים) הייבט זיך אָן ווי נאָר ער ווערט אַרויסגעגעבן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host}: no certificate, and ACME is off (set ENVEX_ACME_DIRECTORY); served over HTTP only"
+msgstr "%{host}: קיין סערטיפֿיקאַט, און ACME איז אויסגעלאָשן (שטעל ENVEX_ACME_DIRECTORY); נאָר איבער HTTP"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host}: wildcard certificates need DNS validation, which envex doesn't do; this host is served over HTTP only"
+msgstr "%{host}: wildcard־סערטיפֿיקאַטן דאַרפֿן DNS־באַשטעטיקונג, וואָס envex טוט ניט; דער האָסט ווערט באַדינט נאָר איבער HTTP"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{item} is not an IP address or CIDR network"
+msgstr "%{item} איז ניט קיין IP־אַדרעס און ניט קיין CIDR־נעץ"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key} must be a port (1-65535)"
+msgstr "%{key} מוז זײַן אַ פּאָרט (1-65535)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key} must be true or false"
+msgstr "%{key} מוז זײַן true אָדער false"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: expected text, a number, true/false or a list of them"
+msgstr "%{key}: מען דערוואַרט טעקסט, אַ צאָל, true/false אָדער אַ ליסטע דערפֿון"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: not a middleware option (use lua, or wasm with config; fail_open)"
+msgstr "%{key}: ניט קיין middleware־אָפּציע (ניצט lua, אָדער wasm מיט config; fail_open)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: not a tcp option (use %{allowed})"
+msgstr "%{key}: ניט קיין tcp־אָפּציע (ניצט %{allowed})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: not used in files (backends: or container: say where requests go)"
+msgstr "%{key}: ווערט ניט גענוצט אין טעקעס (backends: אָדער container: זאָגן וווּ די בקשות גייען)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{label} is required"
+msgstr "%{label} איז נייטיק"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{method} is not one of %{methods}"
+msgstr "%{method} איז ניט איינער פֿון %{methods}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{ms} ms"
+msgstr "%{ms} ms"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is managed by Envoy and can't be changed here"
+msgstr "%{name} ווערט געפֿירט פֿון Envoy און מען קען עס דאָ ניט ענדערן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a header name"
+msgstr "%{name} איז ניט קיין קעפּל־נאָמען"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a policy name"
+msgstr "%{name} איז ניט קיין פּאָליסי־נאָמען"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a query parameter name"
+msgstr "%{name} איז ניט קיין נאָמען פֿון אַ פֿראַגע־פּאַראַמעטער"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a server name (lowercase letters, digits and -)"
+msgstr "%{name} איז ניט קיין סערווער־נאָמען (קליינע אותיות, ציפֿערן און -)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} REJECTED %{type}"
+msgstr "%{node} האָט אָפּגעוואָרפֿן %{type}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} accepted %{type}"
+msgstr "%{node} האָט אָנגענומען %{type}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} connected"
+msgstr "%{node} פֿאַרבונדן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} disconnected"
+msgstr "%{node} אָפּגעבונדן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{origin} is not an origin like https://app.example.com (or use *)"
+msgstr "%{origin} איז ניט קיין אָריגין ווי https://app.example.com (אָדער ניצט *)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{prefix}enable=true but no %{prefix}host, %{prefix}routes.<name>.host or %{prefix}tcp.<name>.port"
+msgstr "%{prefix}enable=true, אָבער קיין %{prefix}host, %{prefix}routes.<name>.host אָדער %{prefix}tcp.<name>.port"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{problems}; route held back so it is never served without it"
+msgstr "%{problems}; דער מאַרשרוט ווערט אָפּגעהאַלטן כּדי ער זאָל קיינמאָל ניט באַדינט ווערן אָן דעם"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{rate}, burst %{burst}"
+msgstr "%{rate}, שטויס %{burst}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "All Envoys in sync"
+msgstr "אַלע Envoy סינכראָניזירט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Basic auth"
+msgstr "Basic auth"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "CORS %{origins}"
+msgstr "CORS %{origins}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Compression"
+msgstr "קאָמפּרעסיע"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Could not restart %{name}"
+msgstr "מען האָט ניט געקענט איבערשטאַרטן %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Could not start %{name}"
+msgstr "מען האָט ניט געקענט שטאַרטן %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Could not stop %{name}"
+msgstr "מען האָט ניט געקענט אָפּשטעלן %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Docker changes are not enabled (ENVEX_DOCKER_WRITE_HOST)"
+msgstr "Docker־ענדערונגען זענען ניט אײַנגעשאַלטן (ENVEX_DOCKER_WRITE_HOST)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy is applying a config"
+msgstr "Envoy ווענדט אָן אַ קאָנפֿיגוראַציע"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy rejected a config"
+msgstr "Envoy האָט אָפּגעוואָרפֿן אַ קאָנפֿיגוראַציע"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Forward auth"
+msgstr "Forward auth"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Generation %{n} planned"
+msgstr "דור %{n} פּלאַנירט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Give the token a name (up to 60 characters)."
+msgstr "גיט דעם טאָקען אַ נאָמען (ביז 60 צייכנס)."
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "HTTP %{status} instead of the check answer"
+msgstr "HTTP %{status} אַנשטאָט דעם קאָנטראָל־ענטפֿער"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "IP allow-list"
+msgstr "IP־דערלויב־ליסטע"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "IP allow-list (%{n})"
+msgstr "IP־דערלויב־ליסטע (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Lua syntax error"
+msgstr "Lua־סינטאַקס־טעות"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Lua syntax error on line %{line}: %{message}"
+msgstr "Lua־סינטאַקס־טעות אין שורה %{line}: %{message}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Lua syntax error: %{errors}"
+msgstr "Lua־סינטאַקס־טעות: %{errors}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Pushed %{type} to %{node}"
+msgstr "%{type} געשיקט צו %{node}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Query parameters"
+msgstr "פֿראַגע־פּאַראַמעטערס"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Rate limit"
+msgstr "ראַטע־גרענעץ"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Request headers"
+msgstr "בקשה־קעפּלעך"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Response headers"
+msgstr "ענטפֿער־קעפּלעך"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Restarted %{name}"
+msgstr "%{name} איבערגעשטאַרט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Retries"
+msgstr "איבערפּרוּוון"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Sign-in"
+msgstr "אַרײַנלאָגירן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Started %{name}"
+msgstr "%{name} געשטאַרט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Stopped %{name}"
+msgstr "%{name} אָפּגעשטעלט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Timeout"
+msgstr "צײַט־אָפּלויף"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Too many tokens (%{n}). Revoke unused ones first."
+msgstr "צו פֿיל טאָקענס (%{n}). באַטלט פֿריִער די ניט־גענוצטע."
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Wasm middleware %{name} quarantined"
+msgstr "Wasm־middleware %{name} אין קאַראַנטין"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "a URL like https://example.com or https://example.com/new (no query)"
+msgstr "אַ URL ווי https://example.com אָדער https://example.com/new (אָן query)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "a connection to a block that no longer exists"
+msgstr "אַ פֿאַרבינדונג צו אַ בלאָק וואָס עקזיסטירט מער ניט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "a redirect route doesn't forward: remove backend.* and strip_prefix"
+msgstr "אַ ווײַטערפֿיר־מאַרשרוט שיקט ניט ווײַטער: נעמט אַוועק backend.* און strip_prefix"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "an absolute path like /route123 (no query, no //)"
+msgstr "אַן אַבסאָלוטער וועג ווי /route123 (אָן query, אָן //)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "another server answered (a different proxy or CDN in front?)"
+msgstr "אַן אַנדער סערווער האָט געענטפֿערט (אַן אַנדער פּראָקסי אָדער CDN פֿאָרויס?)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "applied generation %{n}"
+msgstr "דור %{n} אָנגעווענדט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "at most %{n} Wasm middlewares per route"
+msgstr "מאַקסימום %{n} Wasm־middleware פּער מאַרשרוט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend %{backend} (%{ip}) is on envex's own network or loopback; not allowed"
+msgstr "backend %{backend} (%{ip}) איז אויף envex׳ס אייגענער נעץ אָדער loopback; ניט דערלויבט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend %{value}: expected [http://]host:port"
+msgstr "backend %{value}: מען דערוואַרט [http://]host:port"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend %{value}: expected [http://]host:port or https://host[:port]"
+msgstr "backend %{value}: מען דערוואַרט [http://]host:port אָדער https://host[:port]"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend host %{host} does not resolve (%{why}); its routes have no backend from it"
+msgstr "backend־האָסט %{host} לאָזט זיך ניט אויפֿלייזן (%{why}); זײַנע מאַרשרוטן האָבן ניט קיין backend פֿון אים"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend host %{host} does not resolve (%{why}); keeping its last addresses %{addresses}"
+msgstr "backend־האָסט %{host} לאָזט זיך ניט אויפֿלייזן (%{why}); מען האַלט זײַנע לעצטע אַדרעסן %{addresses}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.path needs a prefix or exact path (a regex path has no part to replace)"
+msgstr "backend.path דאַרף אַ פּרעפֿיקס־ אָדער גענויען וועג (אַ regex־וועג האָט ניט קיין טייל צו פֿאַרבײַטן)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.path replaces the path already; strip_prefix=true is backend.path=/"
+msgstr "backend.path פֿאַרבײַט שוין דעם וועג; strip_prefix=true איז backend.path=/"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.tls needs backend.tls.servername (the name in the backend's certificate) or backend.tls.insecure=true (no check, e.g. a self-signed certificate)"
+msgstr "backend.tls דאַרף backend.tls.servername (דער נאָמען אינעם backend־סערטיפֿיקאַט) אָדער backend.tls.insecure=true (אָן קאָנטראָל, למשל פֿאַר אַ זעלבסט־אונטערגעשריבענעם סערטיפֿיקאַט)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.tls needs backend.tls.servername or backend.tls.insecure=true"
+msgstr "backend.tls דאַרף backend.tls.servername אָדער backend.tls.insecure=true"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.tls.servername and backend.tls.insecure need backend.tls=true"
+msgstr "backend.tls.servername און backend.tls.insecure דאַרפֿן backend.tls=true"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backends: all http:// or all https://, not both"
+msgstr "backends: אַלע http:// אָדער אַלע https://, ניט געמישט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backends: expected a list of [http://]host:port"
+msgstr "backends: מען דערוואַרט אַ ליסטע פֿון [http://]host:port"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backends: required (a list of [http://]host:port), or container: a container name"
+msgstr "backends: נייטיק (אַ ליסטע פֿון [http://]host:port), אָדער container: אַ קאָנטיינער־נאָמען"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "basic auth (%{count} user)"
+msgid_plural "basic auth (%{count} users)"
+msgstr[0] "basic auth (%{count} באַניצער)"
+msgstr[1] "basic auth (%{count} באַניצערס)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "basicauth.realm needs at least one basicauth.users.<user>"
+msgstr "basicauth.realm דאַרף כאָטש איין basicauth.users.<user>"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "bridge not running"
+msgstr "די בריק לויפֿט ניט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cannot read the route directory: %{reason}"
+msgstr "מען קען ניט לייענען דעם מאַרשרוט־קאַטאַלאָג: %{reason}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cannot read: %{reason}"
+msgstr "מען קען ניט לייענען: %{reason}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "certificate service unavailable"
+msgstr "דער סערטיפֿיקאַט־דינסט איז ניט צוטריטלעך"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "choose a Wasm module"
+msgstr "קלײַבט אויס אַ Wasm־מאָדול"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "choose a container"
+msgstr "קלײַבט אויס אַ קאָנטיינער"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "choose basic, forward or signin"
+msgstr "קלײַבט אויס basic, forward אָדער signin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "compression"
+msgstr "קאָמפּרעסיע"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "config must be JSON"
+msgstr "config מוז זײַן JSON"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "config must be JSON, like {\"header\": \"x-a\"}"
+msgstr "config מוז זײַן JSON, ווי {\"header\": \"x-a\"}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "connect this port to a container or an external server"
+msgstr "פֿאַרבינדט דעם פּאָרט מיט אַ קאָנטיינער אָדער אַ דרויסנדיקן סערווער"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "connect this service to at least one container"
+msgstr "פֿאַרבינדט דעם דינסט מיט כאָטש איין קאָנטיינער"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "container: a container name, or a list of them"
+msgstr "container: אַ קאָנטיינער־נאָמען אָדער אַ ליסטע דערפֿון"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "copies %{list}"
+msgstr "קאָפּירט %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cors.* needs cors.origins (e.g. https://app.example.com or *)"
+msgstr "cors.* דאַרף cors.origins (למשל https://app.example.com אָדער *)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cors.credentials=true can't be combined with cors.origins=* (browsers refuse it)"
+msgstr "cors.credentials=true קען מען ניט קאָמבינירן מיט cors.origins=* (בראַוזערס וואַרפֿן עס אָפּ)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "either lua or wasm, not both"
+msgstr "אָדער lua אָדער wasm, ניט ביידע"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter a domain"
+msgstr "גיט אַרײַן אַ דאָמען"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter a path"
+msgstr "גיט אַרײַן אַ וועג"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter the port Envoy listens on"
+msgstr "גיט אַרײַן דעם פּאָרט אויף וועלכן Envoy הערט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter where to redirect (a URL)"
+msgstr "גיט אַרײַן וווּהין ווײַטערצופֿירן (אַ URL)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "envex console account"
+msgstr "envex־קאָנסאָל־חשבון"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "envex sign-in"
+msgstr "envex־אַרײַנלאָגירן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "every host lost a conflict; route not served"
+msgstr "יעדער האָסט האָט פֿאַרשפּילט אַ קאָנפֿליקט; דער מאַרשרוט ווערט ניט באַדינט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expected a map"
+msgstr "מען דערוואַרט אַ map"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expected a map of options"
+msgstr "מען דערוואַרט אַ map פֿון אָפּציעס"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expected a map with routes: and policies:"
+msgstr "מען דערוואַרט אַ map מיט routes: און policies:"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expose %{list}"
+msgstr "expose %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "failed, will retry"
+msgstr "דורכגעפֿאַלן, מען וועט פּרוּוון ווידער"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "forward auth (%{authority})"
+msgstr "forward auth (%{authority})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "forwardauth.* needs forwardauth.url (e.g. http://authelia:9091/api/authz/forward-auth)"
+msgstr "forwardauth.* דאַרף forwardauth.url (למשל http://authelia:9091/api/authz/forward-auth)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "from another CA; replacing"
+msgstr "פֿון אַן אַנדער CA; ווערט פֿאַרבײַט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "from the console"
+msgstr "פֿון דער קאָנסאָל"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "generation %{n}"
+msgstr "דור %{n}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one address or network, e.g. 203.0.113.0/24"
+msgstr "גיט כאָטש איין אַדרעס אָדער נעץ, למשל 203.0.113.0/24"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one header name"
+msgstr "גיט כאָטש איין קעפּל־נאָמען"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one method"
+msgstr "גיט כאָטש איין מעטאָד"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one origin"
+msgstr "גיט כאָטש איין אָריגין"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "headers %{list}"
+msgstr "קעפּלעך %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "health is %{health}; withheld from traffic"
+msgstr "דער געזונט איז %{health}; אויסגעשלאָסן פֿון פֿאַרקער"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "instance %{id}"
+msgstr "עקזעמפּלאַר %{id}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "issuing…"
+msgstr "ווערט אַרויסגעגעבן…"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "labels differ from the oldest replica %{name}; using its route settings"
+msgstr "די עטיקעטן זענען אַנדערש ווי בײַ דער עלטסטער רעפּליקע %{name}; מען ניצט אירע מאַרשרוט־אײַנשטעלונגען"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "list the query parameters to remove"
+msgstr "ליסט אויס די פֿראַגע־פּאַראַמעטערס צו אַוועקנעמען"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "lua (a script) or wasm (a module in deploy/wasm) is required"
+msgstr "lua (אַ סקריפּט) אָדער wasm (אַ מאָדול אין deploy/wasm) איז נייטיק"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "max age %{n} s"
+msgstr "max age %{n} s"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "methods %{list}"
+msgstr "מעטאָדן %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name}"
+msgstr "middleware %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name} can't be used (%{why})"
+msgstr "middleware %{name} קען מען ניט ניצן (%{why})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name} is defined differently by %{by}"
+msgstr "middleware %{name} איז אַנדערש דעפֿינירט פֿון %{by}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name} is not defined"
+msgstr "middleware %{name} איז ניט דעפֿינירט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name}: Envoy couldn't load this plugin with this config (see Timeline); change it to retry"
+msgstr "middleware %{name}: Envoy האָט ניט געקענט לאָדן דעם פּלאַגין מיט דער קאָנפֿיגוראַציע (זעט צײַטליניע); ענדערט זי כּדי צו פּרוּוון ווידער"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name}: module %{module} is not in deploy/wasm"
+msgstr "middleware %{name}: מאָדול %{module} איז ניטאָ אין deploy/wasm"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be a bcrypt or argon2id hash, never the password (make one with: just basicauth-hash <user>)"
+msgstr "מוז זײַן אַ bcrypt־ אָדער argon2id־האַש, קיינמאָל ניט דאָס פּאַראָל (מאַכט איינעם מיט: just basicauth-hash <user>)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be a port number 1-65535"
+msgstr "מוז זײַן אַ פּאָרט־נומער 1-65535"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be a whole number %{min}-%{max}"
+msgstr "מוז זײַן אַ גאַנצע צאָל %{min}-%{max}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be an integer"
+msgstr "מוז זײַן אַ גאַנצע צאָל"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be an integer 1-128"
+msgstr "מוז זײַן אַ גאַנצע צאָל 1-128"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be at least the rate (%{rate})"
+msgstr "מוז זײַן כאָטש ווי די ראַטע (%{rate})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be between 1ms and 24h"
+msgstr "מוז זײַן צווישן 1ms און 24h"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be http, h2c or grpc"
+msgstr "מוז זײַן http, h2c אָדער grpc"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be true or false"
+msgstr "מוז זײַן true אָדער false"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must not be empty"
+msgstr "טאָר ניט זײַן ליידיק"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "name at least one policy"
+msgstr "נעמט כאָטש איין פּאָליסי"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "name at least one server"
+msgstr "נעמט כאָטש איין סערווער"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "name must be lowercase letters, digits and -"
+msgstr "דער נאָמען איז קליינע אותיות, ציפֿערן און -"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "names are lowercase letters, digits and -"
+msgstr "נעמען זענען קליינע אותיות, ציפֿערן און -"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no Envoy connected"
+msgstr "קיין Envoy ניט פֿאַרבונדן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no certificate (ACME off)"
+msgstr "קיין סערטיפֿיקאַט (ACME אויסגעלאָשן)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no hosts"
+msgstr "קיין האָסטן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no route directory configured"
+msgstr "קיין מאַרשרוט־קאַטאַלאָג ניט קאָנפֿיגורירט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no routing change"
+msgstr "קיין רוטינג־ענדערונג"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no running container %{name}"
+msgstr "קיין לויפֿנדיקער קאָנטיינער %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no version %{version}"
+msgstr "קיין ווערסיע %{version}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no virtual host for %{host}; Envoy answers with the envex 404"
+msgstr "קיין ווירטועלער האָסט פֿאַר %{host}; Envoy ענטפֿערט מיט envex׳ס 404"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not a Connector document"
+msgstr "ניט קיין פֿאַרבינדער־דאָקומענט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not a host name"
+msgstr "ניט קיין האָסט־נאָמען"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not attached to network %{network}, so Envoy cannot reach it"
+msgstr "ניט צוגעבונדן צו נעץ %{network}, דעריבער קען Envoy עס ניט דערגרייכן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not attached to network %{network}, so Envoy cannot reach it (attached: %{attached}); join %{network} or set edge.network"
+msgstr "ניט צוגעבונדן צו נעץ %{network}, דעריבער קען Envoy עס ניט דערגרייכן (צוגעבונדן: %{attached}); שליסט זיך אָן אין %{network} אָדער שטעלט edge.network"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not defined by any container"
+msgstr "ניט דעפֿינירט פֿון קיין קאָנטיינער"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not used by any route"
+msgstr "ניט גענוצט פֿון קיין מאַרשרוט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not valid YAML: %{error}"
+msgstr "ניט־גילטיקער YAML: %{error}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "off"
+msgstr "אויס"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "on"
+msgstr "אָן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "origins %{list}"
+msgstr "אָריגינען %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name}"
+msgstr "פּאָליסי %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} has conflicting definitions"
+msgstr "פּאָליסי %{name} האָט סותרדיקע דעפֿיניציעס"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} has invalid options"
+msgstr "פּאָליסי %{name} האָט ניט־גילטיקע אָפּציעס"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} is defined differently by %{by}; make the definitions identical or rename one"
+msgstr "פּאָליסי %{name} איז אַנדערש דעפֿינירט פֿון %{by}; מאַכט די דעפֿיניציעס גלײַך אָדער באַנעמט איינע איבער"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} is not defined by any container (edge.policy.%{name}.*)"
+msgstr "פּאָליסי %{name} איז ניט דעפֿינירט פֿון קיין קאָנטיינער (edge.policy.%{name}.*)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy name %{name}"
+msgstr "פּאָליסי־נאָמען %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "port %{port} is already in use (envex itself or another TCP route); route held back"
+msgstr "פּאָרט %{port} איז שוין פֿאַרנומען (פֿון envex אַליין אָדער אַן אַנדער TCP־מאַרשרוט); מאַרשרוט אָפּגעהאַלטן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "port %{port} is published (ENVEX_TCP_PORTS): set tcp.%{name}.ipallow; route held back"
+msgstr "פּאָרט %{port} איז פּובליקירט (ENVEX_TCP_PORTS): שטעלט tcp.%{name}.ipallow; מאַרשרוט אָפּגעהאַלטן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "port: required (the port Envoy listens on)"
+msgstr "port: נייטיק (דער פּאָרט אויף וועלכן Envoy הערט)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "protocol=h2c is cleartext HTTP/2; with backend.tls use protocol=http or grpc"
+msgstr "protocol=h2c איז אומפֿאַרשליסלטער HTTP/2; מיט backend.tls ניצט protocol=http אָדער grpc"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "query (%{n})"
+msgstr "query (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "query parameter names are letters, digits and . _ ~ -"
+msgstr "נעמען פֿון פֿראַגע־פּאַראַמעטערס זענען אותיות, ציפֿערן און . _ ~ -"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "queued"
+msgstr "אין ריי"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "rate limit %{rate}"
+msgstr "ראַטע־גרענעץ %{rate}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "ratelimit.burst needs ratelimit (e.g. ratelimit=100/s)"
+msgstr "ratelimit.burst דאַרף ratelimit (למשל ratelimit=100/s)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "realm %{realm}"
+msgstr "realm %{realm}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "redirect.code needs redirect=<url>"
+msgstr "redirect.code דאַרף redirect=<url>"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "remove %{name}"
+msgstr "נעמט אַוועק %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "renewal due"
+msgstr "צײַט צו באַנײַען"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "renewing…"
+msgstr "ווערט באַנײַט…"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "request headers (%{n})"
+msgstr "בקשה־קעפּלעך (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "response headers (%{n})"
+msgstr "ענטפֿער־קעפּלעך (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "route %{name} is already defined in %{file}"
+msgstr "מאַרשרוט %{name} איז שוין דעפֿינירט אין %{file}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "server names are lowercase letters, digits and - (not \"main\")"
+msgstr "סערווער־נעמען זענען קליינע אותיות, ציפֿערן און - (ניט \"main\")"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "set %{header}: %{value}"
+msgstr "שטעלט %{header}: %{value}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "set edge.port: %{why}"
+msgstr "שטעלט edge.port: %{why}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "set tcp.%{name}.target_port (the container's port)"
+msgstr "שטעלט tcp.%{name}.target_port (דער פּאָרט פֿונעם קאָנטיינער)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "several connections out: only containers may fan out (load balancing)"
+msgstr "עטלעכע אַרויסגייענדיקע פֿאַרבינדונגען: נאָר קאָנטיינערס מעגן זיך צעצווײַגן (לאַסט־באַלאַנסירונג)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "several path labels set; using path.exact > path.regex > path"
+msgstr "עטלעכע וועג־עטיקעטן געשטעלט; מען ניצט path.exact > path.regex > path"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "signin=envex and forwardauth.* both apply; a route asks one auth service"
+msgstr "סײַ signin=envex סײַ forwardauth.* גילטן; אַ מאַרשרוט פֿרעגט איין אויטענטיפֿיקאַציע־דינסט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "strip_prefix only applies to prefix paths"
+msgstr "strip_prefix גילט נאָר פֿאַר פּרעפֿיקס־וועגן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "tcp route names are lowercase letters, digits and -"
+msgstr "tcp־מאַרשרוט־נעמען זענען קליינע אותיות, ציפֿערן און -"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the Wasm modules aren't all on any one server"
+msgstr "די Wasm־מאָדולן זענען ניט אַלע אויף איין סערווער"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the document is too large"
+msgstr "דער דאָקומענט איז צו גרויס"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the image exposes no port"
+msgstr "דער אימאַזש עפֿנט ניט קיין פּאָרט"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the image exposes several (%{ports})"
+msgstr "דער אימאַזש עפֿנט עטלעכע (%{ports})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the only sign-in is envex (edge.signin=envex); see forwardauth.* for others"
+msgstr "דאָס איינציקע אַרײַנלאָגירן איז envex (edge.signin=envex); פֿאַר אַנדערע זעט forwardauth.*"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the script is too large (64 KB at most)"
+msgstr "דער סקריפּט איז צו גרויס (מאַקסימום 64 KB)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "this hash type is too weak; use bcrypt (htpasswd -nB) or argon2id (just basicauth-hash)"
+msgstr "דער האַש־טיפּ איז צו שוואַך; ניצט bcrypt (htpasswd -nB) אָדער argon2id (just basicauth-hash)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "this route ends here: connect it to a service or a container"
+msgstr "דער מאַרשרוט ענדיקט זיך דאָ: פֿאַרבינדט אים מיט אַ דינסט אָדער אַ קאָנטיינער"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "timeout %{ms} ms"
+msgstr "צײַט־אָפּלויף %{ms} ms"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown block %{type}"
+msgstr "אומבאַקאַנטער בלאָק %{type}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown key(s) %{keys} (use lua, or wasm with config; fail_open)"
+msgstr "אומבאַקאַנטע שליסלען %{keys} (ניצט lua, אָדער wasm מיט config; fail_open)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown label %{key} ignored (typo?)"
+msgstr "אומבאַקאַנטער עטיקעט %{key} איגנאָרירט (אַ טעות?)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown option"
+msgstr "אומבאַקאַנטע אָפּציע"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown option %{key}"
+msgstr "אומבאַקאַנטע אָפּציע %{key}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown top-level key %{key} (use routes:, policies:, tcp: and middlewares:)"
+msgstr "אומבאַקאַנטער שפּיץ־שליסל %{key} (ניצט routes:, policies:, tcp: און middlewares:)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use a URL like http://authelia:9091/api/authz/forward-auth"
+msgstr "ניצט אַ URL ווי http://authelia:9091/api/authz/forward-auth"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use an http(s) URL without user:password, e.g. http://authelia:9091/api/authz/forward-auth"
+msgstr "ניצט אַ http(s) URL אָן user:password, למשל http://authelia:9091/api/authz/forward-auth"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use e.g. 500ms, 15s, 2m"
+msgstr "ניצט למשל 500ms, 15s, 2m"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use letters, digits, '.', '_' or '-' (max 63)"
+msgstr "ניצט אותיות, ציפֿערן, '.', '_' אָדער '-' (מאַקס. 63)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use requests per time, e.g. 100/s, 600/min or 10000/h"
+msgstr "ניצט בקשות פּער צײַט, למשל 100/s, 600/min אָדער 10000/h"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use up to 100 printable ASCII characters, without quotes or backslashes"
+msgstr "ביז 100 דרוקבאַרע ASCII־צייכנס, אָן גענזעפֿיסלעך אָדער צוריק־שטריכן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "user names are 1-64 letters, digits, . _ @ -"
+msgstr "באַניצער־נעמען זענען 1-64 אותיות, ציפֿערן, . _ @ -"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "users %{list}"
+msgstr "באַניצערס %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "valid"
+msgstr "גילטיק"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "values must be one line, at most 1000 characters"
+msgstr "ווערטן מוזן זײַן אויף איין שורה, מאַקסימום 1000 צייכנס"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "version %{version}"
+msgstr "ווערסיע %{version}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "virtual host %{domain} has no route for %{path}"
+msgstr "ווירטועלער האָסט %{domain} האָט ניט קיין מאַרשרוט פֿאַר %{path}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "waiting for %{nodes} to sync"
+msgstr "מען וואַרט אויף סינכראָניזאַציע פֿון %{nodes}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "wasm is a file name in deploy/wasm, like add_header.wasm"
+msgstr "wasm איז אַ טעקע־נאָמען אין deploy/wasm, ווי add_header.wasm"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "with credentials"
+msgstr "מיט באַגלייבונגען"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "write the middleware's Lua (on_request / on_response)"
+msgstr "שרײַבט דעם middleware׳ס Lua (on_request / on_response)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "xds_server connected"
+msgstr "xds_server פֿאַרבונדן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "xds_server unreachable"
+msgstr "xds_server ניט דערגרייכבאַר"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "+%{count} endpoint"
+msgid_plural "+%{count} endpoints"
+msgstr[0] "+%{count} ענדפּונקט"
+msgstr[1] "+%{count} ענדפּונקטן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "+%{count} route"
+msgid_plural "+%{count} routes"
+msgstr[0] "+%{count} מאַרשרוט"
+msgstr[1] "+%{count} מאַרשרוטן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "+%{count} service"
+msgid_plural "+%{count} services"
+msgstr[0] "+%{count} דינסט"
+msgstr[1] "+%{count} דינסטן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "~%{count} endpoint"
+msgid_plural "~%{count} endpoints"
+msgstr[0] "~%{count} ענדפּונקט"
+msgstr[1] "~%{count} ענדפּונקטן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "~%{count} route"
+msgid_plural "~%{count} routes"
+msgstr[0] "~%{count} מאַרשרוט"
+msgstr[1] "~%{count} מאַרשרוטן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "~%{count} service"
+msgid_plural "~%{count} services"
+msgstr[0] "~%{count} דינסט"
+msgstr[1] "~%{count} דינסטן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "−%{count} endpoint"
+msgid_plural "−%{count} endpoints"
+msgstr[0] "−%{count} ענדפּונקט"
+msgstr[1] "−%{count} ענדפּונקטן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "−%{count} route"
+msgid_plural "−%{count} routes"
+msgstr[0] "−%{count} מאַרשרוט"
+msgstr[1] "−%{count} מאַרשרוטן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "−%{count} service"
+msgid_plural "−%{count} services"
+msgstr[0] "−%{count} דינסט"
+msgstr[1] "−%{count} דינסטן"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "at most %{n} names"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "list at least one group"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "list at least one user"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "names are at most 128 characters, without control characters"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "signin.groups and signin.users need signin=envex"
+msgstr ""

@@ -1,0 +1,6 @@
+apiVersion: v2
+name: envex
+description: Envoy-based ingress for Kubernetes with a live operator console (envex)
+type: application
+version: 0.16.0
+appVersion: "0.16.0"

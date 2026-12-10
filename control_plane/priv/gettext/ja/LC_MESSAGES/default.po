@@ -1,0 +1,3983 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Appearance"
+msgstr "外観"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Attempting to reconnect"
+msgstr "再接続しています"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Browser language"
+msgstr "ブラウザの言語"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Browser language follows your browser's preferred languages and falls back to English. Saved in this browser (a cookie), so even the first page is in your language."
+msgstr "「ブラウザの言語」はブラウザの優先言語に従い、該当がなければ英語になります。このブラウザ（Cookie）に保存されるため、最初のページからあなたの言語で表示されます。"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Certificates"
+msgstr "証明書"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connector"
+msgstr "コネクタ"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Console"
+msgstr "コンソール"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy control plane"
+msgstr "Envoy コントロールプレーン"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy proxies"
+msgstr "Envoy プロキシ"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoys"
+msgstr "Envoy"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Generation"
+msgstr "世代"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Inspector"
+msgstr "インスペクタ"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Language"
+msgstr "言語"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Overview"
+msgstr "概要"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Policies"
+msgstr "ポリシー"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Requests"
+msgstr "リクエスト"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Route tester"
+msgstr "ルートテスター"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Routes"
+msgstr "ルート"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Servers"
+msgstr "サーバー"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Services"
+msgstr "サービス"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/certificates_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Settings"
+msgstr "設定"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Sign out"
+msgstr "サインアウト"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Skip to content"
+msgstr "コンテンツへスキップ"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Something went wrong!"
+msgstr "問題が発生しました！"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "This browser"
+msgstr "このブラウザ"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Timeline"
+msgstr "タイムライン"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "We can't find the internet"
+msgstr "インターネットに接続できません"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "beta"
+msgstr "ベータ"
+
+#: lib/envex_web/components/core_components.ex
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "close"
+msgstr "閉じる"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} change"
+msgid_plural "%{count} changes"
+msgstr[0] "%{count} 件の変更"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} container"
+msgid_plural "%{count} containers"
+msgstr[0] "%{count} 個のコンテナ"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} endpoint"
+msgid_plural "%{count} endpoints"
+msgstr[0] "%{count} 個のエンドポイント"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} event"
+msgid_plural "%{count} events"
+msgstr[0] "%{count} 件のイベント"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} rejected a config"
+msgid_plural "%{count} rejected a config"
+msgstr[0] "%{count} 台が設定を拒否"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} request"
+msgid_plural "%{count} requests"
+msgstr[0] "%{count} 件のリクエスト"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} resource"
+msgid_plural "%{count} resources"
+msgstr[0] "%{count} 個のリソース"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} route"
+msgid_plural "%{count} routes"
+msgstr[0] "%{count} 件のルート"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} warning"
+msgid_plural "%{count} warnings"
+msgstr[0] "%{count} 件の警告"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{errors} of %{count} request"
+msgid_plural "%{errors} of %{count} requests"
+msgstr[0] "%{count} 件中 %{errors} 件"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} has no certificate."
+msgstr "%{name} には証明書がありません。"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{name}: %{rate} requests per second now, peak %{peak} in the last minute"
+msgstr "%{name}: 現在毎秒 %{rate} リクエスト、直近 1 分のピーク %{peak}"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} draining"
+msgstr "%{n} 件ドレイン中"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} err"
+msgstr "%{n} 件エラー"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} from files"
+msgstr "%{n} 件はファイルから"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} min"
+msgstr "%{n} 分"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} of %{total} differ"
+msgstr "%{total} 件中 %{n} 件が相違"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} only here"
+msgstr "%{n} 件はここのみ"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{n}d ago"
+msgstr "%{n} 日前"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{n}h ago"
+msgstr "%{n} 時間前"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{n}m ago"
+msgstr "%{n} 分前"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{n}s ago"
+msgstr "%{n} 秒前"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{req} req · %{conn} conn"
+msgstr "%{req} リクエスト · %{conn} 接続"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{type} rejected: %{error}"
+msgstr "%{type} が拒否されました: %{error}"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{type} version %{version} accepted"
+msgstr "%{type} バージョン %{version} を受理"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{type} version %{version} sent, awaiting ACK"
+msgstr "%{type} バージョン %{version} を送信、ACK 待ち"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{type}: not subscribed"
+msgstr "%{type}: 未購読"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{up}/%{all} serving"
+msgstr "%{up}/%{all} が稼働中"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "(compressed body, %{n} bytes)"
+msgstr "(圧縮された本文、%{n} バイト)"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "95th percentile latency"
+msgstr "95 パーセンタイルのレイテンシ"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "A rate limit is counted by each Envoy for the whole route, separately for GET/HEAD/OPTIONS and for other methods."
+msgstr "レート制限は各 Envoy がルート全体についてカウントし、GET/HEAD/OPTIONS とその他のメソッドで別々に数えます。"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "A remote server: its Envoy and agent connect to %{endpoint} with mutual TLS."
+msgstr "リモートサーバー: その Envoy とエージェントは相互 TLS で %{endpoint} に接続します。"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "A route's own options (e.g. `edge.ratelimit`) come last."
+msgstr "ルート自身のオプション (例: `edge.ratelimit`) は最後に適用されます。"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "ACME contact email"
+msgstr "ACME 連絡先メール"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "ACME directory"
+msgstr "ACME ディレクトリ"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "ACME is off: set `ENVEX_ACME_DIRECTORY`."
+msgstr "ACME はオフです: `ENVEX_ACME_DIRECTORY` を設定してください。"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "ACME off"
+msgstr "ACME オフ"
+
+#: lib/envex/settings.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "API tokens"
+msgstr "API トークン"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "About %{topic}"
+msgstr "「%{topic}」について"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Accepted version"
+msgstr "受理されたバージョン"
+
+#: lib/envex_web/components/core_components.ex
+#, elixir-autogen, elixir-format
+msgid "Actions"
+msgstr "操作"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Add `edge.tls=true` to a container. Its hosts get certificates, then HTTP redirects to HTTPS."
+msgstr "コンテナに `edge.tls=true` を追加します。そのホストに証明書が発行され、その後 HTTP は HTTPS にリダイレクトされます。"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Add a server"
+msgstr "サーバーを追加"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Add labels to a container on the `envex_edge` network:"
+msgstr "`envex_edge` ネットワーク上のコンテナにラベルを追加します:"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Additions are batched for this long; drains and removals are pushed at once."
+msgstr "この時間内の追加はまとめて送信されます。ドレインと削除はすぐに送信されます。"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Address"
+msgstr "アドレス"
+
+#: lib/envex_web/live/proxies_live.ex
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Admin"
+msgstr "管理"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Admin password"
+msgstr "管理者パスワード"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Admin user name"
+msgstr "管理者ユーザー名"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Agent"
+msgstr "エージェント"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "All %{n} in sync"
+msgstr "%{n} 台すべて同期済み"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Allowed clients"
+msgstr "許可されたクライアント"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Answered by Envoy with this redirect"
+msgstr "Envoy がこのリダイレクトで応答"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Any status"
+msgstr "すべてのステータス"
+
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Applied version %{version}."
+msgstr "バージョン %{version} を適用しました。"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "As sent to Envoy (proto JSON)"
+msgstr "Envoy に送信されたまま (proto JSON)"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Attempt %{n} · next try in %{time}"
+msgstr "試行 %{n} · 次回は %{time} 後"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Browser preferences reset to defaults"
+msgstr "ブラウザーの設定を既定に戻しました"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Busiest routes"
+msgstr "最も混雑しているルート"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Can't add %{name}: %{reason}"
+msgstr "%{name} を追加できません: %{reason}"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Can't reach xds_server"
+msgstr "xds_server に接続できません"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Can't read Envoy's admin API"
+msgstr "Envoy の管理 API を読み取れません"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Certificate"
+msgstr "証明書"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Certificate authority for edge.tls=true routes, e.g. Let's Encrypt. Off: only certificates already on disk are served."
+msgstr "edge.tls=true ルート用の認証局 (例: Let's Encrypt)。オフ: ディスク上に既にある証明書だけを使用します。"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Certificate directory"
+msgstr "証明書ディレクトリ"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Change debounce (ms)"
+msgstr "変更のデバウンス (ms)"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Classic"
+msgstr "クラシック"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Client"
+msgstr "クライアント"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Color theme"
+msgstr "カラーテーマ"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Compare intended vs. running config"
+msgstr "意図した設定と実行中の設定を比較"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connected"
+msgstr "接続済み"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connected data-plane nodes and the config version each one accepted."
+msgstr "接続中のデータプレーンノードと、各ノードが受理した設定バージョン。"
+
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connected to the edge network; Envoy can reach it now."
+msgstr "edge ネットワークに接続しました。Envoy から到達できます。"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Console access"
+msgstr "コンソールへのアクセス"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Container"
+msgstr "コンテナ"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Copy"
+msgstr "コピー"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Copy it now: it is stored only as a hash and won't be shown again."
+msgstr "今すぐコピーしてください: ハッシュとしてのみ保存され、二度と表示されません。"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Create kit"
+msgstr "キットを作成"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Create token"
+msgstr "トークンを作成"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Creates the server's certificate and a kit to install there: Envoy, the agent (it reports that server's containers) and a read-only Docker socket proxy. They connect to %{endpoint}; this server must publish that port (ENVEX_REMOTE_PORT) and allow the new server's address through its firewall. Adding a name again replaces its certificate (the old kit stops working)."
+msgstr "サーバーの証明書と、そこにインストールするキットを作成します: Envoy、エージェント (そのサーバーのコンテナを報告)、読み取り専用の Docker ソケットプロキシ。これらは %{endpoint} に接続します。このサーバーはそのポートを公開し (ENVEX_REMOTE_PORT)、新しいサーバーのアドレスをファイアウォールで許可する必要があります。同じ名前を再度追加すると証明書が置き換わります (古いキットは使えなくなります)。"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Dark"
+msgstr "ダーク"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Data plane"
+msgstr "データプレーン"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Declared in the route file %{file}"
+msgstr "ルートファイル %{file} で宣言"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Default topology view"
+msgstr "既定のトポロジー表示"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Define one on any container, then attach it by name:"
+msgstr "任意のコンテナで定義し、名前で適用します:"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Defined by"
+msgstr "定義元"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Detail"
+msgstr "詳細"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Details"
+msgstr "詳細"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Docker API"
+msgstr "Docker API"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Docker discovery"
+msgstr "Docker 検出"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Docker labels starting with this prefix are read."
+msgstr "このプレフィックスで始まる Docker ラベルを読み取ります。"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Docker network shared by Envoy and routed containers."
+msgstr "Envoy とルーティング対象のコンテナが共有する Docker ネットワーク。"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Done"
+msgstr "完了"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Download %{file}"
+msgstr "%{file} をダウンロード"
+
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Draw routes: drag blocks and containers onto the canvas and connect them. Apply shows what changes in Envoy first."
+msgstr "ルートを描く: ブロックとコンテナをキャンバスにドラッグして接続します。「適用」では先に Envoy で何が変わるかを表示します。"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Duration"
+msgstr "所要時間"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Edge network"
+msgstr "Edge ネットワーク"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Endpoints"
+msgstr "エンドポイント"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Endpoints of %{service}"
+msgstr "%{service} のエンドポイント"
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "Enter a user name and password."
+msgstr "ユーザー名とパスワードを入力してください。"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Enter a valid host and path."
+msgstr "有効なホストとパスを入力してください。"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy HTTP listener port"
+msgstr "Envoy の HTTP リスナーポート"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy HTTPS listener port"
+msgstr "Envoy の HTTPS リスナーポート"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy admin APIs"
+msgstr "Envoy の管理 API"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy answers 503 for this service. Check the containers' health."
+msgstr "Envoy はこのサービスに 503 を返しています。コンテナの状態を確認してください。"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy config (intended)"
+msgstr "Envoy の設定 (意図)"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy connects to xds_server on startup. Check the envoy container's logs."
+msgstr "Envoy は起動時に xds_server に接続します。envoy コンテナのログを確認してください。"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy details"
+msgstr "Envoy の詳細"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy dials xds_server (port 18000) from its bootstrap. If xds_server is down, the status bar says so."
+msgstr "Envoy は bootstrap に従って xds_server (ポート 18000) に接続します。xds_server が停止している場合はステータスバーに表示されます。"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy listener the route tester sends requests to."
+msgstr "ルートテスターがリクエストを送る Envoy リスナー。"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy response flags: %{flags}"
+msgstr "Envoy のレスポンスフラグ: %{flags}"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy's answer"
+msgstr "Envoy の応答"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "Error:"
+msgstr "エラー:"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Every labelled container is routed as declared."
+msgstr "ラベル付きのコンテナはすべて宣言どおりにルーティングされています。"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Every option of the console in one place. Preferences apply to this browser; server settings come from the deployment's environment."
+msgstr "コンソールのすべてのオプションを 1 か所に。個人設定はこのブラウザーに適用され、サーバー設定はデプロイ環境から取得されます。"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Every server with an Envoy managed by envex: this one and remote ones. A route is served by every server unless it names some (edge.servers, the Connector's Servers field); a remote server's own containers are served there only."
+msgstr "envex が管理する Envoy を持つすべてのサーバー: このサーバーとリモートサーバー。ルートは特定のサーバーを指定しない限り (edge.servers、コネクターの「サーバー」欄) すべてのサーバーで提供されます。リモートサーバー自身のコンテナはそのサーバーでのみ提供されます。"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Everything"
+msgstr "すべて"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Expires"
+msgstr "有効期限"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Filter by host, path, route or service"
+msgstr "ホスト、パス、ルート、サービスで絞り込み"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Filter by host, path, service, policy…"
+msgstr "ホスト、パス、サービス、ポリシーで絞り込み…"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Filter routes"
+msgstr "ルートを絞り込み"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Filter timeline"
+msgstr "タイムラインを絞り込み"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Fix the labels; envex picks up the change at once"
+msgstr "ラベルを修正してください。envex はすぐに変更を反映します"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the routing plan, using Envoy's matching order"
+msgstr "ルーティングプランから、Envoy の照合順で"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Full resync interval (ms)"
+msgstr "完全再同期の間隔 (ms)"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Full snapshot JSON"
+msgstr "スナップショット全体の JSON"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Full timeline"
+msgstr "タイムライン全体"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Generation %{n}"
+msgstr "世代 %{n}"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Generations"
+msgstr "世代"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Goes to"
+msgstr "転送先"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS & certificates"
+msgstr "HTTPS と証明書"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS for routes labelled edge.tls=true. Certificates are issued and renewed automatically (ACME HTTP-01 through Envoy)."
+msgstr "edge.tls=true ラベルのルート用 HTTPS。証明書は自動で発行・更新されます (Envoy 経由の ACME HTTP-01)。"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS to backend"
+msgstr "バックエンドへの HTTPS"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS to the backend without checking its certificate (backend.tls.insecure)"
+msgstr "証明書を検証しないバックエンドへの HTTPS (backend.tls.insecure)"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS to the backend, certificate checked for %{name}"
+msgstr "バックエンドへの HTTPS、証明書を %{name} として検証"
+
+#: lib/envex_web/live/certificates_live.ex
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Host"
+msgstr "ホスト"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Host and path rules, in the order Envoy evaluates them."
+msgstr "Envoy が評価する順のホストとパスのルール。"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Host header"
+msgstr "Host ヘッダー"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Host must be a hostname, optionally with :port."
+msgstr "ホストはホスト名である必要があります (:ポート は任意)。"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Host, path, route, service…"
+msgstr "ホスト、パス、ルート、サービス…"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hosts"
+msgstr "ホスト"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hover or focus a node to trace its path · select it to open details"
+msgstr "ノードにホバーまたはフォーカスすると経路をたどれます · 選択すると詳細を開きます"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "How policies combine"
+msgstr "ポリシーの組み合わせ方"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Inspector views"
+msgstr "インスペクターの表示"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Intended vs. running"
+msgstr "意図と実行中"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Interactive"
+msgstr "インタラクティブ"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Interactive adds pan, zoom and path tracing (loads ~190 KB once). Classic is a plain drawing with no extra download. If Interactive fails to load, Classic is shown automatically."
+msgstr "インタラクティブはパン、ズーム、経路追跡を追加します (初回に約 190 KB を読み込み)。クラシックは追加ダウンロード不要のシンプルな図です。インタラクティブが読み込めない場合は自動的にクラシックを表示します。"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Issuer"
+msgstr "発行者"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Kept in memory: the last 500 events"
+msgstr "メモリ内に保持: 直近 500 件のイベント"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Kit for %{name} is ready (one download, within 15 minutes)."
+msgstr "%{name} のキットの準備ができました (15 分以内に 1 回ダウンロード可能)。"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Label prefix"
+msgstr "ラベルのプレフィックス"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Labelled but not routed"
+msgstr "ラベル付きだがルーティングされていない"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Last 30 kept"
+msgstr "直近 30 件を保持"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Last minute, as Envoy reports it (pushed every second)"
+msgstr "直近 1 分間、Envoy の報告による (毎秒送信)"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Latency p95"
+msgstr "レイテンシ p95"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Let's Encrypt staging · untrusted test certificates"
+msgstr "Let's Encrypt ステージング · 信頼されないテスト証明書"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Light"
+msgstr "ライト"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Live requests"
+msgstr "ライブリクエスト"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Live routing state, from Docker labels to what every Envoy runs."
+msgstr "Docker ラベルから各 Envoy が実行している内容まで、ルーティングの状態をライブで表示。"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Live · newest first · up to %{rows} rows · sampled to at most %{rate} per second"
+msgstr "ライブ · 新しい順 · 最大 %{rows} 行 · 毎秒最大 %{rate} 件をサンプリング"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Live, as Envoy reports them. In memory only; query strings are never kept."
+msgstr "ライブ、Envoy の報告による。メモリ内のみ。クエリ文字列は保存しません。"
+
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Loading the editor…"
+msgstr "エディターを読み込み中…"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Loading…"
+msgstr "読み込み中…"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Look inside every stage: plan → rendered Envoy config → what Envoy actually runs."
+msgstr "各段階の中身を確認: プラン → 生成された Envoy 設定 → Envoy が実際に実行している内容。"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Lua middleware, in order"
+msgstr "Lua ミドルウェア (順序どおり)"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "More information"
+msgstr "詳細情報"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "New API token"
+msgstr "新しい API トークン"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "New token name"
+msgstr "新しいトークン名"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "No Envoy admin endpoint configured (ENVOY_ADMIN_URLS)."
+msgstr "Envoy の管理エンドポイントが設定されていません (ENVOY_ADMIN_URLS)。"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "No Envoy connected"
+msgstr "接続中の Envoy がありません"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "No HTTPS routes yet"
+msgstr "HTTPS ルートはまだありません"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "No container defines a policy yet"
+msgstr "ポリシーを定義しているコンテナはまだありません"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "No endpoints"
+msgstr "エンドポイントがありません"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "No events match"
+msgstr "一致するイベントはありません"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "No named policies"
+msgstr "名前付きポリシーはありません"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "No plan yet"
+msgstr "プランはまだありません"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "No problems"
+msgstr "問題はありません"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "No requests in the last minute."
+msgstr "直近 1 分間のリクエストはありません。"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "No requests yet"
+msgstr "リクエストはまだありません"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "No response"
+msgstr "応答なし"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "No routes"
+msgstr "ルートがありません"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "No services"
+msgstr "サービスがありません"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "No tokens yet."
+msgstr "トークンはまだありません。"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "No upstream services yet"
+msgstr "アップストリームサービスはまだありません"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "None: the request goes straight to the service."
+msgstr "なし: リクエストはそのままサービスに届きます。"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing asks for HTTPS"
+msgstr "HTTPS を要求しているものはありません"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing is routed yet"
+msgstr "まだ何もルーティングされていません"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing yet"
+msgstr "まだ何もありません"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "OK"
+msgstr "OK"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Optional. The CA may send expiry warnings here."
+msgstr "任意。CA が期限切れの警告をここに送信できます。"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Options"
+msgstr "オプション"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Options and policies"
+msgstr "オプションとポリシー"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Options for a single route go on its own labels, e.g. `edge.cors.origins=https://app.example.com`."
+msgstr "単一ルートのオプションはそのルート自身のラベルに書きます (例: `edge.cors.origins=https://app.example.com`)。"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Options set on this route's own labels"
+msgstr "このルート自身のラベルで設定されたオプション"
+
+#: lib/envex_web/controllers/session_html.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Password"
+msgstr "パスワード"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Path"
+msgstr "パス"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Path is too long."
+msgstr "パスが長すぎます。"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Path must not contain spaces or #."
+msgstr "パスに空白や # は使えません。"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Path must start with /."
+msgstr "パスは / で始まる必要があります。"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Path rule"
+msgstr "パスのルール"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Pause"
+msgstr "一時停止"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Paused · %{count} new request not shown"
+msgid_plural "Paused · %{count} new requests not shown"
+msgstr[0] "一時停止中 · 新しいリクエスト %{count} 件は未表示"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Peer"
+msgstr "ピア"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Per Envoy, per resource type"
+msgstr "Envoy ごと、リソースタイプごと"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Policies on the way"
+msgstr "経路上のポリシー"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Policy %{name}"
+msgstr "ポリシー %{name}"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Port"
+msgstr "ポート"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Port inside the Envoy container."
+msgstr "Envoy コンテナ内のポート。"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Port inside the Envoy container; opened once the first certificate exists."
+msgstr "Envoy コンテナ内のポート。最初の証明書ができた時点で開きます。"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Ports Envoy forwards as plain TCP (databases and the like). Internal ones are reached from containers as envoy:<port>; public ones are published on this server (ENVEX_TCP_PORTS) and only answer allowed clients."
+msgstr "Envoy が素の TCP として転送するポート (データベースなど)。内部ポートはコンテナから envoy:<port> で到達でき、公開ポートはこのサーバーで公開され (ENVEX_TCP_PORTS)、許可されたクライアントにのみ応答します。"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Predicted match"
+msgstr "予測される一致"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/policies_live.ex
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Problems"
+msgstr "問題"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Public console"
+msgstr "公開コンソール"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Pushes & ACKs"
+msgstr "送信と ACK"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Re-read config_dump"
+msgstr "config_dump を再読み込み"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Reach"
+msgstr "到達範囲"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Read-only access (through the socket proxy in compose)."
+msgstr "読み取り専用アクセス (compose のソケットプロキシ経由)。"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Read-only access to /api/v1 for scripts and monitoring: Authorization: Bearer <token>. Uptime checks can use /healthz without a token."
+msgstr "スクリプトや監視向けの /api/v1 への読み取り専用アクセス: Authorization: Bearer <token>。死活監視はトークンなしで /healthz を使えます。"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Read-only endpoints polled for health and config, as node-id=url pairs."
+msgstr "状態と設定を問い合わせる読み取り専用エンドポイント (node-id=url の組)。"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Recent activity"
+msgstr "最近のアクティビティ"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Recent requests, newest first"
+msgstr "最近のリクエスト (新しい順)"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Replicas may define the same policy; two different definitions of one name conflict."
+msgstr "レプリカは同じポリシーを定義できますが、同じ名前で異なる定義が 2 つあると競合します。"
+
+#: lib/envex_web/live/requests_live.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Request"
+msgstr "リクエスト"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Request failed: %{reason}"
+msgstr "リクエストに失敗しました: %{reason}"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Requests appear here as Envoy handles them."
+msgstr "Envoy が処理したリクエストがここに表示されます。"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Requests per second"
+msgstr "毎秒リクエスト数"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Requests per second, last 60 seconds: now %{rate}, peak %{peak}"
+msgstr "毎秒リクエスト数、直近 60 秒: 現在 %{rate}、ピーク %{peak}"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Reset browser preferences"
+msgstr "ブラウザーの設定をリセット"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Resume"
+msgstr "再開"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Reusable route options, defined and attached with labels. A route that asks for a policy that can't be used is held back, never served without it."
+msgstr "ラベルで定義・適用する再利用可能なルートオプション。使用できないポリシーを要求するルートは保留され、ポリシーなしで提供されることはありません。"
+
+#: lib/envex_web/live/servers_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Revoke"
+msgstr "失効"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Revoke server “%{name}”? Its Envoy is disconnected at once and keeps its last config until you stop it; its containers are no longer routed."
+msgstr "サーバー「%{name}」を失効させますか? その Envoy はすぐに切断され、停止するまで最後の設定を保持します。そのコンテナはルーティングされなくなります。"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Revoke “%{name}”? Scripts using it will get 401 at once."
+msgstr "「%{name}」を失効させますか? これを使うスクリプトはすぐに 401 を受け取ります。"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/requests_live.ex
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Route"
+msgstr "ルート"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Route tester target"
+msgstr "ルートテスターの宛先"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Route → service"
+msgstr "ルート → サービス"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Routes served"
+msgstr "提供中のルート"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Routing changes"
+msgstr "ルーティングの変更"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Routing plan (IR)"
+msgstr "ルーティングプラン (IR)"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Safety net: re-list all containers periodically in case an event was missed."
+msgstr "セーフティネット: イベントの取りこぼしに備えて、定期的にすべてのコンテナを再取得します。"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Saved: %{setting}"
+msgstr "保存しました: %{setting}"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Sending…"
+msgstr "送信中…"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Server %{name} revoked: its Envoy and agent are refused from now on."
+msgstr "サーバー %{name} を失効させました: 以後その Envoy とエージェントは拒否されます。"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "Server errors"
+msgstr "サーバーエラー"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Server errors (5xx)"
+msgstr "サーバーエラー (5xx)"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Server name"
+msgstr "サーバー名"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Server · read-only"
+msgstr "サーバー · 読み取り専用"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Service"
+msgstr "サービス"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Settings sections"
+msgstr "設定のセクション"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Shared read-only with Envoy. Keys are readable by Envoy's group only."
+msgstr "Envoy と読み取り専用で共有。鍵は Envoy のグループだけが読み取れます。"
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Show password"
+msgstr "パスワードを表示"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Showing %{shown} of %{count} route"
+msgid_plural "Showing %{shown} of %{count} routes"
+msgstr[0] "%{count} 件中 %{shown} 件のルートを表示"
+
+#: lib/envex_web/controllers/session_controller.ex
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "サインイン"
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Sign in to continue"
+msgstr "続行するにはサインインしてください"
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Sign in to the console"
+msgstr "コンソールにサインイン"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Source"
+msgstr "ソース"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "State"
+msgstr "状態"
+
+#: lib/envex_web/live/certificates_live.ex
+#: lib/envex_web/live/requests_live.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Status"
+msgstr "ステータス"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Stored as a PBKDF2 hash only. Set or change it with `just admin-password`; changing it signs every session out."
+msgstr "PBKDF2 ハッシュとしてのみ保存されます。`just admin-password` で設定・変更します。変更するとすべてのセッションがサインアウトされます。"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "System"
+msgstr "システム"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "System follows your operating system's light or dark setting."
+msgstr "「システム」は OS のライト/ダーク設定に従います。"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "TCP routes"
+msgstr "TCP ルート"
+
+#: lib/envex_web/controllers/kit_controller.ex
+#, elixir-autogen, elixir-format
+msgid "That kit was already downloaded or has expired. Create it again."
+msgstr "このキットは既にダウンロード済みか、期限切れです。もう一度作成してください。"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "That value isn't allowed."
+msgstr "その値は使用できません。"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "The one console account."
+msgstr "コンソール唯一のアカウント。"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "The path the app receives instead"
+msgstr "アプリが代わりに受け取るパス"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "The planner hasn't produced a generation yet"
+msgstr "プランナーはまだ世代を生成していません"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "The same data is listed in:"
+msgstr "同じデータは次にもあります:"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "The test request below comes from the console's own address, so the IP allow-list may answer it differently than it would answer you."
+msgstr "下のテストリクエストはコンソール自身のアドレスから送られるため、IP 許可リストはあなたへの応答とは異なる応答をする場合があります。"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "The test request below has no session, so expect the auth service's answer (usually a redirect to its login page, or 401)."
+msgstr "下のテストリクエストにはセッションがないため、認証サービスの応答 (通常はそのサインインページへのリダイレクト、または 401) が返ります。"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "The test request below isn't signed in, so expect a redirect to the console login."
+msgstr "下のテストリクエストはサインインしていないため、コンソールのサインインへのリダイレクトが返ります。"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "The test request below sends no credentials, so expect 401 here."
+msgstr "下のテストリクエストは資格情報を送らないため、ここでは 401 が返ります。"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Then, on the new server:"
+msgstr "次に、新しいサーバーで:"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "These containers asked for traffic but aren't getting any"
+msgstr "これらのコンテナはトラフィックを要求していますが、受け取っていません"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "This server: envex runs here (ENVEX_SERVER)."
+msgstr "このサーバー: envex はここで動作しています (ENVEX_SERVER)。"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Time"
+msgstr "時刻"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Time (UTC)"
+msgstr "時刻 (UTC)"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Token revoked"
+msgstr "トークンを失効させました"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Token “%{name}” created"
+msgstr "トークン「%{name}」を作成しました"
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "Too many failed attempts. Try again in %{n} s."
+msgstr "失敗した試行が多すぎます。%{n} 秒後に再試行してください。"
+
+#: lib/envex/settings.ex
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Topology"
+msgstr "トポロジー"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Topology view"
+msgstr "トポロジー表示"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Traffic"
+msgstr "トラフィック"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Traffic (last minute)"
+msgstr "トラフィック (直近 1 分)"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Type"
+msgstr "タイプ"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Upstream"
+msgstr "アップストリーム"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Upstream clusters and their endpoints, as Docker, route files and each Envoy see them."
+msgstr "Docker、ルートファイル、各 Envoy から見たアップストリームクラスターとそのエンドポイント。"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Upstream path"
+msgstr "アップストリームのパス"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Used by"
+msgstr "使用元"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Used by browsers that haven't chosen a view."
+msgstr "表示を選んでいないブラウザー向け。"
+
+#: lib/envex_web/controllers/session_html.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "User name"
+msgstr "ユーザー名"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Value"
+msgstr "値"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "View settings"
+msgstr "表示設定"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Virtual host"
+msgstr "仮想ホスト"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Waiting for Envoy"
+msgstr "Envoy を待機中"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Waiting for the next plan…"
+msgstr "次のプランを待機中…"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Waiting for traffic"
+msgstr "トラフィックを待機中"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "Warning:"
+msgstr "警告:"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Weight"
+msgstr "重み"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "What changed, what was pushed, and what each Envoy said. Newest first."
+msgstr "何が変わり、何が送信され、各 Envoy がどう応答したか。新しい順。"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Where routing snapshots are applied."
+msgstr "ルーティングスナップショットの適用先。"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Which route handles a request? Computed from the current plan, then confirmed through Envoy."
+msgstr "どのルートがリクエストを処理するか。現在のプランから計算し、Envoy 経由で確認します。"
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "Wrong user name or password."
+msgstr "ユーザー名またはパスワードが違います。"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "`edge.policies=a,b` applies `a` then `b`; a later one wins for the same option, headers add up."
+msgstr "`edge.policies=a,b` は `a`、次に `b` を適用します。同じオプションは後のものが優先され、ヘッダーは加算されます。"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "active health check %{check}"
+msgstr "アクティブヘルスチェック %{check}"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "all in sync"
+msgstr "すべて同期済み"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "all serving"
+msgstr "すべて稼働中"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "anyone on envex_edge"
+msgstr "envex_edge 上の誰でも"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/live/proxies_live.ex
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "applying"
+msgstr "適用中"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "backend cert not checked"
+msgstr "バックエンド証明書は未検証"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "cluster %{name}"
+msgstr "クラスター %{name}"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "compared with #%{n}"
+msgstr "#%{n} と比較"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "config rejected"
+msgstr "設定が拒否されました"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "conflicting definitions"
+msgstr "定義が競合"
+
+#: lib/envex_web/live/servers_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "connected"
+msgstr "接続済み"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "created %{date}"
+msgstr "作成 %{date}"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "currently"
+msgstr "現在"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "custom ACME CA"
+msgstr "カスタム ACME CA"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "dark"
+msgstr "ダーク"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "default · set `%{env}` to change"
+msgstr "既定 · 変更するには `%{env}` を設定"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "differs"
+msgstr "相違"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "down"
+msgstr "停止"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "draining"
+msgstr "ドレイン中"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "e.g. uptime-kuma, ci-deploy"
+msgstr "例: uptime-kuma, ci-deploy"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "fingerprint %{fp}"
+msgstr "フィンガープリント %{fp}"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "first generation kept"
+msgstr "保持されている最初の世代"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "generation %{n}"
+msgstr "世代 %{n}"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "healthy"
+msgstr "正常"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "in %{count} day"
+msgid_plural "in %{count} days"
+msgstr[0] "%{count} 日後"
+
+#: lib/envex_web/live/inspector_live.ex
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "in sync"
+msgstr "同期済み"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "in use"
+msgstr "使用中"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "intended"
+msgstr "意図"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "internal"
+msgstr "内部"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "invalid options"
+msgstr "無効なオプション"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "issued %{date}"
+msgstr "発行 %{date}"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "just now"
+msgstr "たった今"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "last used"
+msgstr "最終使用"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "light"
+msgstr "ライト"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "median %{ms}"
+msgstr "中央値 %{ms}"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "never used"
+msgstr "未使用"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "no Envoy"
+msgstr "Envoy なし"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "no certificate"
+msgstr "証明書なし"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "no container"
+msgstr "コンテナなし"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "no endpoint"
+msgstr "エンドポイントなし"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "no report yet"
+msgstr "まだ報告なし"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "no response"
+msgstr "応答なし"
+
+#: lib/envex_web/live/policies_live.ex
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "no route"
+msgstr "ルートなし"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "no traffic in the last minute"
+msgstr "直近 1 分間トラフィックなし"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "none (refused)"
+msgstr "なし (拒否)"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "none connected"
+msgstr "接続なし"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "not defined"
+msgstr "未定義"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "not in Envoy"
+msgstr "Envoy にない"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "not in Envoy yet"
+msgstr "まだ Envoy にない"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "not set: console reachable only directly (SSH tunnel), never through Envoy"
+msgstr "未設定: コンソールは直接 (SSH トンネル) でのみ到達可能で、Envoy 経由では到達できません"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "not subscribed"
+msgstr "未購読"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "nothing"
+msgstr "なし"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "only in Envoy"
+msgstr "Envoy のみ"
+
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "own options"
+msgstr "独自のオプション"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name}"
+msgstr "ポリシー %{name}"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "priority %{n}"
+msgstr "優先度 %{n}"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "public"
+msgstr "公開"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "redirect"
+msgstr "リダイレクト"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "rejected"
+msgstr "拒否"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "running"
+msgstr "実行中"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "sent"
+msgstr "送信済み"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "serial %{serial}"
+msgstr "シリアル %{serial}"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "set (hidden)"
+msgstr "設定済み (非表示)"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "set by `%{env}`"
+msgstr "`%{env}` で設定"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "starting"
+msgstr "起動中"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "strip prefix"
+msgstr "プレフィックスを除去"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "this server"
+msgstr "このサーバー"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "timeout %{ms} ms"
+msgstr "タイムアウト %{ms} ms"
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "to %{host}, which uses envex sign-in"
+msgstr "envex サインインを使う %{host} へ"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "true: the console is routed at console.<domain> over HTTPS (needs a password)."
+msgstr "true: コンソールは console.<domain> で HTTPS 経由でルーティングされます (パスワードが必要)。"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "under a minute"
+msgstr "1 分未満"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "unhealthy"
+msgstr "異常"
+
+#: lib/envex_web/live/proxies_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "unreachable"
+msgstr "到達不能"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "up %{uptime}"
+msgstr "稼働 %{uptime}"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "xDS state of %{node}"
+msgstr "%{node} の xDS 状態"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "xDS sync"
+msgstr "xDS 同期"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "xds_server bridge not running"
+msgstr "xds_server ブリッジが動作していません"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "xds_server control API"
+msgstr "xds_server 制御 API"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "− intended (xds_server) · + running (Envoy config_dump) · proto defaults omitted"
+msgstr "− 意図 (xds_server) · + 実行中 (Envoy config_dump) · proto の既定値は省略"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} nodes."
+msgstr "ノード %{count} 個。"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{from} → %{to}: %{rps} req/s, %{err}% 5xx"
+msgstr "%{from} → %{to}: %{rps} リクエスト/秒、5xx %{err}%"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{from} → %{to}: no traffic in the last 10 s"
+msgstr "%{from} → %{to}: 直近 10 秒のトラフィックなし"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Endpoint"
+msgstr "エンドポイント"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "No routes yet. Start a container with edge.enable=true."
+msgstr "ルートはまだありません。edge.enable=true を付けたコンテナーを起動してください。"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "The interactive view failed to load; showing the classic view."
+msgstr "インタラクティブ表示を読み込めなかったため、クラシック表示にしています。"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Topology minimap"
+msgstr "トポロジーのミニマップ"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Topology: %{parts}."
+msgstr "トポロジー: %{parts}。"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "no healthy endpoint"
+msgstr "正常なエンドポイントがありません"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "status: %{status}"
+msgstr "状態: %{status}"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Declared in"
+msgstr "宣言元"
+
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Disable"
+msgstr "無効にする"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Disable route %{name}? Envoy stops serving it until you enable it again."
+msgstr "ルート %{name} を無効にしますか？再び有効にするまで Envoy はこのルートを処理しません。"
+
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Enable"
+msgstr "有効にする"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Held back"
+msgstr "保留中"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Route %{name} is disabled. It is listed under Held back until you enable it."
+msgstr "ルート %{name} を無効にしました。有効にするまで「保留中」に表示されます。"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Route %{name} is enabled again."
+msgstr "ルート %{name} を再び有効にしました。"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Routes envex leaves out on purpose: switched off here, or managed in the Connector instead of their labels or route file."
+msgstr "envex が意図的に除外しているルート：ここで無効にしたもの、またはラベルやルートファイルではなくコネクタで管理しているもの。"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Stop serving this route; its labels, route file or blocks stay as they are"
+msgstr "このルートの処理を停止します。ラベル、ルートファイル、ブロックはそのまま残ります"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Why"
+msgstr "理由"
+
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "disabled"
+msgstr "無効"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "managed in the Connector"
+msgstr "コネクタで管理"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "remove its blocks there to hand it back"
+msgstr "そこでブロックを削除すると元に戻せます"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "%{action} %{name}? Requests to it fail meanwhile."
+msgstr "%{action}：%{name}？その間、このコンテナへのリクエストは失敗します。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "%{action}: %{name} — done."
+msgstr "%{action}：%{name} — 完了しました。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} (all replicas)"
+msgstr "%{name}（すべてのレプリカ）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} (not running)"
+msgstr "%{name}（停止中）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "+%{n} more"
+msgstr "ほか %{n} 件"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "/ to one app, /api to another (path stripped)"
+msgstr "/ を一つのアプリへ、/api を別のアプリへ（パスは取り除かれます）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "/api/x reaches the app as /x"
+msgstr "/api/x は /x としてアプリに届きます"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "301 permanent"
+msgstr "301 恒久"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "302 temporary"
+msgstr "302 一時"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "307 temporary (keeps the method)"
+msgstr "307 一時（メソッドを維持）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "308 permanent (keeps the method)"
+msgstr "308 恒久（メソッドを維持）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A .wasm file in deploy/wasm on this server."
+msgstr "このサーバーの deploy/wasm にある .wasm ファイル。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A Docker container on this host"
+msgstr "このホスト上の Docker コンテナ"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A URL like https://example.com (the visitor's path and query are kept) or https://example.com/new-page (the path is replaced)."
+msgstr "https://example.com のような URL（訪問者のパスとクエリは維持）または https://example.com/new-page（パスを置き換え）。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A certificate is requested after Apply, once DNS points here."
+msgstr "適用後、DNS がここを指したら証明書を要求します。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A host name pointed at this server"
+msgstr "このサーバーを指すホスト名"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A path on a domain (/api, /app…)"
+msgstr "ドメイン上のパス（/api、/app…）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A service with a health check over two containers"
+msgstr "2 つのコンテナにヘルスチェック付きでまたがるサービス"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A site on its own domain, with HTTPS"
+msgstr "独自ドメインのサイト（HTTPS 付き）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A test request didn't come back here: %{detail}. Check firewalls and anything in front (CDN, another proxy)."
+msgstr "テストリクエストがここに戻りませんでした：%{detail}。ファイアウォールと手前にあるもの（CDN、別のプロキシ）を確認してください。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "About %{label}"
+msgstr "%{label} について"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Add"
+msgstr "追加"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Addresses or networks that may connect (10.0.0.0/8, 203.0.113.7/32), comma-separated. Required on a published port."
+msgstr "接続を許可するアドレスまたはネットワーク（10.0.0.0/8、203.0.113.7/32）、カンマ区切り。公開ポートでは必須です。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Another server, a URL, the host itself"
+msgstr "別のサーバー、URL、ホスト自身"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Apply"
+msgstr "適用"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Apply to Envoy?"
+msgstr "Envoy に適用しますか？"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Apply…"
+msgstr "適用…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Arrange blocks in columns"
+msgstr "ブロックを列に整列"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Auth service URL"
+msgstr "認証サービスの URL"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Automatic certificates are off on this server (ENVEX_ACME_DIRECTORY)."
+msgstr "このサーバーでは自動証明書が無効です（ENVEX_ACME_DIRECTORY）。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Basic auth"
+msgstr "Basic auth"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Basic auth (user names and password hashes)"
+msgstr "Basic auth（ユーザー名とパスワードハッシュ）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Basic auth, Authelia & co, envex sign-in"
+msgstr "Basic auth、Authelia など、envex サインイン"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Block id:"
+msgstr "ブロック ID："
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Blocks"
+msgstr "ブロック"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Blocks and containers"
+msgstr "ブロックとコンテナ"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "By default an error in this middleware answers 503 (fail-closed), so a broken check never lets anything through. Turn this on only for optional middleware (logging, extra headers)."
+msgstr "既定では、このミドルウェアでエラーが起きると 503 を返す（fail-closed）ため、壊れたチェックが何かを通すことはありません。任意のミドルウェア（ログ、追加ヘッダー）でのみ有効にしてください。"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Canvas"
+msgstr "キャンバス"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Certificate ready."
+msgstr "証明書の準備ができました。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Certificate valid; renewing soon."
+msgstr "証明書は有効です。まもなく更新されます。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Check again"
+msgstr "再チェック"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Checking…"
+msgstr "チェック中…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Checks"
+msgstr "チェック"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Close"
+msgstr "閉じる"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Comma-separated names"
+msgstr "カンマ区切りの名前"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Config"
+msgstr "設定内容"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Connect"
+msgstr "接続"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Connect it now"
+msgstr "今すぐ接続"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Container or compose service"
+msgstr "コンテナまたは compose サービス"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Containers"
+msgstr "コンテナ"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Containers on this host"
+msgstr "このホスト上のコンテナ"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Couldn't get a certificate: %{detail}. envex retries automatically."
+msgstr "証明書を取得できませんでした：%{detail}。envex が自動的に再試行します。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "DNS"
+msgstr "DNS"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Define on_request(handle) and/or on_response(handle) with Envoy's Lua API: handle:headers():get/add/replace/remove, handle:respond({[':status'] = '403'}, 'body') (then return true to stop), handle:httpCall(...), handle:logInfo(...). Each middleware runs in its own scope; syntax is checked before anything reaches Envoy."
+msgstr "Envoy の Lua API で on_request(handle) と/または on_response(handle) を定義します：handle:headers():get/add/replace/remove、handle:respond({[':status'] = '403'}, 'body')（その後 true を返して停止）、handle:httpCall(...)、handle:logInfo(...)。各ミドルウェアは独自のスコープで動作し、Envoy に届く前に構文がチェックされます。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Defined by labels or route files, e.g. baseline"
+msgstr "ラベルまたはルートファイルで定義されたもの（例: baseline）"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Delete"
+msgstr "削除"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Domain"
+msgstr "ドメイン"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Domain + paths"
+msgstr "ドメイン + パス"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Domain checks"
+msgstr "ドメインのチェック"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Domain names"
+msgstr "ドメイン名"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Domain → container"
+msgstr "ドメイン → コンテナ"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Don't check its certificate"
+msgstr "証明書をチェックしない"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Download as a route file (YAML)"
+msgstr "ルートファイル（YAML）としてダウンロード"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Drag them in from the left (or click them), then connect the Domain's right dot to the container. Add a Path, a Policy or Sign-in in between when you need them."
+msgstr "左からドラッグする（またはクリックする）と追加されます。次にドメインの右の点をコンテナにつなぎます。必要に応じて間にパス、ポリシー、サインインを入れてください。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Draw every route from labels and files as blocks; once applied, the Connector manages them"
+msgstr "ラベルとファイルのすべてのルートをブロックとして描画します。適用後はコネクタが管理します"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Draw this route as blocks; once applied, the Connector manages it and its labels or file entry are ignored"
+msgstr "このルートをブロックとして描画します。適用後はコネクタが管理し、ラベルやファイルのエントリは無視されます"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy can't reach this container yet: connect it to the edge network"
+msgstr "Envoy はまだこのコンテナに到達できません：edge ネットワークに接続してください"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy can't reach this container: it isn't on the %{network} network."
+msgstr "Envoy はこのコンテナに到達できません：%{network} ネットワークにありません。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy listens on this port. Other containers reach it as envoy:<port> on envex_edge; from outside only if it is one of this server's published ports (ENVEX_TCP_PORTS): %{ports}."
+msgstr "Envoy はこのポートで待ち受けます。他のコンテナは envex_edge 上で envoy:<port> として到達します。外部からは、このサーバーの公開ポート（ENVEX_TCP_PORTS）の一つである場合のみです：%{ports}。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy stops sending traffic to failing replicas"
+msgstr "Envoy は失敗しているレプリカへのトラフィック送信を止めます"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Export"
+msgstr "エクスポート"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Exposed: %{ports}"
+msgstr "公開中：%{ports}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "External"
+msgstr "外部"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Forward a port to a database or other TCP service (on this host or another server)"
+msgstr "ポートをデータベースや他の TCP サービスへ転送（このホストまたは別のサーバー上）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Forward auth"
+msgstr "Forward auth"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Forward auth (Authelia, Authentik, oauth2-proxy)"
+msgstr "Forward auth（Authelia、Authentik、oauth2-proxy）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Get a certificate automatically"
+msgstr "証明書を自動取得"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Getting a certificate…"
+msgstr "証明書を取得中…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTP/2 without TLS (h2c)"
+msgstr "TLS なし HTTP/2（h2c）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS"
+msgstr "HTTPS"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS is off for this domain."
+msgstr "このドメインの HTTPS は無効です。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS to app"
+msgstr "アプリへの HTTPS"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS to the app"
+msgstr "アプリへの HTTPS"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Headers passed to the app"
+msgstr "アプリに渡すヘッダー"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Health check path"
+msgstr "ヘルスチェックのパス"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Held back until fixed (the rest applies):"
+msgstr "修正まで保留（残りは適用されます）："
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Import"
+msgstr "インポート"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Import all into the Connector"
+msgstr "すべてコネクタにインポート"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Import failed."
+msgstr "インポートに失敗しました。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Internal: reachable from containers on envex_edge as envoy:%{port}."
+msgstr "内部：envex_edge 上のコンテナから envoy:%{port} として到達できます。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "JSON given to the plugin, e.g. {\"header\": \"x-a\", \"value\": \"1\"}. If Envoy can't start the plugin with it, envex holds back the routes using it (see Timeline) until you change it."
+msgstr "プラグインに渡す JSON（例: {\"header\": \"x-a\", \"value\": \"1\"}）。Envoy がこれでプラグインを起動できない場合、envex は変更されるまでそれを使うルートを保留します（タイムライン参照）。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Kind"
+msgstr "種類"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Leave empty to pass the visitor's"
+msgstr "空欄にすると訪問者のものを渡します"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Let requests through if it fails"
+msgstr "失敗した場合はリクエストを通す"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Live: version %{n}"
+msgstr "適用中：バージョン %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Load-balanced"
+msgstr "負荷分散"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Logs"
+msgstr "ログ"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Looking…"
+msgstr "検索中…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Lua"
+msgstr "Lua"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Lua runs a short script; Wasm runs a compiled proxy-wasm plugin from deploy/wasm (Rust, Go, C++...). Lua middleware runs first, then Wasm, in the order of the blocks."
+msgstr "Lua は短いスクリプトを実行し、Wasm は deploy/wasm にあるコンパイル済みの proxy-wasm プラグインを実行します（Rust、Go、C++...）。Lua ミドルウェアが先、次に Wasm が、ブロックの順に動作します。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Lua script"
+msgstr "Lua スクリプト"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Make a hash with %{command}; never a plain password."
+msgstr "%{command} でハッシュを作成してください。平文のパスワードは使用しないでください。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Match"
+msgstr "一致方法"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Middleware"
+msgstr "ミドルウェア"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Module"
+msgstr "モジュール"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Name in its certificate"
+msgstr "証明書上の名前"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Named policies"
+msgstr "名前付きポリシー"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "No DNS record yet. Add an A record: %{host} → %{here}."
+msgstr "DNS レコードがまだありません。A レコードを追加してください：%{host} → %{here}。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "No container matches."
+msgstr "一致するコンテナはありません。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "No output."
+msgstr "出力はありません。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "No running containers match."
+msgstr "一致する実行中のコンテナはありません。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Not carried over: %{options}"
+msgstr "引き継がれなかったもの：%{options}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Not on envex_edge yet"
+msgstr "まだ envex_edge にありません"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing applied yet"
+msgstr "まだ何も適用されていません"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing applied yet."
+msgstr "まだ何も適用されていません。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing selected"
+msgstr "何も選択されていません"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "One per line. Point their DNS at this server first."
+msgstr "1 行に 1 つ。先に DNS をこのサーバーに向けてください。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Only for self-signed certificates"
+msgstr "自己署名証明書の場合のみ"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Only you get in (envex sign-in)"
+msgstr "入れるのはあなただけ（envex サインイン）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Permanent redirects are remembered by browsers and search engines; temporary ones aren't. 307/308 keep the request method (a POST stays a POST)."
+msgstr "恒久リダイレクトはブラウザや検索エンジンに記憶されますが、一時リダイレクトは記憶されません。307/308 はリクエストのメソッドを維持します（POST は POST のまま）。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Points at %{addresses}, not this server (%{here}). Change the A record."
+msgstr "%{addresses} を指しており、このサーバー（%{here}）ではありません。A レコードを変更してください。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Points at this server (%{addresses})."
+msgstr "このサーバーを指しています（%{addresses}）。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Policy"
+msgstr "ポリシー"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Protected app"
+msgstr "保護されたアプリ"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Protocol to the app"
+msgstr "アプリへのプロトコル"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Protocol, health check, HTTPS to the app"
+msgstr "プロトコル、ヘルスチェック、アプリへの HTTPS"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Public port: add allowed clients, or the route stays off."
+msgstr "公開ポート：許可するクライアントを追加してください。追加しないとルートは無効のままです。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Public: published on this server, limited to the allowed clients."
+msgstr "公開：このサーバーで公開、許可されたクライアントに限定。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Query parameters to remove"
+msgstr "削除するクエリパラメータ"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Query parameters to set"
+msgstr "設定するクエリパラメータ"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Rate limit, IP allow-list, CORS, headers…"
+msgstr "レート制限、IP 許可リスト、CORS、ヘッダー…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Realm"
+msgstr "Realm"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Redirect"
+msgstr "リダイレクト"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Redirect HTTP to HTTPS"
+msgstr "HTTP を HTTPS にリダイレクト"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Redo"
+msgstr "やり直す"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Redo (Ctrl+Shift+Z)"
+msgstr "やり直す（Ctrl+Shift+Z）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Refresh"
+msgstr "更新"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Remove"
+msgstr "削除"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Request headers to remove"
+msgstr "削除するリクエストヘッダー"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Request headers to set"
+msgstr "設定するリクエストヘッダー"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Requests to it arrive at this Envoy."
+msgstr "リクエストはこの Envoy に届いています。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Resolves to %{addresses}; this server's address is unknown (set ENVEX_PUBLIC_IPS to compare)."
+msgstr "%{addresses} に解決されます。このサーバーのアドレスは不明です（比較するには ENVEX_PUBLIC_IPS を設定）。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Response headers to remove"
+msgstr "削除するレスポンスヘッダー"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Response headers to set"
+msgstr "設定するレスポンスヘッダー"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Restart"
+msgstr "再起動"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Rewrite to"
+msgstr "書き換え先"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Route %{name} drawn into the draft. Apply to let the Connector manage it."
+msgstr "ルート %{name} を下書きに描画しました。適用するとコネクタが管理します。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Routes drawn into the draft: %{n}. Apply to let the Connector manage them."
+msgstr "下書きに描画したルート：%{n}。適用するとコネクタが管理します。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Search blocks and containers"
+msgstr "ブロックとコンテナを検索"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Search blocks, containers"
+msgstr "ブロック、コンテナを検索"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Select a block to change its settings. Select a connection and press Delete to remove it."
+msgstr "ブロックを選択すると設定を変更できます。接続を選択して Delete を押すと削除できます。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Selected block"
+msgstr "選択中のブロック"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Send visitors to"
+msgstr "訪問者の送り先"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Send visitors to another address (www → main domain, moved pages)"
+msgstr "訪問者を別のアドレスへ送る（www → メインドメイン、移動したページ）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Set or remove headers and query parameters, with values like {client_ip} or {query:db}"
+msgstr "ヘッダーとクエリパラメータを設定または削除（{client_ip} や {query:db} のような値が使えます）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Sign-in"
+msgstr "サインイン"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Start"
+msgstr "起動"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Start with a Domain and a container"
+msgstr "ドメインとコンテナから始めましょう"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Start, stop and restart need Docker changes enabled (ENVEX_DOCKER_WRITE_HOST)."
+msgstr "起動、停止、再起動には Docker の変更を有効にする必要があります（ENVEX_DOCKER_WRITE_HOST）。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Stop"
+msgstr "停止"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Strip the path"
+msgstr "パスを取り除く"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "TCP port"
+msgstr "TCP ポート"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Templates"
+msgstr "テンプレート"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Tested once DNS points here."
+msgstr "DNS がここを指したらテストします。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The draft changed while this page was disconnected; showing the latest."
+msgstr "このページの接続が切れている間に下書きが変更されました。最新のものを表示しています。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The draft was changed in another window; showing that version."
+msgstr "下書きが別のウィンドウで変更されました。そのバージョンを表示しています。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The editor failed to load. Reload the page; if it persists, check the browser console."
+msgstr "エディタを読み込めませんでした。ページを再読み込みしてください。続く場合はブラウザのコンソールを確認してください。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The path the app receives instead of the matched one: with /anower → /route123, /anower/x reaches the app as /route123/x. Leave empty to keep the path."
+msgstr "一致したパスの代わりにアプリが受け取るパス：/anower → /route123 の場合、/anower/x は /route123/x としてアプリに届きます。空欄ならパスを維持します。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The path the app receives instead. Leave empty to keep it."
+msgstr "代わりにアプリが受け取るパス。空欄なら維持します。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The port the app listens on"
+msgstr "アプリが待ち受けるポート"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Tidy up"
+msgstr "整理"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Timeout"
+msgstr "タイムアウト"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Transform"
+msgstr "変換"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Undo"
+msgstr "元に戻す"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Undo (Ctrl+Z)"
+msgstr "元に戻す（Ctrl+Z）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Updated from another window."
+msgstr "別のウィンドウから更新されました。"
+
+#: lib/envex/settings.ex
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Users"
+msgstr "ユーザー"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Values may use variables: {client_ip} (the visitor's address), {host}, {path} (with the query), {method}, {header:x-name} (a request header), {query:name} (a query parameter). Anything else is literal text."
+msgstr "値には変数を使えます：{client_ip}（訪問者のアドレス）、{host}、{path}（クエリを含む）、{method}、{header:x-name}（リクエストヘッダー）、{query:name}（クエリパラメータ）。それ以外はそのままのテキストです。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Version %{n} loaded into the draft; Apply to make it live."
+msgstr "バージョン %{n} を下書きに読み込みました。適用すると有効になります。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Versions"
+msgstr "バージョン"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Waiting for its turn at the certificate authority."
+msgstr "認証局で順番を待っています。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Wasm plugin"
+msgstr "Wasm プラグイン"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Which servers serve this; empty = all of them. Comma-separated. Connected now: %{servers}."
+msgstr "これを提供するサーバー。空欄 = すべて。カンマ区切り。現在接続中：%{servers}。"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Working"
+msgstr "処理中"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Your own code on each request and response: Lua, or a Wasm plugin from deploy/wasm (change headers, answer early, call another service)"
+msgstr "すべてのリクエストとレスポンスに対する独自のコード：Lua、または deploy/wasm の Wasm プラグイン（ヘッダーの変更、早期応答、別サービスの呼び出し）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "all servers"
+msgstr "すべてのサーバー"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "allowed: %{n}"
+msgstr "許可：%{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "also routed by its own labels"
+msgstr "独自のラベルでもルーティング"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "bcrypt/argon2id hash"
+msgstr "bcrypt/argon2id ハッシュ"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "choose a container"
+msgstr "コンテナを選択"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "choose a kind"
+msgstr "種類を選択"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "choose a module"
+msgstr "モジュールを選択"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "choose…"
+msgstr "選択…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "draft = live"
+msgstr "下書き = 適用中"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "draft has changes"
+msgstr "下書きに変更あり"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "draft saved"
+msgstr "下書きを保存しました"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "e.g. 30s (default 15s)"
+msgstr "例: 30s（既定 15s）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "enter a port"
+msgstr "ポートを入力"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "enter an address"
+msgstr "アドレスを入力"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "enter where to send visitors"
+msgstr "訪問者の送り先を入力"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "envex sign-in"
+msgstr "envex サインイン"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "envex sign-in (your console account)"
+msgstr "envex サインイン（コンソールのアカウント）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "fail open"
+msgstr "失敗時は通す"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "file %{name}"
+msgstr "ファイル %{name}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "header"
+msgstr "ヘッダー"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "health %{path}"
+msgstr "ヘルス %{path}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "host:port, https://host, or host.docker.internal:port for a service on this server"
+msgstr "host:port、https://host、またはこのサーバー上のサービスには host.docker.internal:port"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "image %{image}"
+msgstr "イメージ %{image}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "is exactly"
+msgstr "完全一致"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "labels"
+msgstr "ラベル"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "last 200 lines · stderr marked on the left"
+msgstr "直近 200 行 · stderr は左側に印"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "lines: %{n}"
+msgstr "行数：%{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "no answer"
+msgstr "応答なし"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "no domain yet"
+msgstr "ドメイン未設定"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "no exposed port"
+msgstr "公開ポートなし"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "no options yet"
+msgstr "オプション未設定"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "none"
+msgstr "なし"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "none set"
+msgstr "未設定"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "not on envex_edge"
+msgstr "envex_edge にない"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "not on envex_edge yet (Connect it from its block)"
+msgstr "まだ envex_edge にない（ブロックから接続）"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "not running"
+msgstr "停止中"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "nothing changed yet"
+msgstr "まだ変更なし"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "off edge"
+msgstr "edge 外"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "on envex_edge"
+msgstr "envex_edge 上"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "option"
+msgstr "オプション"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "parameter"
+msgstr "パラメータ"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "port %{port}"
+msgstr "ポート %{port}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "ports %{ports}"
+msgstr "ポート %{ports}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "query %{n}"
+msgstr "クエリ %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "regular expression"
+msgstr "正規表現"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "request %{n}"
+msgstr "リクエスト %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "response %{n}"
+msgstr "レスポンス %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "routes: %{n}"
+msgstr "ルート：%{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "running: %{n}"
+msgstr "実行中：%{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "saving…"
+msgstr "保存中…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "see Certificates"
+msgstr "証明書を参照"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "standalone"
+msgstr "単独"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "starts with"
+msgstr "前方一致"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "strip"
+msgstr "パス除去"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "unhealthy: %{n}"
+msgstr "異常：%{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "user"
+msgstr "ユーザー"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "value"
+msgstr "値"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "values"
+msgstr "値"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "www → main domain"
+msgstr "www → メインドメイン"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "www.example.com redirects to example.com, which serves the app"
+msgstr "www.example.com はアプリを提供する example.com にリダイレクトします"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Add user"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Change password"
+msgstr ""
+
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Changes routing: the Connector, disabling routes, Docker actions."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Current password"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Delete “%{name}”? They are signed out at once."
+msgstr ""
+
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Everything, including users, API tokens and servers."
+msgstr ""
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Forgot your password? An admin can set a new one in Settings → Users. For the built-in admin, run `just admin-password` on the server; it also signs out its sessions."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "New password"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "New password for %{name}"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "No users yet: only the built-in admin can sign in."
+msgstr ""
+
+#: lib/envex_web/auth.ex
+#, elixir-autogen, elixir-format
+msgid "Only admins can do that."
+msgstr ""
+
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Operator"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Password changed. Sign in with the new one."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Password set; that user's sessions ended"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "People who can sign in to the console. Changing someone's password, role or status signs them out everywhere."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Role"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Role changed"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Role of %{name}"
+msgstr ""
+
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Sees everything, changes nothing."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Set"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Set password"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "The built-in admin, from the server's environment. Change its password with `just admin-password` on the server."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "The current password is wrong."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "This signs you out everywhere, here too."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "User deleted"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "User disabled"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "User enabled"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "User “%{name}” created"
+msgstr ""
+
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Viewer"
+msgstr ""
+
+#: lib/envex/settings.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Your account"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "built-in, from the server's environment"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "never signed in"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "signed in"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "View only: your role can't change routing"
+msgstr ""
+
+#: lib/envex_web/auth.ex
+#, elixir-autogen, elixir-format
+msgid "Your role can only view. Operators and admins can change this."
+msgstr ""
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} isn't in a group that may use envex. Ask an admin to add you to one."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "People sign in with your identity provider (OpenID Connect) and get the highest role of their groups; anyone in none of these groups is refused. Set in the server's environment (ENVEX_OIDC_*). These sessions last 12 hours."
+msgstr ""
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Sign in with %{name}"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Single sign-on"
+msgstr ""
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "Single sign-on is not set up."
+msgstr ""
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "The sign-in expired or came from elsewhere. Try again."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "off"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "on"
+msgstr ""
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "or with a password"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Comma-separated user names"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Comma-separated, as your identity provider names them. Empty: anyone signed in"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Only these groups"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Or these users"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Visitors sign in with the envex console account; the app receives Remote-User, and Remote-Groups for single sign-on users."
+msgstr ""
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} Kubernetes pod"
+msgid_plural "%{count} Kubernetes pods"
+msgstr[0] ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{routed} of %{ingresses} Ingresses use the class %{class}; %{pods} pods receive traffic."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "(in the cluster: the pod's service account)"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "(not written)"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Certificates from TLS Secrets"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connection"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Default class"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Docker provider"
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes Ingress %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Ingress class"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Ingress status address"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Ingresses with this ingressClassName are routed; edge.* annotations are their options."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Kubeconfig"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Kubernetes"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Kubernetes %{name}"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Kubernetes provider"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Path of a kubeconfig when envex runs outside the cluster (token or client certificate)."
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Show routes from labels, files and Kubernetes (%{n})"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "What envex currently sees in the cluster. Routes from Ingresses show their Ingress on the Routes page; the Connector shows them read-only."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Written into each Ingress's status, so kubectl get ingress shows it."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "connecting"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "false: no Docker discovery at all (envex in a Kubernetes cluster)."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "true: also route Ingresses that name no class."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "true: route Ingresses of envex's class to their pods. Read-only, except the two options below that say otherwise."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "true: serve the certificates in the Secrets Ingresses name (reads Secrets); otherwise their tls hosts get ACME certificates."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Requests must also match this"
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{method} is only predicted: the tester doesn't send requests that could change an app."
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "At most 20 headers."
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Extra request headers, one “Name: value” per line, for routes that match on headers. Query parameters go in the path."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes HTTPRoute %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes Service %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Headers"
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Headers: one “Name: value” per line."
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Method"
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Send %{method} through Envoy"
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Unknown method."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Gateway API: not installed in the cluster, or envex may not read it. envex looks again every 30 seconds."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes GRPCRoute %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{gateways} Gateways use envex; %{httproutes} HTTPRoutes, %{grpcroutes} GRPCRoutes and %{tcproutes} TCPRoutes attach to them."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes TCPRoute %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Gateway API: HTTPRoutes, GRPCRoutes and TCPRoutes attached to Gateways whose GatewayClass names the controller %{controller}. envex writes their status (kubectl describe httproute shows why one isn't served)."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "anyone in the cluster"
+msgstr ""
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Collapse the menu"
+msgstr ""
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Expand the menu"
+msgstr ""
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Main menu"
+msgstr ""

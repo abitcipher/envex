@@ -1,0 +1,25 @@
+// TypeScript for the console's islands (ts/) and editor support for js/.
+// Type-check with: cd assets && npm run typecheck
+// Phoenix's JS comes from ../deps (esbuild resolves it through NODE_PATH),
+// so it is mapped here instead of being listed in package.json.
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2022", "dom", "dom.iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "allowJs": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@/*": ["./ts/*"],
+      "phoenix": ["../deps/phoenix"],
+      "phoenix_html": ["../deps/phoenix_html"],
+      "phoenix_live_view": ["../deps/phoenix_live_view"]
+    }
+  },
+  "include": ["ts/**/*", "js/**/*"]
+}

@@ -1,0 +1,1332 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: ro\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0||(n%100>0 && n%100<20)) ? 1 : 2);\n"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} diagnostic error"
+msgid_plural "%{count} diagnostic errors"
+msgstr[0] "%{count} eroare de diagnosticare"
+msgstr[1] "%{count} erori de diagnosticare"
+msgstr[2] "%{count} de erori de diagnosticare"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} resource"
+msgid_plural "%{count} resources"
+msgstr[0] "%{count} resursă"
+msgstr[1] "%{count} resurse"
+msgstr[2] "%{count} de resurse"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} retry"
+msgid_plural "%{count} retries"
+msgstr[0] "%{count} reîncercare"
+msgstr[1] "%{count} reîncercări"
+msgstr[2] "%{count} de reîncercări"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} routing problem"
+msgid_plural "%{count} routing problems"
+msgstr[0] "%{count} problemă de rutare"
+msgstr[1] "%{count} probleme de rutare"
+msgstr[2] "%{count} de probleme de rutare"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{envoy_version} from %{address}"
+msgstr "%{envoy_version} de la %{address}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{first} (and %{count} more)"
+msgid_plural "%{first} (and %{count} more)"
+msgstr[0] "%{first} (și încă %{count})"
+msgstr[1] "%{first} (și încă %{count})"
+msgstr[2] "%{first} (și încă %{count})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{from} can't connect to %{to}"
+msgstr "%{from} nu se poate conecta la %{to}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} %{kind} %{value} is also claimed by %{winner}, which wins (priority/age)"
+msgstr "%{host} %{kind} %{value} este revendicat și de %{winner}, care câștigă (prioritate/vechime)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} has no DNS record yet; point an A record at %{addresses}"
+msgstr "%{host} nu are încă înregistrare DNS; îndreptați o înregistrare A spre %{addresses}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} is not a valid host"
+msgstr "%{host} nu este o gazdă validă"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} points at %{addresses}, not this server (%{public})"
+msgstr "%{host} indică spre %{addresses}, nu spre acest server (%{public})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host}: no certificate yet; HTTPS (and the redirect to it) starts once it is issued"
+msgstr "%{host}: încă fără certificat; HTTPS (și redirecționarea spre el) pornește imediat ce este emis"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host}: no certificate, and ACME is off (set ENVEX_ACME_DIRECTORY); served over HTTP only"
+msgstr "%{host}: fără certificat, iar ACME este oprit (setați ENVEX_ACME_DIRECTORY); servit doar prin HTTP"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host}: wildcard certificates need DNS validation, which envex doesn't do; this host is served over HTTP only"
+msgstr "%{host}: certificatele wildcard necesită validare DNS, pe care envex nu o face; această gazdă este servită doar prin HTTP"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{item} is not an IP address or CIDR network"
+msgstr "%{item} nu este o adresă IP sau o rețea CIDR"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key} must be a port (1-65535)"
+msgstr "%{key} trebuie să fie un port (1-65535)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key} must be true or false"
+msgstr "%{key} trebuie să fie true sau false"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: expected text, a number, true/false or a list of them"
+msgstr "%{key}: se așteaptă text, un număr, true/false sau o listă de acestea"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: not a middleware option (use lua, or wasm with config; fail_open)"
+msgstr "%{key}: nu este o opțiune middleware (folosiți lua, sau wasm cu config; fail_open)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: not a tcp option (use %{allowed})"
+msgstr "%{key}: nu este o opțiune tcp (folosiți %{allowed})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: not used in files (backends: or container: say where requests go)"
+msgstr "%{key}: nu se folosește în fișiere (backends: sau container: indică unde merg cererile)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{label} is required"
+msgstr "%{label} este obligatoriu"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{method} is not one of %{methods}"
+msgstr "%{method} nu este unul dintre %{methods}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{ms} ms"
+msgstr "%{ms} ms"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is managed by Envoy and can't be changed here"
+msgstr "%{name} este gestionat de Envoy și nu poate fi schimbat aici"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a header name"
+msgstr "%{name} nu este un nume de antet"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a policy name"
+msgstr "%{name} nu este un nume de politică"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a query parameter name"
+msgstr "%{name} nu este un nume de parametru de interogare"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a server name (lowercase letters, digits and -)"
+msgstr "%{name} nu este un nume de server (litere mici, cifre și -)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} REJECTED %{type}"
+msgstr "%{node} a RESPINS %{type}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} accepted %{type}"
+msgstr "%{node} a acceptat %{type}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} connected"
+msgstr "%{node} conectat"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} disconnected"
+msgstr "%{node} deconectat"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{origin} is not an origin like https://app.example.com (or use *)"
+msgstr "%{origin} nu este o origine ca https://app.example.com (sau folosiți *)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{prefix}enable=true but no %{prefix}host, %{prefix}routes.<name>.host or %{prefix}tcp.<name>.port"
+msgstr "%{prefix}enable=true, dar lipsește %{prefix}host, %{prefix}routes.<name>.host sau %{prefix}tcp.<name>.port"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{problems}; route held back so it is never served without it"
+msgstr "%{problems}; ruta este reținută ca să nu fie servită niciodată fără asta"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{rate}, burst %{burst}"
+msgstr "%{rate}, rafală %{burst}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "All Envoys in sync"
+msgstr "Toate Envoy sincronizate"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Basic auth"
+msgstr "Basic auth"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "CORS %{origins}"
+msgstr "CORS %{origins}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Compression"
+msgstr "Compresie"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Could not restart %{name}"
+msgstr "Nu s-a putut reporni %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Could not start %{name}"
+msgstr "Nu s-a putut porni %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Could not stop %{name}"
+msgstr "Nu s-a putut opri %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Docker changes are not enabled (ENVEX_DOCKER_WRITE_HOST)"
+msgstr "Modificările Docker nu sunt activate (ENVEX_DOCKER_WRITE_HOST)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy is applying a config"
+msgstr "Envoy aplică o configurație"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy rejected a config"
+msgstr "Envoy a respins o configurație"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Forward auth"
+msgstr "Forward auth"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Generation %{n} planned"
+msgstr "Generația %{n} planificată"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Give the token a name (up to 60 characters)."
+msgstr "Dați un nume tokenului (până la 60 de caractere)."
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "HTTP %{status} instead of the check answer"
+msgstr "HTTP %{status} în loc de răspunsul de verificare"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "IP allow-list"
+msgstr "Listă de IP-uri permise"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "IP allow-list (%{n})"
+msgstr "Listă de IP-uri permise (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Lua syntax error"
+msgstr "Eroare de sintaxă Lua"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Lua syntax error on line %{line}: %{message}"
+msgstr "Eroare de sintaxă Lua la linia %{line}: %{message}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Lua syntax error: %{errors}"
+msgstr "Eroare de sintaxă Lua: %{errors}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Pushed %{type} to %{node}"
+msgstr "%{type} trimis la %{node}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Query parameters"
+msgstr "Parametri de interogare"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Rate limit"
+msgstr "Limită de rată"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Request headers"
+msgstr "Antete de cerere"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Response headers"
+msgstr "Antete de răspuns"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Restarted %{name}"
+msgstr "%{name} repornit"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Retries"
+msgstr "Reîncercări"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Sign-in"
+msgstr "Autentificare"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Started %{name}"
+msgstr "%{name} pornit"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Stopped %{name}"
+msgstr "%{name} oprit"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Timeout"
+msgstr "Timp limită"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Too many tokens (%{n}). Revoke unused ones first."
+msgstr "Prea mulți tokeni (%{n}). Revocați mai întâi pe cei nefolosiți."
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Wasm middleware %{name} quarantined"
+msgstr "Middleware-ul Wasm %{name} a fost pus în carantină"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "a URL like https://example.com or https://example.com/new (no query)"
+msgstr "un URL ca https://example.com sau https://example.com/new (fără query)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "a connection to a block that no longer exists"
+msgstr "o conexiune spre un bloc care nu mai există"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "a redirect route doesn't forward: remove backend.* and strip_prefix"
+msgstr "o rută de redirecționare nu transmite mai departe: eliminați backend.* și strip_prefix"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "an absolute path like /route123 (no query, no //)"
+msgstr "o cale absolută ca /route123 (fără query, fără //)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "another server answered (a different proxy or CDN in front?)"
+msgstr "a răspuns alt server (alt proxy sau un CDN în față?)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "applied generation %{n}"
+msgstr "generația %{n} aplicată"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "at most %{n} Wasm middlewares per route"
+msgstr "cel mult %{n} middleware-uri Wasm pe rută"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend %{backend} (%{ip}) is on envex's own network or loopback; not allowed"
+msgstr "backend-ul %{backend} (%{ip}) este în rețeaua proprie envex sau pe loopback; nepermis"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend %{value}: expected [http://]host:port"
+msgstr "backend %{value}: se așteaptă [http://]host:port"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend %{value}: expected [http://]host:port or https://host[:port]"
+msgstr "backend %{value}: se așteaptă [http://]host:port sau https://host[:port]"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend host %{host} does not resolve (%{why}); its routes have no backend from it"
+msgstr "gazda backend %{host} nu se rezolvă (%{why}); rutele ei nu au backend de la ea"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend host %{host} does not resolve (%{why}); keeping its last addresses %{addresses}"
+msgstr "gazda backend %{host} nu se rezolvă (%{why}); se păstrează ultimele ei adrese %{addresses}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.path needs a prefix or exact path (a regex path has no part to replace)"
+msgstr "backend.path necesită o cale de prefix sau exactă (o cale regex nu are o parte de înlocuit)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.path replaces the path already; strip_prefix=true is backend.path=/"
+msgstr "backend.path înlocuiește deja calea; strip_prefix=true înseamnă backend.path=/"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.tls needs backend.tls.servername (the name in the backend's certificate) or backend.tls.insecure=true (no check, e.g. a self-signed certificate)"
+msgstr "backend.tls necesită backend.tls.servername (numele din certificatul backend-ului) sau backend.tls.insecure=true (fără verificare, de ex. pentru un certificat autosemnat)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.tls needs backend.tls.servername or backend.tls.insecure=true"
+msgstr "backend.tls necesită backend.tls.servername sau backend.tls.insecure=true"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.tls.servername and backend.tls.insecure need backend.tls=true"
+msgstr "backend.tls.servername și backend.tls.insecure necesită backend.tls=true"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backends: all http:// or all https://, not both"
+msgstr "backends: toate http:// sau toate https://, nu amestecate"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backends: expected a list of [http://]host:port"
+msgstr "backends: se așteaptă o listă de [http://]host:port"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backends: required (a list of [http://]host:port), or container: a container name"
+msgstr "backends: obligatoriu (o listă de [http://]host:port), sau container: un nume de container"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "basic auth (%{count} user)"
+msgid_plural "basic auth (%{count} users)"
+msgstr[0] "basic auth (%{count} utilizator)"
+msgstr[1] "basic auth (%{count} utilizatori)"
+msgstr[2] "basic auth (%{count} de utilizatori)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "basicauth.realm needs at least one basicauth.users.<user>"
+msgstr "basicauth.realm necesită cel puțin un basicauth.users.<user>"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "bridge not running"
+msgstr "puntea nu rulează"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cannot read the route directory: %{reason}"
+msgstr "nu se poate citi directorul de rute: %{reason}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cannot read: %{reason}"
+msgstr "nu se poate citi: %{reason}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "certificate service unavailable"
+msgstr "serviciul de certificate nu este disponibil"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "choose a Wasm module"
+msgstr "alegeți un modul Wasm"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "choose a container"
+msgstr "alegeți un container"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "choose basic, forward or signin"
+msgstr "alegeți basic, forward sau signin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "compression"
+msgstr "compresie"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "config must be JSON"
+msgstr "config trebuie să fie JSON"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "config must be JSON, like {\"header\": \"x-a\"}"
+msgstr "config trebuie să fie JSON, ca {\"header\": \"x-a\"}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "connect this port to a container or an external server"
+msgstr "conectați acest port la un container sau la un server extern"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "connect this service to at least one container"
+msgstr "conectați acest serviciu la cel puțin un container"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "container: a container name, or a list of them"
+msgstr "container: un nume de container sau o listă de nume"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "copies %{list}"
+msgstr "copiază %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cors.* needs cors.origins (e.g. https://app.example.com or *)"
+msgstr "cors.* necesită cors.origins (de ex. https://app.example.com sau *)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cors.credentials=true can't be combined with cors.origins=* (browsers refuse it)"
+msgstr "cors.credentials=true nu poate fi combinat cu cors.origins=* (browserele îl refuză)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "either lua or wasm, not both"
+msgstr "fie lua, fie wasm, nu ambele"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter a domain"
+msgstr "introduceți un domeniu"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter a path"
+msgstr "introduceți o cale"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter the port Envoy listens on"
+msgstr "introduceți portul pe care ascultă Envoy"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter where to redirect (a URL)"
+msgstr "introduceți unde se redirecționează (un URL)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "envex console account"
+msgstr "cont al consolei envex"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "envex sign-in"
+msgstr "autentificare envex"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "every host lost a conflict; route not served"
+msgstr "fiecare gazdă a pierdut un conflict; ruta nu este servită"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expected a map"
+msgstr "se așteaptă o hartă"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expected a map of options"
+msgstr "se așteaptă o hartă de opțiuni"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expected a map with routes: and policies:"
+msgstr "se așteaptă o hartă cu routes: și policies:"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expose %{list}"
+msgstr "expose %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "failed, will retry"
+msgstr "eșuat, se va reîncerca"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "forward auth (%{authority})"
+msgstr "forward auth (%{authority})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "forwardauth.* needs forwardauth.url (e.g. http://authelia:9091/api/authz/forward-auth)"
+msgstr "forwardauth.* necesită forwardauth.url (de ex. http://authelia:9091/api/authz/forward-auth)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "from another CA; replacing"
+msgstr "de la altă CA; se înlocuiește"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "from the console"
+msgstr "din consolă"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "generation %{n}"
+msgstr "generația %{n}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one address or network, e.g. 203.0.113.0/24"
+msgstr "dați cel puțin o adresă sau rețea, de ex. 203.0.113.0/24"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one header name"
+msgstr "dați cel puțin un nume de antet"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one method"
+msgstr "dați cel puțin o metodă"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one origin"
+msgstr "dați cel puțin o origine"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "headers %{list}"
+msgstr "antete %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "health is %{health}; withheld from traffic"
+msgstr "starea este %{health}; scos din trafic"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "instance %{id}"
+msgstr "instanța %{id}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "issuing…"
+msgstr "se emite…"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "labels differ from the oldest replica %{name}; using its route settings"
+msgstr "etichetele diferă de cea mai veche replică %{name}; se folosesc setările ei de rută"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "list the query parameters to remove"
+msgstr "enumerați parametrii de interogare de eliminat"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "lua (a script) or wasm (a module in deploy/wasm) is required"
+msgstr "este necesar lua (un script) sau wasm (un modul din deploy/wasm)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "max age %{n} s"
+msgstr "max age %{n} s"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "methods %{list}"
+msgstr "metode %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name}"
+msgstr "middleware %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name} can't be used (%{why})"
+msgstr "middleware-ul %{name} nu poate fi folosit (%{why})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name} is defined differently by %{by}"
+msgstr "middleware-ul %{name} este definit diferit de %{by}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name} is not defined"
+msgstr "middleware-ul %{name} nu este definit"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name}: Envoy couldn't load this plugin with this config (see Timeline); change it to retry"
+msgstr "middleware %{name}: Envoy nu a putut încărca acest plugin cu această configurație (vedeți Cronologia); modificați-o pentru a reîncerca"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name}: module %{module} is not in deploy/wasm"
+msgstr "middleware %{name}: modulul %{module} nu este în deploy/wasm"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be a bcrypt or argon2id hash, never the password (make one with: just basicauth-hash <user>)"
+msgstr "trebuie să fie un hash bcrypt sau argon2id, niciodată parola (creați unul cu: just basicauth-hash <user>)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be a port number 1-65535"
+msgstr "trebuie să fie un număr de port 1-65535"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be a whole number %{min}-%{max}"
+msgstr "trebuie să fie un număr întreg %{min}-%{max}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be an integer"
+msgstr "trebuie să fie un întreg"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be an integer 1-128"
+msgstr "trebuie să fie un întreg 1-128"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be at least the rate (%{rate})"
+msgstr "trebuie să fie cel puțin cât rata (%{rate})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be between 1ms and 24h"
+msgstr "trebuie să fie între 1ms și 24h"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be http, h2c or grpc"
+msgstr "trebuie să fie http, h2c sau grpc"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be true or false"
+msgstr "trebuie să fie true sau false"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must not be empty"
+msgstr "nu trebuie să fie gol"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "name at least one policy"
+msgstr "numiți cel puțin o politică"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "name at least one server"
+msgstr "numiți cel puțin un server"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "name must be lowercase letters, digits and -"
+msgstr "numele are litere mici, cifre și -"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "names are lowercase letters, digits and -"
+msgstr "numele au litere mici, cifre și -"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no Envoy connected"
+msgstr "niciun Envoy conectat"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no certificate (ACME off)"
+msgstr "fără certificat (ACME oprit)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no hosts"
+msgstr "nicio gazdă"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no route directory configured"
+msgstr "niciun director de rute configurat"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no routing change"
+msgstr "nicio schimbare de rutare"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no running container %{name}"
+msgstr "niciun container %{name} în rulare"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no version %{version}"
+msgstr "nu există versiunea %{version}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no virtual host for %{host}; Envoy answers with the envex 404"
+msgstr "nicio gazdă virtuală pentru %{host}; Envoy răspunde cu pagina 404 a envex"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not a Connector document"
+msgstr "nu este un document Conector"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not a host name"
+msgstr "nu este un nume de gazdă"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not attached to network %{network}, so Envoy cannot reach it"
+msgstr "nu este conectat la rețeaua %{network}, deci Envoy nu îl poate atinge"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not attached to network %{network}, so Envoy cannot reach it (attached: %{attached}); join %{network} or set edge.network"
+msgstr "nu este conectat la rețeaua %{network}, deci Envoy nu îl poate atinge (conectat la: %{attached}); alăturați-vă la %{network} sau setați edge.network"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not defined by any container"
+msgstr "nedefinit de niciun container"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not used by any route"
+msgstr "nefolosit de nicio rută"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not valid YAML: %{error}"
+msgstr "YAML invalid: %{error}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "off"
+msgstr "oprit"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "on"
+msgstr "pornit"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "origins %{list}"
+msgstr "origini %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name}"
+msgstr "politica %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} has conflicting definitions"
+msgstr "politica %{name} are definiții contradictorii"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} has invalid options"
+msgstr "politica %{name} are opțiuni invalide"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} is defined differently by %{by}; make the definitions identical or rename one"
+msgstr "politica %{name} este definită diferit de %{by}; faceți definițiile identice sau redenumiți una"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} is not defined by any container (edge.policy.%{name}.*)"
+msgstr "politica %{name} nu este definită de niciun container (edge.policy.%{name}.*)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy name %{name}"
+msgstr "numele politicii %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "port %{port} is already in use (envex itself or another TCP route); route held back"
+msgstr "portul %{port} este deja folosit (de envex sau de altă rută TCP); rută reținută"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "port %{port} is published (ENVEX_TCP_PORTS): set tcp.%{name}.ipallow; route held back"
+msgstr "portul %{port} este publicat (ENVEX_TCP_PORTS): setați tcp.%{name}.ipallow; rută reținută"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "port: required (the port Envoy listens on)"
+msgstr "port: obligatoriu (portul pe care ascultă Envoy)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "protocol=h2c is cleartext HTTP/2; with backend.tls use protocol=http or grpc"
+msgstr "protocol=h2c este HTTP/2 necriptat; cu backend.tls folosiți protocol=http sau grpc"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "query (%{n})"
+msgstr "query (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "query parameter names are letters, digits and . _ ~ -"
+msgstr "numele parametrilor de interogare au litere, cifre și . _ ~ -"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "queued"
+msgstr "în coadă"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "rate limit %{rate}"
+msgstr "limită de rată %{rate}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "ratelimit.burst needs ratelimit (e.g. ratelimit=100/s)"
+msgstr "ratelimit.burst necesită ratelimit (de ex. ratelimit=100/s)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "realm %{realm}"
+msgstr "realm %{realm}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "redirect.code needs redirect=<url>"
+msgstr "redirect.code necesită redirect=<url>"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "remove %{name}"
+msgstr "elimină %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "renewal due"
+msgstr "reînnoire scadentă"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "renewing…"
+msgstr "se reînnoiește…"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "request headers (%{n})"
+msgstr "antete de cerere (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "response headers (%{n})"
+msgstr "antete de răspuns (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "route %{name} is already defined in %{file}"
+msgstr "ruta %{name} este deja definită în %{file}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "server names are lowercase letters, digits and - (not \"main\")"
+msgstr "numele serverelor au litere mici, cifre și - (nu \"main\")"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "set %{header}: %{value}"
+msgstr "setează %{header}: %{value}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "set edge.port: %{why}"
+msgstr "setați edge.port: %{why}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "set tcp.%{name}.target_port (the container's port)"
+msgstr "setați tcp.%{name}.target_port (portul containerului)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "several connections out: only containers may fan out (load balancing)"
+msgstr "mai multe conexiuni de ieșire: doar containerele se pot ramifica (echilibrarea încărcării)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "several path labels set; using path.exact > path.regex > path"
+msgstr "sunt setate mai multe etichete de cale; se folosește path.exact > path.regex > path"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "signin=envex and forwardauth.* both apply; a route asks one auth service"
+msgstr "se aplică atât signin=envex, cât și forwardauth.*; o rută întreabă un singur serviciu de autentificare"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "strip_prefix only applies to prefix paths"
+msgstr "strip_prefix se aplică doar căilor de prefix"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "tcp route names are lowercase letters, digits and -"
+msgstr "numele rutelor tcp au litere mici, cifre și -"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the Wasm modules aren't all on any one server"
+msgstr "modulele Wasm nu sunt toate pe același server"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the document is too large"
+msgstr "documentul este prea mare"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the image exposes no port"
+msgstr "imaginea nu expune niciun port"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the image exposes several (%{ports})"
+msgstr "imaginea expune mai multe (%{ports})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the only sign-in is envex (edge.signin=envex); see forwardauth.* for others"
+msgstr "singura autentificare este envex (edge.signin=envex); pentru altele vedeți forwardauth.*"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the script is too large (64 KB at most)"
+msgstr "scriptul este prea mare (cel mult 64 KB)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "this hash type is too weak; use bcrypt (htpasswd -nB) or argon2id (just basicauth-hash)"
+msgstr "acest tip de hash este prea slab; folosiți bcrypt (htpasswd -nB) sau argon2id (just basicauth-hash)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "this route ends here: connect it to a service or a container"
+msgstr "această rută se termină aici: conectați-o la un serviciu sau la un container"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "timeout %{ms} ms"
+msgstr "timp limită %{ms} ms"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown block %{type}"
+msgstr "bloc necunoscut %{type}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown key(s) %{keys} (use lua, or wasm with config; fail_open)"
+msgstr "chei necunoscute %{keys} (folosiți lua, sau wasm cu config; fail_open)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown label %{key} ignored (typo?)"
+msgstr "eticheta necunoscută %{key} a fost ignorată (greșeală de tipar?)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown option"
+msgstr "opțiune necunoscută"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown option %{key}"
+msgstr "opțiune necunoscută %{key}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown top-level key %{key} (use routes:, policies:, tcp: and middlewares:)"
+msgstr "cheie de nivel superior necunoscută %{key} (folosiți routes:, policies:, tcp: și middlewares:)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use a URL like http://authelia:9091/api/authz/forward-auth"
+msgstr "folosiți un URL ca http://authelia:9091/api/authz/forward-auth"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use an http(s) URL without user:password, e.g. http://authelia:9091/api/authz/forward-auth"
+msgstr "folosiți un URL http(s) fără user:password, de ex. http://authelia:9091/api/authz/forward-auth"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use e.g. 500ms, 15s, 2m"
+msgstr "folosiți de ex. 500ms, 15s, 2m"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use letters, digits, '.', '_' or '-' (max 63)"
+msgstr "folosiți litere, cifre, '.', '_' sau '-' (max. 63)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use requests per time, e.g. 100/s, 600/min or 10000/h"
+msgstr "folosiți cereri pe unitate de timp, de ex. 100/s, 600/min sau 10000/h"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use up to 100 printable ASCII characters, without quotes or backslashes"
+msgstr "până la 100 de caractere ASCII imprimabile, fără ghilimele sau backslash-uri"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "user names are 1-64 letters, digits, . _ @ -"
+msgstr "numele de utilizator au 1-64 litere, cifre, . _ @ -"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "users %{list}"
+msgstr "utilizatori %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "valid"
+msgstr "valid"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "values must be one line, at most 1000 characters"
+msgstr "valorile trebuie să fie pe un rând, cel mult 1000 de caractere"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "version %{version}"
+msgstr "versiunea %{version}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "virtual host %{domain} has no route for %{path}"
+msgstr "gazda virtuală %{domain} nu are rută pentru %{path}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "waiting for %{nodes} to sync"
+msgstr "se așteaptă sincronizarea %{nodes}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "wasm is a file name in deploy/wasm, like add_header.wasm"
+msgstr "wasm este un nume de fișier din deploy/wasm, ca add_header.wasm"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "with credentials"
+msgstr "cu credențiale"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "write the middleware's Lua (on_request / on_response)"
+msgstr "scrieți codul Lua al middleware-ului (on_request / on_response)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "xds_server connected"
+msgstr "xds_server conectat"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "xds_server unreachable"
+msgstr "xds_server inaccesibil"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "+%{count} endpoint"
+msgid_plural "+%{count} endpoints"
+msgstr[0] "+%{count} endpoint"
+msgstr[1] "+%{count} endpointuri"
+msgstr[2] "+%{count} de endpointuri"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "+%{count} route"
+msgid_plural "+%{count} routes"
+msgstr[0] "+%{count} rută"
+msgstr[1] "+%{count} rute"
+msgstr[2] "+%{count} de rute"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "+%{count} service"
+msgid_plural "+%{count} services"
+msgstr[0] "+%{count} serviciu"
+msgstr[1] "+%{count} servicii"
+msgstr[2] "+%{count} de servicii"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "~%{count} endpoint"
+msgid_plural "~%{count} endpoints"
+msgstr[0] "~%{count} endpoint"
+msgstr[1] "~%{count} endpointuri"
+msgstr[2] "~%{count} de endpointuri"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "~%{count} route"
+msgid_plural "~%{count} routes"
+msgstr[0] "~%{count} rută"
+msgstr[1] "~%{count} rute"
+msgstr[2] "~%{count} de rute"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "~%{count} service"
+msgid_plural "~%{count} services"
+msgstr[0] "~%{count} serviciu"
+msgstr[1] "~%{count} servicii"
+msgstr[2] "~%{count} de servicii"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "−%{count} endpoint"
+msgid_plural "−%{count} endpoints"
+msgstr[0] "−%{count} endpoint"
+msgstr[1] "−%{count} endpointuri"
+msgstr[2] "−%{count} de endpointuri"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "−%{count} route"
+msgid_plural "−%{count} routes"
+msgstr[0] "−%{count} rută"
+msgstr[1] "−%{count} rute"
+msgstr[2] "−%{count} de rute"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "−%{count} service"
+msgid_plural "−%{count} services"
+msgstr[0] "−%{count} serviciu"
+msgstr[1] "−%{count} servicii"
+msgstr[2] "−%{count} de servicii"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "at most %{n} names"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "list at least one group"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "list at least one user"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "names are at most 128 characters, without control characters"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "signin.groups and signin.users need signin=envex"
+msgstr ""

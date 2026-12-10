@@ -1,0 +1,3997 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: nb\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Appearance"
+msgstr "Utseende"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Attempting to reconnect"
+msgstr "Kobler til på nytt"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Browser language"
+msgstr "Nettleserens språk"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Browser language follows your browser's preferred languages and falls back to English. Saved in this browser (a cookie), so even the first page is in your language."
+msgstr "«Nettleserens språk» følger nettleserens foretrukne språk, ellers engelsk. Lagres i denne nettleseren (en informasjonskapsel), så selv den første siden vises på ditt språk."
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Certificates"
+msgstr "Sertifikater"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connector"
+msgstr "Kobler"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Console"
+msgstr "Konsoll"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy control plane"
+msgstr "Envoy-kontrollplan"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy proxies"
+msgstr "Envoy-proxyer"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoys"
+msgstr "Envoy"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Generation"
+msgstr "Generasjon"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Inspector"
+msgstr "Inspektør"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Language"
+msgstr "Språk"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Overview"
+msgstr "Oversikt"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Policies"
+msgstr "Retningslinjer"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Requests"
+msgstr "Forespørsler"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Route tester"
+msgstr "Rutetester"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Routes"
+msgstr "Ruter"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Servers"
+msgstr "Servere"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Services"
+msgstr "Tjenester"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/certificates_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Settings"
+msgstr "Innstillinger"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Sign out"
+msgstr "Logg ut"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Skip to content"
+msgstr "Hopp til innhold"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Something went wrong!"
+msgstr "Noe gikk galt!"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "This browser"
+msgstr "Denne nettleseren"
+
+#: lib/envex_web/components/layouts.ex
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Timeline"
+msgstr "Tidslinje"
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "We can't find the internet"
+msgstr "Ingen internettforbindelse"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "beta"
+msgstr "beta"
+
+#: lib/envex_web/components/core_components.ex
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "close"
+msgstr "lukk"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} change"
+msgid_plural "%{count} changes"
+msgstr[0] "%{count} endring"
+msgstr[1] "%{count} endringer"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} container"
+msgid_plural "%{count} containers"
+msgstr[0] "%{count} container"
+msgstr[1] "%{count} containere"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} endpoint"
+msgid_plural "%{count} endpoints"
+msgstr[0] "%{count} endepunkt"
+msgstr[1] "%{count} endepunkter"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} event"
+msgid_plural "%{count} events"
+msgstr[0] "%{count} hendelse"
+msgstr[1] "%{count} hendelser"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} rejected a config"
+msgid_plural "%{count} rejected a config"
+msgstr[0] "%{count} avviste en konfigurasjon"
+msgstr[1] "%{count} avviste en konfigurasjon"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} request"
+msgid_plural "%{count} requests"
+msgstr[0] "%{count} forespørsel"
+msgstr[1] "%{count} forespørsler"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} resource"
+msgid_plural "%{count} resources"
+msgstr[0] "%{count} ressurs"
+msgstr[1] "%{count} ressurser"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} route"
+msgid_plural "%{count} routes"
+msgstr[0] "%{count} rute"
+msgstr[1] "%{count} ruter"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} warning"
+msgid_plural "%{count} warnings"
+msgstr[0] "%{count} advarsel"
+msgstr[1] "%{count} advarsler"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{errors} of %{count} request"
+msgid_plural "%{errors} of %{count} requests"
+msgstr[0] "%{errors} av %{count} forespørsel"
+msgstr[1] "%{errors} av %{count} forespørsler"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} has no certificate."
+msgstr "%{name} har ikke noe sertifikat."
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{name}: %{rate} requests per second now, peak %{peak} in the last minute"
+msgstr "%{name}: nå %{rate} forespørsler per sekund, topp %{peak} siste minutt"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} draining"
+msgstr "%{n} tømmes"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} err"
+msgstr "%{n} feil"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} from files"
+msgstr "%{n} fra filer"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} min"
+msgstr "%{n} min"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} of %{total} differ"
+msgstr "%{n} av %{total} avviker"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{n} only here"
+msgstr "%{n} bare her"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{n}d ago"
+msgstr "for %{n} d siden"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{n}h ago"
+msgstr "for %{n} t siden"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{n}m ago"
+msgstr "for %{n} min siden"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "%{n}s ago"
+msgstr "for %{n} s siden"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{req} req · %{conn} conn"
+msgstr "%{req} foresp. · %{conn} tilk."
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{type} rejected: %{error}"
+msgstr "%{type} avvist: %{error}"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{type} version %{version} accepted"
+msgstr "%{type} versjon %{version} godtatt"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{type} version %{version} sent, awaiting ACK"
+msgstr "%{type} versjon %{version} sendt, venter på ACK"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{type}: not subscribed"
+msgstr "%{type}: ikke abonnert"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{up}/%{all} serving"
+msgstr "%{up}/%{all} betjener"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "(compressed body, %{n} bytes)"
+msgstr "(komprimert innhold, %{n} byte)"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "95th percentile latency"
+msgstr "Forsinkelse ved 95. persentil"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "A rate limit is counted by each Envoy for the whole route, separately for GET/HEAD/OPTIONS and for other methods."
+msgstr "En hastighetsgrense telles av hver Envoy for hele ruten, separat for GET/HEAD/OPTIONS og for andre metoder."
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "A remote server: its Envoy and agent connect to %{endpoint} with mutual TLS."
+msgstr "En ekstern server: dens Envoy og agent kobler til %{endpoint} med gjensidig TLS."
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "A route's own options (e.g. `edge.ratelimit`) come last."
+msgstr "En rutes egne alternativer (f.eks. `edge.ratelimit`) kommer sist."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "ACME contact email"
+msgstr "ACME-kontakt-e-post"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "ACME directory"
+msgstr "ACME-katalog"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "ACME is off: set `ENVEX_ACME_DIRECTORY`."
+msgstr "ACME er av: angi `ENVEX_ACME_DIRECTORY`."
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "ACME off"
+msgstr "ACME av"
+
+#: lib/envex/settings.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "API tokens"
+msgstr "API-tokener"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "About %{topic}"
+msgstr "Om «%{topic}»"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Accepted version"
+msgstr "Godtatt versjon"
+
+#: lib/envex_web/components/core_components.ex
+#, elixir-autogen, elixir-format
+msgid "Actions"
+msgstr "Handlinger"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Add `edge.tls=true` to a container. Its hosts get certificates, then HTTP redirects to HTTPS."
+msgstr "Legg til `edge.tls=true` på en container. Vertene får sertifikater, deretter omdirigerer HTTP til HTTPS."
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Add a server"
+msgstr "Legg til en server"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Add labels to a container on the `envex_edge` network:"
+msgstr "Legg til etiketter på en container i nettverket `envex_edge`:"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Additions are batched for this long; drains and removals are pushed at once."
+msgstr "Tillegg samles i så lang tid; tømminger og fjerninger sendes med en gang."
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Address"
+msgstr "Adresse"
+
+#: lib/envex_web/live/proxies_live.ex
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Admin"
+msgstr "Admin"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Admin password"
+msgstr "Admin-passord"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Admin user name"
+msgstr "Admin-brukernavn"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Agent"
+msgstr "Agent"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "All %{n} in sync"
+msgstr "Alle %{n} synkronisert"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Allowed clients"
+msgstr "Tillatte klienter"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Answered by Envoy with this redirect"
+msgstr "Envoy svarer med denne omdirigeringen"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Any status"
+msgstr "Alle statuser"
+
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Applied version %{version}."
+msgstr "Versjon %{version} tatt i bruk."
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "As sent to Envoy (proto JSON)"
+msgstr "Slik det ble sendt til Envoy (proto-JSON)"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Attempt %{n} · next try in %{time}"
+msgstr "Forsøk %{n} · neste om %{time}"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Browser preferences reset to defaults"
+msgstr "Nettleserinnstillinger tilbakestilt"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Busiest routes"
+msgstr "Travleste ruter"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Can't add %{name}: %{reason}"
+msgstr "Kan ikke legge til %{name}: %{reason}"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Can't reach xds_server"
+msgstr "Når ikke xds_server"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Can't read Envoy's admin API"
+msgstr "Kan ikke lese Envoys admin-API"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Certificate"
+msgstr "Sertifikat"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Certificate authority for edge.tls=true routes, e.g. Let's Encrypt. Off: only certificates already on disk are served."
+msgstr "Sertifikatutsteder for edge.tls=true-ruter, f.eks. Let's Encrypt. Av: bare sertifikater som allerede ligger på disk, brukes."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Certificate directory"
+msgstr "Sertifikatkatalog"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Change debounce (ms)"
+msgstr "Forsinkelse for endringer (ms)"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Classic"
+msgstr "Klassisk"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Client"
+msgstr "Klient"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Color theme"
+msgstr "Fargetema"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Compare intended vs. running config"
+msgstr "Sammenlign tiltenkt og kjørende konfigurasjon"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connected"
+msgstr "Tilkoblet"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connected data-plane nodes and the config version each one accepted."
+msgstr "Tilkoblede data plane-noder og konfigurasjonsversjonen hver av dem har godtatt."
+
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connected to the edge network; Envoy can reach it now."
+msgstr "Koblet til edge-nettverket; Envoy kan nå nå den."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Console access"
+msgstr "Konsolltilgang"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Container"
+msgstr "Container"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Copy"
+msgstr "Kopier"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Copy it now: it is stored only as a hash and won't be shown again."
+msgstr "Kopier det nå: det lagres bare som hash og vises ikke igjen."
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Create kit"
+msgstr "Lag pakke"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Create token"
+msgstr "Lag token"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Creates the server's certificate and a kit to install there: Envoy, the agent (it reports that server's containers) and a read-only Docker socket proxy. They connect to %{endpoint}; this server must publish that port (ENVEX_REMOTE_PORT) and allow the new server's address through its firewall. Adding a name again replaces its certificate (the old kit stops working)."
+msgstr "Lager serverens sertifikat og en pakke som skal installeres der: Envoy, agenten (den rapporterer serverens containere) og en skrivebeskyttet Docker-socket-proxy. De kobler til %{endpoint}; denne serveren må publisere porten (ENVEX_REMOTE_PORT) og slippe den nye serverens adresse gjennom brannmuren. Legges et navn til på nytt, erstattes sertifikatet (den gamle pakken slutter å virke)."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Dark"
+msgstr "Mørk"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Data plane"
+msgstr "Data plane"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Declared in the route file %{file}"
+msgstr "Deklarert i rutefilen %{file}"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Default topology view"
+msgstr "Standardvisning av topologi"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Define one on any container, then attach it by name:"
+msgstr "Definer den på en hvilken som helst container, og knytt den til ved navn:"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Defined by"
+msgstr "Definert av"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Detail"
+msgstr "Detalj"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Details"
+msgstr "Detaljer"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Docker API"
+msgstr "Docker-API"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Docker discovery"
+msgstr "Docker-oppdagelse"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Docker labels starting with this prefix are read."
+msgstr "Docker-etiketter som begynner med dette prefikset, leses."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Docker network shared by Envoy and routed containers."
+msgstr "Docker-nettverk som Envoy og rutede containere deler."
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Done"
+msgstr "Ferdig"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Download %{file}"
+msgstr "Last ned %{file}"
+
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Draw routes: drag blocks and containers onto the canvas and connect them. Apply shows what changes in Envoy first."
+msgstr "Tegn ruter: dra blokker og containere inn på lerretet og koble dem sammen. Bruk viser først hva som endres i Envoy."
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Duration"
+msgstr "Varighet"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Edge network"
+msgstr "Edge-nettverk"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Endpoints"
+msgstr "Endepunkter"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Endpoints of %{service}"
+msgstr "Endepunkter for %{service}"
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "Enter a user name and password."
+msgstr "Skriv inn brukernavn og passord."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Enter a valid host and path."
+msgstr "Skriv inn en gyldig vert og sti."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy HTTP listener port"
+msgstr "Envoys HTTP-lytterport"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy HTTPS listener port"
+msgstr "Envoys HTTPS-lytterport"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy admin APIs"
+msgstr "Envoys admin-API-er"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy answers 503 for this service. Check the containers' health."
+msgstr "Envoy svarer 503 for denne tjenesten. Sjekk containernes helse."
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy config (intended)"
+msgstr "Envoy-konfigurasjon (tiltenkt)"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy connects to xds_server on startup. Check the envoy container's logs."
+msgstr "Envoy kobler til xds_server ved oppstart. Sjekk loggene til envoy-containeren."
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy details"
+msgstr "Envoy-detaljer"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy dials xds_server (port 18000) from its bootstrap. If xds_server is down, the status bar says so."
+msgstr "Envoy kobler til xds_server (port 18000) ifølge sin bootstrap. Er xds_server nede, viser statuslinjen det."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy listener the route tester sends requests to."
+msgstr "Envoy-lytteren som rutetesteren sender forespørsler til."
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy response flags: %{flags}"
+msgstr "Envoys svarflagg: %{flags}"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy's answer"
+msgstr "Envoys svar"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "Error:"
+msgstr "Feil:"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Every labelled container is routed as declared."
+msgstr "Hver container med etiketter rutes som deklarert."
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Every option of the console in one place. Preferences apply to this browser; server settings come from the deployment's environment."
+msgstr "Alle konsollens alternativer på ett sted. Preferanser gjelder denne nettleseren; serverinnstillinger kommer fra miljøet til utrullingen."
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Every server with an Envoy managed by envex: this one and remote ones. A route is served by every server unless it names some (edge.servers, the Connector's Servers field); a remote server's own containers are served there only."
+msgstr "Hver server med en Envoy styrt av envex: denne og eksterne. En rute betjenes av alle servere, med mindre den nevner bestemte (edge.servers, feltet Servere i Kobler); en ekstern servers egne containere betjenes bare der."
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Everything"
+msgstr "Alt"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Expires"
+msgstr "Utløper"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Filter by host, path, route or service"
+msgstr "Filtrer på vert, sti, rute eller tjeneste"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Filter by host, path, service, policy…"
+msgstr "Filtrer på vert, sti, tjeneste, policy…"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Filter routes"
+msgstr "Filtrer ruter"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Filter timeline"
+msgstr "Filtrer tidslinje"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Fix the labels; envex picks up the change at once"
+msgstr "Rett etikettene; envex fanger opp endringen med en gang"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the routing plan, using Envoy's matching order"
+msgstr "Fra rutingplanen, i Envoys samsvarsrekkefølge"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Full resync interval (ms)"
+msgstr "Intervall for full resynkronisering (ms)"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Full snapshot JSON"
+msgstr "Hele øyeblikksbildet som JSON"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Full timeline"
+msgstr "Hele tidslinjen"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Generation %{n}"
+msgstr "Generasjon %{n}"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Generations"
+msgstr "Generasjoner"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Goes to"
+msgstr "Går til"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS & certificates"
+msgstr "HTTPS og sertifikater"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS for routes labelled edge.tls=true. Certificates are issued and renewed automatically (ACME HTTP-01 through Envoy)."
+msgstr "HTTPS for ruter med etiketten edge.tls=true. Sertifikater utstedes og fornyes automatisk (ACME HTTP-01 via Envoy)."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS to backend"
+msgstr "HTTPS til backend"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS to the backend without checking its certificate (backend.tls.insecure)"
+msgstr "HTTPS til backend uten kontroll av sertifikatet (backend.tls.insecure)"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS to the backend, certificate checked for %{name}"
+msgstr "HTTPS til backend, sertifikat kontrollert for %{name}"
+
+#: lib/envex_web/live/certificates_live.ex
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Host"
+msgstr "Vert"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Host and path rules, in the order Envoy evaluates them."
+msgstr "Verts- og stiregler i den rekkefølgen Envoy vurderer dem."
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Host header"
+msgstr "Host-header"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Host must be a hostname, optionally with :port."
+msgstr "Verten må være et vertsnavn, eventuelt med :port."
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Host, path, route, service…"
+msgstr "Vert, sti, rute, tjeneste…"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hosts"
+msgstr "Verter"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Hover or focus a node to trace its path · select it to open details"
+msgstr "Hold over eller fokuser en node for å følge stien · velg den for å åpne detaljer"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "How policies combine"
+msgstr "Slik kombineres policyer"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Inspector views"
+msgstr "Inspektørvisninger"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Intended vs. running"
+msgstr "Tiltenkt mot kjørende"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Interactive"
+msgstr "Interaktiv"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Interactive adds pan, zoom and path tracing (loads ~190 KB once). Classic is a plain drawing with no extra download. If Interactive fails to load, Classic is shown automatically."
+msgstr "Interaktiv legger til panorering, zoom og stisporing (laster ~190 kB én gang). Klassisk er en enkel tegning uten ekstra nedlasting. Hvis Interaktiv ikke lastes, vises Klassisk automatisk."
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Issuer"
+msgstr "Utsteder"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Kept in memory: the last 500 events"
+msgstr "Holdes i minnet: de siste 500 hendelsene"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Kit for %{name} is ready (one download, within 15 minutes)."
+msgstr "Pakken for %{name} er klar (én nedlasting, innen 15 minutter)."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Label prefix"
+msgstr "Etikettprefiks"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Labelled but not routed"
+msgstr "Med etiketter, men uten rute"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Last 30 kept"
+msgstr "De siste 30 beholdes"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Last minute, as Envoy reports it (pushed every second)"
+msgstr "Siste minutt, slik Envoy rapporterer det (sendes hvert sekund)"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Latency p95"
+msgstr "Forsinkelse p95"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Let's Encrypt staging · untrusted test certificates"
+msgstr "Let's Encrypt staging · ikke-klarerte testsertifikater"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Light"
+msgstr "Lys"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Live requests"
+msgstr "Forespørsler direkte"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Live routing state, from Docker labels to what every Envoy runs."
+msgstr "Rutingtilstanden direkte, fra Docker-etiketter til det hver Envoy kjører."
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Live · newest first · up to %{rows} rows · sampled to at most %{rate} per second"
+msgstr "Direkte · nyeste først · opptil %{rows} rader · høyst %{rate} per sekund samples"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Live, as Envoy reports them. In memory only; query strings are never kept."
+msgstr "Direkte, slik Envoy rapporterer dem. Bare i minnet; spørrestrenger lagres aldri."
+
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Loading the editor…"
+msgstr "Laster redigeringsverktøyet…"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Loading…"
+msgstr "Laster…"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Look inside every stage: plan → rendered Envoy config → what Envoy actually runs."
+msgstr "Se inn i hvert trinn: plan → generert Envoy-konfigurasjon → det Envoy faktisk kjører."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Lua middleware, in order"
+msgstr "Lua-mellomvare, i rekkefølge"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "More information"
+msgstr "Mer informasjon"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "New API token"
+msgstr "Nytt API-token"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "New token name"
+msgstr "Navn på nytt token"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "No Envoy admin endpoint configured (ENVOY_ADMIN_URLS)."
+msgstr "Ingen admin-endepunkt for Envoy konfigurert (ENVOY_ADMIN_URLS)."
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "No Envoy connected"
+msgstr "Ingen Envoy tilkoblet"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "No HTTPS routes yet"
+msgstr "Ingen HTTPS-ruter ennå"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "No container defines a policy yet"
+msgstr "Ingen container definerer en policy ennå"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "No endpoints"
+msgstr "Ingen endepunkter"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "No events match"
+msgstr "Ingen samsvarende hendelser"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "No named policies"
+msgstr "Ingen navngitte policyer"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "No plan yet"
+msgstr "Ingen plan ennå"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "No problems"
+msgstr "Ingen problemer"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "No requests in the last minute."
+msgstr "Ingen forespørsler siste minutt."
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "No requests yet"
+msgstr "Ingen forespørsler ennå"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "No response"
+msgstr "Ingen svar"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "No routes"
+msgstr "Ingen ruter"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "No services"
+msgstr "Ingen tjenester"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "No tokens yet."
+msgstr "Ingen tokener ennå."
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "No upstream services yet"
+msgstr "Ingen oppstrømstjenester ennå"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "None: the request goes straight to the service."
+msgstr "Ingen: forespørselen går rett til tjenesten."
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing asks for HTTPS"
+msgstr "Ingenting ber om HTTPS"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing is routed yet"
+msgstr "Ingenting er rutet ennå"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing yet"
+msgstr "Ingenting ennå"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "OK"
+msgstr "OK"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Optional. The CA may send expiry warnings here."
+msgstr "Valgfritt. CA-en kan sende varsler om utløp hit."
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Options"
+msgstr "Alternativer"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Options and policies"
+msgstr "Alternativer og policyer"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Options for a single route go on its own labels, e.g. `edge.cors.origins=https://app.example.com`."
+msgstr "Alternativer for én rute står i dens egne etiketter, f.eks. `edge.cors.origins=https://app.example.com`."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Options set on this route's own labels"
+msgstr "Alternativer satt i rutens egne etiketter"
+
+#: lib/envex_web/controllers/session_html.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Password"
+msgstr "Passord"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Path"
+msgstr "Sti"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Path is too long."
+msgstr "Stien er for lang."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Path must not contain spaces or #."
+msgstr "Stien kan ikke inneholde mellomrom eller #."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Path must start with /."
+msgstr "Stien må begynne med /."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Path rule"
+msgstr "Stiregel"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Pause"
+msgstr "Pause"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Paused · %{count} new request not shown"
+msgid_plural "Paused · %{count} new requests not shown"
+msgstr[0] "På pause · %{count} ny forespørsel vises ikke"
+msgstr[1] "På pause · %{count} nye forespørsler vises ikke"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Peer"
+msgstr "Motpart"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Per Envoy, per resource type"
+msgstr "Per Envoy, per ressurstype"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Policies on the way"
+msgstr "Policyer underveis"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Policy %{name}"
+msgstr "Policy %{name}"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Port"
+msgstr "Port"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Port inside the Envoy container."
+msgstr "Port inne i Envoy-containeren."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Port inside the Envoy container; opened once the first certificate exists."
+msgstr "Port inne i Envoy-containeren; åpnes så snart det første sertifikatet finnes."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Ports Envoy forwards as plain TCP (databases and the like). Internal ones are reached from containers as envoy:<port>; public ones are published on this server (ENVEX_TCP_PORTS) and only answer allowed clients."
+msgstr "Porter som Envoy videresender som ren TCP (databaser o.l.). Interne nås fra containere som envoy:<port>; offentlige publiseres på denne serveren (ENVEX_TCP_PORTS) og svarer bare tillatte klienter."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Predicted match"
+msgstr "Forventet treff"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/policies_live.ex
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Problems"
+msgstr "Problemer"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Public console"
+msgstr "Offentlig konsoll"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Pushes & ACKs"
+msgstr "Utsendinger og ACK-er"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Re-read config_dump"
+msgstr "Les config_dump på nytt"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Reach"
+msgstr "Rekkevidde"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Read-only access (through the socket proxy in compose)."
+msgstr "Skrivebeskyttet tilgang (via socket-proxyen i compose)."
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Read-only access to /api/v1 for scripts and monitoring: Authorization: Bearer <token>. Uptime checks can use /healthz without a token."
+msgstr "Skrivebeskyttet tilgang til /api/v1 for skript og overvåking: Authorization: Bearer <token>. Oppetidssjekker kan bruke /healthz uten token."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Read-only endpoints polled for health and config, as node-id=url pairs."
+msgstr "Skrivebeskyttede endepunkter som spørres om helse og konfigurasjon, som node-id=url-par."
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Recent activity"
+msgstr "Nylig aktivitet"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Recent requests, newest first"
+msgstr "Nylige forespørsler, nyeste først"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Replicas may define the same policy; two different definitions of one name conflict."
+msgstr "Replikaer kan definere samme policy; to ulike definisjoner av samme navn er i konflikt."
+
+#: lib/envex_web/live/requests_live.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Request"
+msgstr "Forespørsel"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Request failed: %{reason}"
+msgstr "Forespørselen mislyktes: %{reason}"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Requests appear here as Envoy handles them."
+msgstr "Forespørsler vises her etter hvert som Envoy behandler dem."
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Requests per second"
+msgstr "Forespørsler per sekund"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Requests per second, last 60 seconds: now %{rate}, peak %{peak}"
+msgstr "Forespørsler per sekund, siste 60 sekunder: nå %{rate}, topp %{peak}"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Reset browser preferences"
+msgstr "Tilbakestill nettleserinnstillinger"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Resume"
+msgstr "Fortsett"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Reusable route options, defined and attached with labels. A route that asks for a policy that can't be used is held back, never served without it."
+msgstr "Gjenbrukbare rutealternativer, definert og knyttet til med etiketter. En rute som ber om en policy som ikke kan brukes, holdes tilbake og betjenes aldri uten den."
+
+#: lib/envex_web/live/servers_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Revoke"
+msgstr "Trekk tilbake"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Revoke server “%{name}”? Its Envoy is disconnected at once and keeps its last config until you stop it; its containers are no longer routed."
+msgstr "Trekke tilbake serveren «%{name}»? Envoy-en kobles fra med en gang og beholder siste konfigurasjon til du stopper den; containerne rutes ikke lenger."
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Revoke “%{name}”? Scripts using it will get 401 at once."
+msgstr "Trekke tilbake «%{name}»? Skript som bruker det, får 401 med en gang."
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/requests_live.ex
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Route"
+msgstr "Rute"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Route tester target"
+msgstr "Rutetesterens mål"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Route → service"
+msgstr "Rute → tjeneste"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Routes served"
+msgstr "Betjente ruter"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "Routing changes"
+msgstr "Rutingendringer"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "Routing plan (IR)"
+msgstr "Rutingplan (IR)"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Safety net: re-list all containers periodically in case an event was missed."
+msgstr "Sikkerhetsnett: list alle containere på nytt med jevne mellomrom i tilfelle en hendelse ble tapt."
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Saved: %{setting}"
+msgstr "Lagret: %{setting}"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Sending…"
+msgstr "Sender…"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Server %{name} revoked: its Envoy and agent are refused from now on."
+msgstr "Serveren %{name} er trukket tilbake: Envoy og agent avvises fra nå av."
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "Server errors"
+msgstr "Serverfeil"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Server errors (5xx)"
+msgstr "Serverfeil (5xx)"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Server name"
+msgstr "Servernavn"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Server · read-only"
+msgstr "Server · skrivebeskyttet"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Service"
+msgstr "Tjeneste"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Settings sections"
+msgstr "Innstillingsseksjoner"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Shared read-only with Envoy. Keys are readable by Envoy's group only."
+msgstr "Delt skrivebeskyttet med Envoy. Nøkler kan bare leses av Envoys gruppe."
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Show password"
+msgstr "Vis passord"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Showing %{shown} of %{count} route"
+msgid_plural "Showing %{shown} of %{count} routes"
+msgstr[0] "Viser %{shown} av %{count} rute"
+msgstr[1] "Viser %{shown} av %{count} ruter"
+
+#: lib/envex_web/controllers/session_controller.ex
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Sign in"
+msgstr "Logg inn"
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Sign in to continue"
+msgstr "Logg inn for å fortsette"
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Sign in to the console"
+msgstr "Logg inn i konsollen"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Source"
+msgstr "Kilde"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "State"
+msgstr "Tilstand"
+
+#: lib/envex_web/live/certificates_live.ex
+#: lib/envex_web/live/requests_live.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Status"
+msgstr "Status"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Stored as a PBKDF2 hash only. Set or change it with `just admin-password`; changing it signs every session out."
+msgstr "Lagres bare som PBKDF2-hash. Angi eller endre det med `just admin-password`; en endring logger ut alle økter."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "System"
+msgstr "System"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "System follows your operating system's light or dark setting."
+msgstr "System følger operativsystemets lyse eller mørke innstilling."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "TCP routes"
+msgstr "TCP-ruter"
+
+#: lib/envex_web/controllers/kit_controller.ex
+#, elixir-autogen, elixir-format
+msgid "That kit was already downloaded or has expired. Create it again."
+msgstr "Pakken er allerede lastet ned eller utløpt. Lag den på nytt."
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "That value isn't allowed."
+msgstr "Den verdien er ikke tillatt."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "The one console account."
+msgstr "Konsollens eneste konto."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "The path the app receives instead"
+msgstr "Stien appen får i stedet"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "The planner hasn't produced a generation yet"
+msgstr "Planleggeren har ikke laget noen generasjon ennå"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "The same data is listed in:"
+msgstr "De samme dataene står i:"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "The test request below comes from the console's own address, so the IP allow-list may answer it differently than it would answer you."
+msgstr "Testforespørselen nedenfor kommer fra konsollens egen adresse, så IP-tillatelseslisten kan svare den annerledes enn den ville svart deg."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "The test request below has no session, so expect the auth service's answer (usually a redirect to its login page, or 401)."
+msgstr "Testforespørselen nedenfor har ingen økt, så forvent svaret fra autentiseringstjenesten (vanligvis en omdirigering til påloggingssiden, eller 401)."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "The test request below isn't signed in, so expect a redirect to the console login."
+msgstr "Testforespørselen nedenfor er ikke logget inn, så forvent en omdirigering til konsollens pålogging."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "The test request below sends no credentials, so expect 401 here."
+msgstr "Testforespørselen nedenfor sender ingen påloggingsopplysninger, så forvent 401 her."
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "Then, on the new server:"
+msgstr "Deretter, på den nye serveren:"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "These containers asked for traffic but aren't getting any"
+msgstr "Disse containerne ba om trafikk, men får ingen"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "This server: envex runs here (ENVEX_SERVER)."
+msgstr "Denne serveren: envex kjører her (ENVEX_SERVER)."
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Time"
+msgstr "Tid"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Time (UTC)"
+msgstr "Tid (UTC)"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Token revoked"
+msgstr "Token trukket tilbake"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Token “%{name}” created"
+msgstr "Token «%{name}» opprettet"
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "Too many failed attempts. Try again in %{n} s."
+msgstr "For mange mislykkede forsøk. Prøv igjen om %{n} s."
+
+#: lib/envex/settings.ex
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Topology"
+msgstr "Topologi"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Topology view"
+msgstr "Topologivisning"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Traffic"
+msgstr "Trafikk"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Traffic (last minute)"
+msgstr "Trafikk (siste minutt)"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Type"
+msgstr "Type"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Upstream"
+msgstr "Oppstrøms"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Upstream clusters and their endpoints, as Docker, route files and each Envoy see them."
+msgstr "Oppstrømsklynger og endepunktene deres, slik Docker, rutefiler og hver Envoy ser dem."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Upstream path"
+msgstr "Oppstrøms sti"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Used by"
+msgstr "Brukt av"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Used by browsers that haven't chosen a view."
+msgstr "For nettlesere som ikke har valgt en visning."
+
+#: lib/envex_web/controllers/session_html.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "User name"
+msgstr "Brukernavn"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Value"
+msgstr "Verdi"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "View settings"
+msgstr "Visningsinnstillinger"
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Virtual host"
+msgstr "Virtuell vert"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "Waiting for Envoy"
+msgstr "Venter på Envoy"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Waiting for the next plan…"
+msgstr "Venter på neste plan…"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "Waiting for traffic"
+msgstr "Venter på trafikk"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "Warning:"
+msgstr "Advarsel:"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "Weight"
+msgstr "Vekt"
+
+#: lib/envex_web/live/timeline_live.ex
+#, elixir-autogen, elixir-format
+msgid "What changed, what was pushed, and what each Envoy said. Newest first."
+msgstr "Hva som endret seg, hva som ble sendt, og hva hver Envoy svarte. Nyeste først."
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Where routing snapshots are applied."
+msgstr "Hvor rutingøyeblikksbilder tas i bruk."
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Which route handles a request? Computed from the current plan, then confirmed through Envoy."
+msgstr "Hvilken rute håndterer en forespørsel? Beregnet fra gjeldende plan og deretter bekreftet via Envoy."
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "Wrong user name or password."
+msgstr "Feil brukernavn eller passord."
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "`edge.policies=a,b` applies `a` then `b`; a later one wins for the same option, headers add up."
+msgstr "`edge.policies=a,b` bruker `a` og så `b`; for samme alternativ vinner den siste, headere legges sammen."
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "active health check %{check}"
+msgstr "aktiv helsesjekk %{check}"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "all in sync"
+msgstr "alle synkronisert"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "all serving"
+msgstr "alle betjener"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "anyone on envex_edge"
+msgstr "alle på envex_edge"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/live/proxies_live.ex
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "applying"
+msgstr "tas i bruk"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "backend cert not checked"
+msgstr "backend-sertifikat kontrolleres ikke"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "cluster %{name}"
+msgstr "klynge %{name}"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "compared with #%{n}"
+msgstr "sammenlignet med #%{n}"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "config rejected"
+msgstr "konfigurasjon avvist"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "conflicting definitions"
+msgstr "motstridende definisjoner"
+
+#: lib/envex_web/live/servers_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "connected"
+msgstr "tilkoblet"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "created %{date}"
+msgstr "opprettet %{date}"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "currently"
+msgstr "nå"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "custom ACME CA"
+msgstr "egen ACME-CA"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "dark"
+msgstr "mørk"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "default · set `%{env}` to change"
+msgstr "standard · angi `%{env}` for å endre"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "differs"
+msgstr "avviker"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "down"
+msgstr "nede"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "draining"
+msgstr "tømmes"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "e.g. uptime-kuma, ci-deploy"
+msgstr "f.eks. uptime-kuma, ci-deploy"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "fingerprint %{fp}"
+msgstr "fingeravtrykk %{fp}"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "first generation kept"
+msgstr "første beholdte generasjon"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "generation %{n}"
+msgstr "generasjon %{n}"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "healthy"
+msgstr "frisk"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "in %{count} day"
+msgid_plural "in %{count} days"
+msgstr[0] "om %{count} dag"
+msgstr[1] "om %{count} dager"
+
+#: lib/envex_web/live/inspector_live.ex
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "in sync"
+msgstr "synkronisert"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "in use"
+msgstr "i bruk"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "intended"
+msgstr "tiltenkt"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "internal"
+msgstr "intern"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "invalid options"
+msgstr "ugyldige alternativer"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "issued %{date}"
+msgstr "utstedt %{date}"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "just now"
+msgstr "akkurat nå"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "last used"
+msgstr "sist brukt"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "light"
+msgstr "lys"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "median %{ms}"
+msgstr "median %{ms}"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "never used"
+msgstr "aldri brukt"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "no Envoy"
+msgstr "ingen Envoy"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "no certificate"
+msgstr "ikke noe sertifikat"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "no container"
+msgstr "ingen container"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "no endpoint"
+msgstr "ingen endepunkt"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "no report yet"
+msgstr "ingen rapport ennå"
+
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "no response"
+msgstr "ingen svar"
+
+#: lib/envex_web/live/policies_live.ex
+#: lib/envex_web/live/requests_live.ex
+#, elixir-autogen, elixir-format
+msgid "no route"
+msgstr "ingen rute"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "no traffic in the last minute"
+msgstr "ingen trafikk siste minutt"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "none (refused)"
+msgstr "ingen (avvises)"
+
+#: lib/envex_web/live/overview_live.ex
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "none connected"
+msgstr "ingen tilkoblet"
+
+#: lib/envex_web/live/policies_live.ex
+#, elixir-autogen, elixir-format
+msgid "not defined"
+msgstr "ikke definert"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "not in Envoy"
+msgstr "ikke i Envoy"
+
+#: lib/envex_web/live/services_live.ex
+#, elixir-autogen, elixir-format
+msgid "not in Envoy yet"
+msgstr "ikke i Envoy ennå"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "not set: console reachable only directly (SSH tunnel), never through Envoy"
+msgstr "ikke angitt: konsollen nås bare direkte (SSH-tunnel), aldri via Envoy"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "not subscribed"
+msgstr "ikke abonnert"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "nothing"
+msgstr "ingenting"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "only in Envoy"
+msgstr "bare i Envoy"
+
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "own options"
+msgstr "egne alternativer"
+
+#: lib/envex_web/components/console_components.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name}"
+msgstr "policy %{name}"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "priority %{n}"
+msgstr "prioritet %{n}"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "public"
+msgstr "offentlig"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "redirect"
+msgstr "omdirigering"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "rejected"
+msgstr "avvist"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "running"
+msgstr "kjører"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "sent"
+msgstr "sendt"
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "serial %{serial}"
+msgstr "serienummer %{serial}"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "set (hidden)"
+msgstr "angitt (skjult)"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "set by `%{env}`"
+msgstr "angitt av `%{env}`"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "starting"
+msgstr "starter"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "strip prefix"
+msgstr "fjern prefiks"
+
+#: lib/envex_web/live/servers_live.ex
+#, elixir-autogen, elixir-format
+msgid "this server"
+msgstr "denne serveren"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "timeout %{ms} ms"
+msgstr "tidsavbrudd %{ms} ms"
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "to %{host}, which uses envex sign-in"
+msgstr "til %{host}, som bruker envex-pålogging"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "true: the console is routed at console.<domain> over HTTPS (needs a password)."
+msgstr "true: konsollen rutes på console.<domain> over HTTPS (krever passord)."
+
+#: lib/envex_web/live/certificates_live.ex
+#, elixir-autogen, elixir-format
+msgid "under a minute"
+msgstr "under ett minutt"
+
+#: lib/envex_web/components/console_components.ex
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "unhealthy"
+msgstr "usunn"
+
+#: lib/envex_web/live/proxies_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "unreachable"
+msgstr "kan ikke nås"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "up %{uptime}"
+msgstr "oppe i %{uptime}"
+
+#: lib/envex_web/live/proxies_live.ex
+#, elixir-autogen, elixir-format
+msgid "xDS state of %{node}"
+msgstr "xDS-tilstand for %{node}"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "xDS sync"
+msgstr "xDS-synkronisering"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "xds_server bridge not running"
+msgstr "xds_server-broen kjører ikke"
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "xds_server control API"
+msgstr "xds_servers kontroll-API"
+
+#: lib/envex_web/live/inspector_live.ex
+#, elixir-autogen, elixir-format
+msgid "− intended (xds_server) · + running (Envoy config_dump) · proto defaults omitted"
+msgstr "− tiltenkt (xds_server) · + kjørende (Envoys config_dump) · proto-standardverdier utelatt"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} nodes."
+msgstr "%{count} noder."
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{from} → %{to}: %{rps} req/s, %{err}% 5xx"
+msgstr "%{from} → %{to}: %{rps} foresp./s, %{err} % 5xx"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{from} → %{to}: no traffic in the last 10 s"
+msgstr "%{from} → %{to}: ingen trafikk de siste 10 s"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Endpoint"
+msgstr "Endepunkt"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "No routes yet. Start a container with edge.enable=true."
+msgstr "Ingen ruter ennå. Start en container med edge.enable=true."
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "The interactive view failed to load; showing the classic view."
+msgstr "Den interaktive visningen kunne ikke lastes; viser den klassiske."
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Topology minimap"
+msgstr "Minikart over topologien"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "Topology: %{parts}."
+msgstr "Topologi: %{parts}."
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "no healthy endpoint"
+msgstr "ingen frisk endepunkt"
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "status: %{status}"
+msgstr "status: %{status}"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Declared in"
+msgstr "Deklarert i"
+
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Disable"
+msgstr "Deaktiver"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Disable route %{name}? Envoy stops serving it until you enable it again."
+msgstr "Deaktivere ruten %{name}? Envoy slutter å betjene den til du aktiverer den igjen."
+
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Enable"
+msgstr "Aktiver"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Held back"
+msgstr "Holdt tilbake"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Route %{name} is disabled. It is listed under Held back until you enable it."
+msgstr "Ruten %{name} er deaktivert. Den står under «Holdt tilbake» til du aktiverer den."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Route %{name} is enabled again."
+msgstr "Ruten %{name} er aktivert igjen."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Routes envex leaves out on purpose: switched off here, or managed in the Connector instead of their labels or route file."
+msgstr "Ruter som envex utelater med vilje: slått av her eller styrt i Kobleren i stedet for via etikettene eller rutefilen."
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Stop serving this route; its labels, route file or blocks stay as they are"
+msgstr "Slutt å betjene denne ruten; etikettene, rutefilen eller blokkene forblir som de er"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Why"
+msgstr "Årsak"
+
+#: lib/envex_web/live/routes_live.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "disabled"
+msgstr "deaktivert"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "managed in the Connector"
+msgstr "styrt i Kobleren"
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "remove its blocks there to hand it back"
+msgstr "fjern blokkene dens der for å gi den tilbake"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "%{action} %{name}? Requests to it fail meanwhile."
+msgstr "%{action} %{name}? Forespørsler til den feiler i mellomtiden."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "%{action}: %{name} — done."
+msgstr "%{action}: %{name} — ferdig."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} (all replicas)"
+msgstr "%{name} (alle replikaer)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} (not running)"
+msgstr "%{name} (kjører ikke)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "+%{n} more"
+msgstr "+%{n} til"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "/ to one app, /api to another (path stripped)"
+msgstr "/ til én app, /api til en annen (stien fjernes)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "/api/x reaches the app as /x"
+msgstr "/api/x når appen som /x"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "301 permanent"
+msgstr "301 permanent"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "302 temporary"
+msgstr "302 midlertidig"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "307 temporary (keeps the method)"
+msgstr "307 midlertidig (beholder metoden)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "308 permanent (keeps the method)"
+msgstr "308 permanent (beholder metoden)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A .wasm file in deploy/wasm on this server."
+msgstr "En .wasm-fil i deploy/wasm på denne serveren."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A Docker container on this host"
+msgstr "En Docker-container på denne verten"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A URL like https://example.com (the visitor's path and query are kept) or https://example.com/new-page (the path is replaced)."
+msgstr "En URL som https://example.com (besøkendes sti og query beholdes) eller https://example.com/new-page (stien erstattes)."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A certificate is requested after Apply, once DNS points here."
+msgstr "Et sertifikat bestilles etter Bruk, så snart DNS peker hit."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A host name pointed at this server"
+msgstr "Et vertsnavn som peker på denne serveren"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A path on a domain (/api, /app…)"
+msgstr "En sti på et domene (/api, /app…)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A service with a health check over two containers"
+msgstr "En tjeneste med helsesjekk over to containere"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A site on its own domain, with HTTPS"
+msgstr "Et nettsted på eget domene, med HTTPS"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A test request didn't come back here: %{detail}. Check firewalls and anything in front (CDN, another proxy)."
+msgstr "En testforespørsel kom ikke tilbake hit: %{detail}. Sjekk brannmurer og alt som står foran (CDN, en annen proxy)."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "About %{label}"
+msgstr "Om %{label}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Add"
+msgstr "Legg til"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Addresses or networks that may connect (10.0.0.0/8, 203.0.113.7/32), comma-separated. Required on a published port."
+msgstr "Adresser eller nettverk som kan koble til (10.0.0.0/8, 203.0.113.7/32), kommaseparert. Påkrevd på en publisert port."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Another server, a URL, the host itself"
+msgstr "En annen server, en URL, verten selv"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Apply"
+msgstr "Bruk"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Apply to Envoy?"
+msgstr "Bruke i Envoy?"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Apply…"
+msgstr "Bruk…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Arrange blocks in columns"
+msgstr "Ordne blokkene i kolonner"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Auth service URL"
+msgstr "URL til autentiseringstjenesten"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Automatic certificates are off on this server (ENVEX_ACME_DIRECTORY)."
+msgstr "Automatiske sertifikater er slått av på denne serveren (ENVEX_ACME_DIRECTORY)."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Basic auth"
+msgstr "Basic auth"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Basic auth (user names and password hashes)"
+msgstr "Basic auth (brukernavn og passord-hasher)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Basic auth, Authelia & co, envex sign-in"
+msgstr "Basic auth, Authelia og lignende, envex-pålogging"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Block id:"
+msgstr "Blokk-ID:"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Blocks"
+msgstr "Blokker"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Blocks and containers"
+msgstr "Blokker og containere"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "By default an error in this middleware answers 503 (fail-closed), so a broken check never lets anything through. Turn this on only for optional middleware (logging, extra headers)."
+msgstr "Som standard svarer en feil i denne middlewaren med 503 (fail-closed), så en ødelagt sjekk aldri slipper noe gjennom. Slå bare på dette for valgfri middleware (logging, ekstra headere)."
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Canvas"
+msgstr "Lerret"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Certificate ready."
+msgstr "Sertifikatet er klart."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Certificate valid; renewing soon."
+msgstr "Sertifikatet er gyldig; fornyes snart."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Check again"
+msgstr "Sjekk igjen"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Checking…"
+msgstr "Sjekker…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Checks"
+msgstr "Sjekker"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Close"
+msgstr "Lukk"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Comma-separated names"
+msgstr "Kommaseparerte navn"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Config"
+msgstr "Konfigurasjon"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Connect"
+msgstr "Koble til"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Connect it now"
+msgstr "Koble den til nå"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Container or compose service"
+msgstr "Container eller compose-tjeneste"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Containers"
+msgstr "Containere"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Containers on this host"
+msgstr "Containere på denne verten"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Couldn't get a certificate: %{detail}. envex retries automatically."
+msgstr "Kunne ikke hente et sertifikat: %{detail}. envex prøver igjen automatisk."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "DNS"
+msgstr "DNS"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Define on_request(handle) and/or on_response(handle) with Envoy's Lua API: handle:headers():get/add/replace/remove, handle:respond({[':status'] = '403'}, 'body') (then return true to stop), handle:httpCall(...), handle:logInfo(...). Each middleware runs in its own scope; syntax is checked before anything reaches Envoy."
+msgstr "Definer on_request(handle) og/eller on_response(handle) med Envoys Lua-API: handle:headers():get/add/replace/remove, handle:respond({[':status'] = '403'}, 'body') (returner deretter true for å stoppe), handle:httpCall(...), handle:logInfo(...). Hver middleware kjører i sitt eget scope; syntaksen sjekkes før noe når Envoy."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Defined by labels or route files, e.g. baseline"
+msgstr "Definert av etiketter eller rutefiler, f.eks. baseline"
+
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Delete"
+msgstr "Slett"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Domain"
+msgstr "Domene"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Domain + paths"
+msgstr "Domene + stier"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Domain checks"
+msgstr "Domenesjekker"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Domain names"
+msgstr "Domenenavn"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Domain → container"
+msgstr "Domene → container"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Don't check its certificate"
+msgstr "Ikke sjekk sertifikatet"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Download as a route file (YAML)"
+msgstr "Last ned som rutefil (YAML)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Drag them in from the left (or click them), then connect the Domain's right dot to the container. Add a Path, a Policy or Sign-in in between when you need them."
+msgstr "Dra dem inn fra venstre (eller klikk på dem), og koble så Domenets høyre punkt til containeren. Legg til en Sti, en Retningslinje eller en Pålogging imellom når du trenger det."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Draw every route from labels and files as blocks; once applied, the Connector manages them"
+msgstr "Tegn alle ruter fra etiketter og filer som blokker; når de er tatt i bruk, styrer Kobleren dem"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Draw this route as blocks; once applied, the Connector manages it and its labels or file entry are ignored"
+msgstr "Tegn denne ruten som blokker; når den er tatt i bruk, styrer Kobleren den, og etikettene eller filoppføringen ignoreres"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy can't reach this container yet: connect it to the edge network"
+msgstr "Envoy når ikke denne containeren ennå: koble den til edge-nettverket"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy can't reach this container: it isn't on the %{network} network."
+msgstr "Envoy når ikke denne containeren: den er ikke på nettverket %{network}."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy listens on this port. Other containers reach it as envoy:<port> on envex_edge; from outside only if it is one of this server's published ports (ENVEX_TCP_PORTS): %{ports}."
+msgstr "Envoy lytter på denne porten. Andre containere når den som envoy:<port> på envex_edge; utenfra bare hvis den er en av serverens publiserte porter (ENVEX_TCP_PORTS): %{ports}."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy stops sending traffic to failing replicas"
+msgstr "Envoy slutter å sende trafikk til replikaer som feiler"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Export"
+msgstr "Eksporter"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Exposed: %{ports}"
+msgstr "Eksponert: %{ports}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "External"
+msgstr "Ekstern"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Forward a port to a database or other TCP service (on this host or another server)"
+msgstr "Videresend en port til en database eller annen TCP-tjeneste (på denne verten eller en annen server)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Forward auth"
+msgstr "Forward auth"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Forward auth (Authelia, Authentik, oauth2-proxy)"
+msgstr "Forward auth (Authelia, Authentik, oauth2-proxy)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Get a certificate automatically"
+msgstr "Hent et sertifikat automatisk"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Getting a certificate…"
+msgstr "Henter et sertifikat…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTP/2 without TLS (h2c)"
+msgstr "HTTP/2 uten TLS (h2c)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS"
+msgstr "HTTPS"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS is off for this domain."
+msgstr "HTTPS er slått av for dette domenet."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS to app"
+msgstr "HTTPS til appen"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "HTTPS to the app"
+msgstr "HTTPS til appen"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Headers passed to the app"
+msgstr "Headere som sendes til appen"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Health check path"
+msgstr "Sti for helsesjekk"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Held back until fixed (the rest applies):"
+msgstr "Holdt tilbake til det er rettet (resten tas i bruk):"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Import"
+msgstr "Importer"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Import all into the Connector"
+msgstr "Importer alt til Kobleren"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Import failed."
+msgstr "Importen mislyktes."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Internal: reachable from containers on envex_edge as envoy:%{port}."
+msgstr "Intern: kan nås fra containere på envex_edge som envoy:%{port}."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "JSON given to the plugin, e.g. {\"header\": \"x-a\", \"value\": \"1\"}. If Envoy can't start the plugin with it, envex holds back the routes using it (see Timeline) until you change it."
+msgstr "JSON som gis til programtillegget, f.eks. {\"header\": \"x-a\", \"value\": \"1\"}. Hvis Envoy ikke kan starte programtillegget med det, holder envex tilbake rutene som bruker det (se Tidslinje) til du endrer det."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Kind"
+msgstr "Type"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Leave empty to pass the visitor's"
+msgstr "La stå tomt for å sende videre den besøkendes"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Let requests through if it fails"
+msgstr "Slipp gjennom forespørsler hvis den feiler"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Live: version %{n}"
+msgstr "Live: versjon %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Load-balanced"
+msgstr "Lastbalansert"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Logs"
+msgstr "Logger"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Looking…"
+msgstr "Leter…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Lua"
+msgstr "Lua"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Lua runs a short script; Wasm runs a compiled proxy-wasm plugin from deploy/wasm (Rust, Go, C++...). Lua middleware runs first, then Wasm, in the order of the blocks."
+msgstr "Lua kjører et kort skript; Wasm kjører et kompilert proxy-wasm-programtillegg fra deploy/wasm (Rust, Go, C++...). Lua-middleware kjører først, så Wasm, i blokkenes rekkefølge."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Lua script"
+msgstr "Lua-skript"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Make a hash with %{command}; never a plain password."
+msgstr "Lag en hash med %{command}; aldri et passord i klartekst."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Match"
+msgstr "Treff"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Middleware"
+msgstr "Middleware"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Module"
+msgstr "Modul"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Name in its certificate"
+msgstr "Navn i sertifikatet"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Named policies"
+msgstr "Navngitte retningslinjer"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "No DNS record yet. Add an A record: %{host} → %{here}."
+msgstr "Ingen DNS-post ennå. Legg til en A-post: %{host} → %{here}."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "No container matches."
+msgstr "Ingen container samsvarer."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "No output."
+msgstr "Ingen utdata."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "No running containers match."
+msgstr "Ingen kjørende container samsvarer."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Not carried over: %{options}"
+msgstr "Ikke overført: %{options}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Not on envex_edge yet"
+msgstr "Ikke på envex_edge ennå"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing applied yet"
+msgstr "Ingenting tatt i bruk ennå"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing applied yet."
+msgstr "Ingenting tatt i bruk ennå."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Nothing selected"
+msgstr "Ingenting valgt"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "One per line. Point their DNS at this server first."
+msgstr "Én per linje. Pek først DNS-en deres til denne serveren."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Only for self-signed certificates"
+msgstr "Bare for selvsignerte sertifikater"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Only you get in (envex sign-in)"
+msgstr "Bare du kommer inn (envex-pålogging)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Permanent redirects are remembered by browsers and search engines; temporary ones aren't. 307/308 keep the request method (a POST stays a POST)."
+msgstr "Permanente omdirigeringer huskes av nettlesere og søkemotorer; midlertidige gjør ikke det. 307/308 beholder forespørselens metode (en POST forblir en POST)."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Points at %{addresses}, not this server (%{here}). Change the A record."
+msgstr "Peker på %{addresses}, ikke på denne serveren (%{here}). Endre A-posten."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Points at this server (%{addresses})."
+msgstr "Peker på denne serveren (%{addresses})."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Policy"
+msgstr "Retningslinje"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Protected app"
+msgstr "Beskyttet app"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Protocol to the app"
+msgstr "Protokoll til appen"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Protocol, health check, HTTPS to the app"
+msgstr "Protokoll, helsesjekk, HTTPS til appen"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Public port: add allowed clients, or the route stays off."
+msgstr "Offentlig port: legg til tillatte klienter, ellers forblir ruten av."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Public: published on this server, limited to the allowed clients."
+msgstr "Offentlig: publisert på denne serveren, begrenset til de tillatte klientene."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Query parameters to remove"
+msgstr "Query-parametere som skal fjernes"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Query parameters to set"
+msgstr "Query-parametere som skal settes"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Rate limit, IP allow-list, CORS, headers…"
+msgstr "Hastighetsgrense, IP-tillatelsesliste, CORS, headere…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Realm"
+msgstr "Realm"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Redirect"
+msgstr "Omdirigering"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Redirect HTTP to HTTPS"
+msgstr "Omdiriger HTTP til HTTPS"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Redo"
+msgstr "Gjør om"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Redo (Ctrl+Shift+Z)"
+msgstr "Gjør om (Ctrl+Shift+Z)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Refresh"
+msgstr "Oppdater"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Remove"
+msgstr "Fjern"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Request headers to remove"
+msgstr "Request-headere som skal fjernes"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Request headers to set"
+msgstr "Request-headere som skal settes"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Requests to it arrive at this Envoy."
+msgstr "Forespørsler til den kommer frem til denne Envoy."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Resolves to %{addresses}; this server's address is unknown (set ENVEX_PUBLIC_IPS to compare)."
+msgstr "Slås opp til %{addresses}; serverens adresse er ukjent (sett ENVEX_PUBLIC_IPS for å sammenligne)."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Response headers to remove"
+msgstr "Response-headere som skal fjernes"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Response headers to set"
+msgstr "Response-headere som skal settes"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Restart"
+msgstr "Start på nytt"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Rewrite to"
+msgstr "Skriv om til"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Route %{name} drawn into the draft. Apply to let the Connector manage it."
+msgstr "Ruten %{name} er tegnet i utkastet. Ta i bruk for å la Kobleren styre den."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Routes drawn into the draft: %{n}. Apply to let the Connector manage them."
+msgstr "Ruter tegnet i utkastet: %{n}. Ta i bruk for å la Kobleren styre dem."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Search blocks and containers"
+msgstr "Søk i blokker og containere"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Search blocks, containers"
+msgstr "Søk blokker, containere"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Select a block to change its settings. Select a connection and press Delete to remove it."
+msgstr "Velg en blokk for å endre innstillingene. Velg en kobling og trykk Delete for å fjerne den."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Selected block"
+msgstr "Valgt blokk"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Send visitors to"
+msgstr "Send besøkende til"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Send visitors to another address (www → main domain, moved pages)"
+msgstr "Send besøkende til en annen adresse (www → hoveddomene, flyttede sider)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Set or remove headers and query parameters, with values like {client_ip} or {query:db}"
+msgstr "Sett eller fjern headere og query-parametere, med verdier som {client_ip} eller {query:db}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Sign-in"
+msgstr "Pålogging"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Start"
+msgstr "Start"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Start with a Domain and a container"
+msgstr "Begynn med et Domene og en container"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Start, stop and restart need Docker changes enabled (ENVEX_DOCKER_WRITE_HOST)."
+msgstr "Start, stopp og omstart krever at Docker-endringer er slått på (ENVEX_DOCKER_WRITE_HOST)."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Stop"
+msgstr "Stopp"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Strip the path"
+msgstr "Fjern stien"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "TCP port"
+msgstr "TCP-port"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Templates"
+msgstr "Maler"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Tested once DNS points here."
+msgstr "Testes så snart DNS peker hit."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The draft changed while this page was disconnected; showing the latest."
+msgstr "Utkastet endret seg mens siden var frakoblet; det nyeste vises."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The draft was changed in another window; showing that version."
+msgstr "Utkastet ble endret i et annet vindu; den versjonen vises."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The editor failed to load. Reload the page; if it persists, check the browser console."
+msgstr "Redigeringsprogrammet kunne ikke lastes. Last inn siden på nytt; hvis det vedvarer, sjekk nettleserkonsollen."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The path the app receives instead of the matched one: with /anower → /route123, /anower/x reaches the app as /route123/x. Leave empty to keep the path."
+msgstr "Stien appen får i stedet for den som traff: med /anower → /route123 når /anower/x appen som /route123/x. La stå tomt for å beholde stien."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The path the app receives instead. Leave empty to keep it."
+msgstr "Stien appen får i stedet. La stå tomt for å beholde den."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "The port the app listens on"
+msgstr "Porten appen lytter på"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Tidy up"
+msgstr "Rydd opp"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Timeout"
+msgstr "Tidsavbrudd"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Transform"
+msgstr "Transformering"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Undo"
+msgstr "Angre"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Undo (Ctrl+Z)"
+msgstr "Angre (Ctrl+Z)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Updated from another window."
+msgstr "Oppdatert fra et annet vindu."
+
+#: lib/envex/settings.ex
+#: lib/envex_web/island_strings.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Users"
+msgstr "Brukere"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Values may use variables: {client_ip} (the visitor's address), {host}, {path} (with the query), {method}, {header:x-name} (a request header), {query:name} (a query parameter). Anything else is literal text."
+msgstr "Verdier kan bruke variabler: {client_ip} (den besøkendes adresse), {host}, {path} (med query), {method}, {header:x-name} (en request-header), {query:name} (en query-parameter). Alt annet er bokstavelig tekst."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Version %{n} loaded into the draft; Apply to make it live."
+msgstr "Versjon %{n} lastet inn i utkastet; ta i bruk for å gjøre den live."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Versions"
+msgstr "Versjoner"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Waiting for its turn at the certificate authority."
+msgstr "Venter på tur hos sertifikatutstederen."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Wasm plugin"
+msgstr "Wasm-programtillegg"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Which servers serve this; empty = all of them. Comma-separated. Connected now: %{servers}."
+msgstr "Hvilke servere betjener dette; tomt = alle. Kommaseparert. Tilkoblet nå: %{servers}."
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Working"
+msgstr "Arbeider"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Your own code on each request and response: Lua, or a Wasm plugin from deploy/wasm (change headers, answer early, call another service)"
+msgstr "Din egen kode på hver forespørsel og hvert svar: Lua eller et Wasm-programtillegg fra deploy/wasm (endre headere, svare tidlig, kalle en annen tjeneste)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "all servers"
+msgstr "alle servere"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "allowed: %{n}"
+msgstr "tillatt: %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "also routed by its own labels"
+msgstr "rutes også av sine egne etiketter"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "bcrypt/argon2id hash"
+msgstr "bcrypt/argon2id-hash"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "choose a container"
+msgstr "velg en container"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "choose a kind"
+msgstr "velg en type"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "choose a module"
+msgstr "velg en modul"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "choose…"
+msgstr "velg…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "draft = live"
+msgstr "utkast = live"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "draft has changes"
+msgstr "utkastet har endringer"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "draft saved"
+msgstr "utkast lagret"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "e.g. 30s (default 15s)"
+msgstr "f.eks. 30s (standard 15s)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "enter a port"
+msgstr "angi en port"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "enter an address"
+msgstr "angi en adresse"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "enter where to send visitors"
+msgstr "angi hvor besøkende skal sendes"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "envex sign-in"
+msgstr "envex-pålogging"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "envex sign-in (your console account)"
+msgstr "envex-pålogging (din konsollkonto)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "fail open"
+msgstr "slipp gjennom ved feil"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "file %{name}"
+msgstr "fil %{name}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "header"
+msgstr "header"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "health %{path}"
+msgstr "helse %{path}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "host:port, https://host, or host.docker.internal:port for a service on this server"
+msgstr "host:port, https://host eller host.docker.internal:port for en tjeneste på denne serveren"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "image %{image}"
+msgstr "image %{image}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "is exactly"
+msgstr "er nøyaktig"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "labels"
+msgstr "etiketter"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "last 200 lines · stderr marked on the left"
+msgstr "siste 200 linjer · stderr merket til venstre"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "lines: %{n}"
+msgstr "linjer: %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "no answer"
+msgstr "intet svar"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "no domain yet"
+msgstr "intet domene ennå"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "no exposed port"
+msgstr "ingen eksponert port"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "no options yet"
+msgstr "ingen alternativer ennå"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "none"
+msgstr "ingen"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "none set"
+msgstr "ikke satt"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "not on envex_edge"
+msgstr "ikke på envex_edge"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "not on envex_edge yet (Connect it from its block)"
+msgstr "ikke på envex_edge ennå (koble den til fra blokken)"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "not running"
+msgstr "kjører ikke"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "nothing changed yet"
+msgstr "ingenting endret ennå"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "off edge"
+msgstr "utenfor edge"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "on envex_edge"
+msgstr "på envex_edge"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "option"
+msgstr "alternativ"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "parameter"
+msgstr "parameter"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "port %{port}"
+msgstr "port %{port}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "ports %{ports}"
+msgstr "porter %{ports}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "query %{n}"
+msgstr "query %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "regular expression"
+msgstr "regulært uttrykk"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "request %{n}"
+msgstr "request %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "response %{n}"
+msgstr "response %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "routes: %{n}"
+msgstr "ruter: %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "running: %{n}"
+msgstr "kjører: %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "saving…"
+msgstr "lagrer…"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "see Certificates"
+msgstr "se Sertifikater"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "standalone"
+msgstr "frittstående"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "starts with"
+msgstr "begynner med"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "strip"
+msgstr "fjern sti"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "unhealthy: %{n}"
+msgstr "usunne: %{n}"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "user"
+msgstr "bruker"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "value"
+msgstr "verdi"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "values"
+msgstr "verdier"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "www → main domain"
+msgstr "www → hoveddomene"
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "www.example.com redirects to example.com, which serves the app"
+msgstr "www.example.com omdirigerer til example.com, som serverer appen"
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Add user"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Change password"
+msgstr ""
+
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Changes routing: the Connector, disabling routes, Docker actions."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Current password"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Delete “%{name}”? They are signed out at once."
+msgstr ""
+
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Everything, including users, API tokens and servers."
+msgstr ""
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Forgot your password? An admin can set a new one in Settings → Users. For the built-in admin, run `just admin-password` on the server; it also signs out its sessions."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "New password"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "New password for %{name}"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "No users yet: only the built-in admin can sign in."
+msgstr ""
+
+#: lib/envex_web/auth.ex
+#, elixir-autogen, elixir-format
+msgid "Only admins can do that."
+msgstr ""
+
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Operator"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Password changed. Sign in with the new one."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Password set; that user's sessions ended"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "People who can sign in to the console. Changing someone's password, role or status signs them out everywhere."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Role"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Role changed"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Role of %{name}"
+msgstr ""
+
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Sees everything, changes nothing."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Set"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Set password"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "The built-in admin, from the server's environment. Change its password with `just admin-password` on the server."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "The current password is wrong."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "This signs you out everywhere, here too."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "User deleted"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "User disabled"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "User enabled"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "User “%{name}” created"
+msgstr ""
+
+#: lib/envex_web/roles.ex
+#, elixir-autogen, elixir-format
+msgid "Viewer"
+msgstr ""
+
+#: lib/envex/settings.ex
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Your account"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "built-in, from the server's environment"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "never signed in"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "signed in"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "View only: your role can't change routing"
+msgstr ""
+
+#: lib/envex_web/auth.ex
+#, elixir-autogen, elixir-format
+msgid "Your role can only view. Operators and admins can change this."
+msgstr ""
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} isn't in a group that may use envex. Ask an admin to add you to one."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "People sign in with your identity provider (OpenID Connect) and get the highest role of their groups; anyone in none of these groups is refused. Set in the server's environment (ENVEX_OIDC_*). These sessions last 12 hours."
+msgstr ""
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "Sign in with %{name}"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Single sign-on"
+msgstr ""
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "Single sign-on is not set up."
+msgstr ""
+
+#: lib/envex_web/controllers/session_controller.ex
+#, elixir-autogen, elixir-format
+msgid "The sign-in expired or came from elsewhere. Try again."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "off"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "on"
+msgstr ""
+
+#: lib/envex_web/controllers/session_html.ex
+#, elixir-autogen, elixir-format
+msgid "or with a password"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Comma-separated user names"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Comma-separated, as your identity provider names them. Empty: anyone signed in"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Only these groups"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Or these users"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Visitors sign in with the envex console account; the app receives Remote-User, and Remote-Groups for single sign-on users."
+msgstr ""
+
+#: lib/envex_web/live/overview_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} Kubernetes pod"
+msgid_plural "%{count} Kubernetes pods"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{routed} of %{ingresses} Ingresses use the class %{class}; %{pods} pods receive traffic."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "(in the cluster: the pod's service account)"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "(not written)"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Certificates from TLS Secrets"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Connection"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Default class"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Docker provider"
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes Ingress %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Ingress class"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Ingress status address"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Ingresses with this ingressClassName are routed; edge.* annotations are their options."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Kubeconfig"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Kubernetes"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Kubernetes %{name}"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Kubernetes provider"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Path of a kubeconfig when envex runs outside the cluster (token or client certificate)."
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Show routes from labels, files and Kubernetes (%{n})"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "What envex currently sees in the cluster. Routes from Ingresses show their Ingress on the Routes page; the Connector shows them read-only."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "Written into each Ingress's status, so kubectl get ingress shows it."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "connecting"
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "false: no Docker discovery at all (envex in a Kubernetes cluster)."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "true: also route Ingresses that name no class."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "true: route Ingresses of envex's class to their pods. Read-only, except the two options below that say otherwise."
+msgstr ""
+
+#: lib/envex/settings.ex
+#, elixir-autogen, elixir-format
+msgid "true: serve the certificates in the Secrets Ingresses name (reads Secrets); otherwise their tls hosts get ACME certificates."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Requests must also match this"
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{method} is only predicted: the tester doesn't send requests that could change an app."
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "At most 20 headers."
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Extra request headers, one “Name: value” per line, for routes that match on headers. Query parameters go in the path."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes HTTPRoute %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes Service %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Headers"
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Headers: one “Name: value” per line."
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Method"
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Send %{method} through Envoy"
+msgstr ""
+
+#: lib/envex_web/live/tester_live.ex
+#, elixir-autogen, elixir-format
+msgid "Unknown method."
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Gateway API: not installed in the cluster, or envex may not read it. envex looks again every 30 seconds."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes GRPCRoute %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "%{gateways} Gateways use envex; %{httproutes} HTTPRoutes, %{grpcroutes} GRPCRoutes and %{tcproutes} TCPRoutes attach to them."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes TCPRoute %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Gateway API: HTTPRoutes, GRPCRoutes and TCPRoutes attached to Gateways whose GatewayClass names the controller %{controller}. envex writes their status (kubectl describe httproute shows why one isn't served)."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "anyone in the cluster"
+msgstr ""
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Collapse the menu"
+msgstr ""
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Expand the menu"
+msgstr ""
+
+#: lib/envex_web/components/layouts.ex
+#, elixir-autogen, elixir-format
+msgid "Main menu"
+msgstr ""

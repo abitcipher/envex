@@ -1,0 +1,32 @@
+# Local HTTPS testing against Pebble, Let's Encrypt's test CA. It performs
+# real HTTP-01 validation through Envoy, without touching Let's Encrypt.
+#   just pebble-up      # stack + Pebble, ACME pointed at Pebble
+#   just e2e-tls        # issue a certificate and test HTTPS end to end
+# Overlays deploy/compose.yaml; never used in production.
+services:
+  pebble:
+    image: ghcr.io/letsencrypt/pebble:latest
+    command: ["-config", "/etc/pebble/config.json"]
+    environment:
+      PEBBLE_VA_NOSLEEP: "1"     # validate at once instead of a random delay
+      PEBBLE_WFE_NONCEREJECT: "0" # no random badNonce (keeps tests deterministic)
+    volumes:
+      - ./pebble/pebble-config.json:/etc/pebble/config.json:ro
+    networks: [envex_mesh]
+
+  # Pebble resolves the test host through Docker's DNS: the alias points it
+  # at Envoy, so validation goes through the real HTTP listener.
+  envoy:
+    networks:
+      envex_edge: {}
+      envex_mesh:
+        aliases: [tls.envex.test, console.envex.test]
+
+  control_plane:
+    environment:
+      ENVEX_ACME_DIRECTORY: https://pebble:14000/dir
+      ENVEX_ACME_CA_CERTFILE: /etc/envex/pebble-ca.pem
+    volumes:
+      # Extracted from the Pebble image by `just pebble-up`.
+      - ./pebble/pebble.minica.pem:/etc/envex/pebble-ca.pem:ro
+    depends_on: [pebble]

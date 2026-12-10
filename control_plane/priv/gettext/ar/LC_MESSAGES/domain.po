@@ -1,0 +1,1377 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} diagnostic error"
+msgid_plural "%{count} diagnostic errors"
+msgstr[0] "لا أخطاء تشخيص (%{count})"
+msgstr[1] "خطأ تشخيص واحد (%{count})"
+msgstr[2] "خطآن تشخيصيان (%{count})"
+msgstr[3] "%{count} أخطاء تشخيص"
+msgstr[4] "%{count} خطأ تشخيص"
+msgstr[5] "%{count} خطأ تشخيص"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} resource"
+msgid_plural "%{count} resources"
+msgstr[0] "لا موارد (%{count})"
+msgstr[1] "مورد واحد (%{count})"
+msgstr[2] "موردان (%{count})"
+msgstr[3] "%{count} موارد"
+msgstr[4] "%{count} موردًا"
+msgstr[5] "%{count} مورد"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} retry"
+msgid_plural "%{count} retries"
+msgstr[0] "لا إعادات محاولة (%{count})"
+msgstr[1] "إعادة محاولة واحدة (%{count})"
+msgstr[2] "إعادتا محاولة (%{count})"
+msgstr[3] "%{count} إعادات محاولة"
+msgstr[4] "%{count} إعادة محاولة"
+msgstr[5] "%{count} إعادة محاولة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} routing problem"
+msgid_plural "%{count} routing problems"
+msgstr[0] "لا مشكلات توجيه (%{count})"
+msgstr[1] "مشكلة توجيه واحدة (%{count})"
+msgstr[2] "مشكلتا توجيه (%{count})"
+msgstr[3] "%{count} مشكلات توجيه"
+msgstr[4] "%{count} مشكلة توجيه"
+msgstr[5] "%{count} مشكلة توجيه"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{envoy_version} from %{address}"
+msgstr "%{envoy_version} من %{address}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{first} (and %{count} more)"
+msgid_plural "%{first} (and %{count} more)"
+msgstr[0] "%{first} (و%{count} أخرى)"
+msgstr[1] "%{first} (و%{count} أخرى)"
+msgstr[2] "%{first} (و%{count} أخريان)"
+msgstr[3] "%{first} (و%{count} أخرى)"
+msgstr[4] "%{first} (و%{count} أخرى)"
+msgstr[5] "%{first} (و%{count} أخرى)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{from} can't connect to %{to}"
+msgstr "لا يمكن وصل %{from} بـ %{to}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} %{kind} %{value} is also claimed by %{winner}, which wins (priority/age)"
+msgstr "%{host} %{kind} %{value} يطالب به أيضًا %{winner}، وهو الفائز (الأولوية/العمر)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} has no DNS record yet; point an A record at %{addresses}"
+msgstr "لا يوجد لـ %{host} سجل DNS بعد؛ وجّه سجل A إلى %{addresses}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} is not a valid host"
+msgstr "%{host} ليس مضيفًا صالحًا"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} points at %{addresses}, not this server (%{public})"
+msgstr "%{host} يشير إلى %{addresses}، لا إلى هذا الخادم (%{public})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host}: no certificate yet; HTTPS (and the redirect to it) starts once it is issued"
+msgstr "%{host}: لا شهادة بعد؛ يبدأ HTTPS (وإعادة التوجيه إليه) فور إصدارها"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host}: no certificate, and ACME is off (set ENVEX_ACME_DIRECTORY); served over HTTP only"
+msgstr "%{host}: لا شهادة، وACME معطّل (اضبط ENVEX_ACME_DIRECTORY)؛ يُقدَّم عبر HTTP فقط"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host}: wildcard certificates need DNS validation, which envex doesn't do; this host is served over HTTP only"
+msgstr "%{host}: شهادات wildcard تحتاج إلى تحقق عبر DNS، وهو ما لا يفعله envex؛ يُقدَّم هذا المضيف عبر HTTP فقط"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{item} is not an IP address or CIDR network"
+msgstr "%{item} ليس عنوان IP ولا شبكة CIDR"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key} must be a port (1-65535)"
+msgstr "يجب أن يكون %{key} منفذًا (1-65535)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key} must be true or false"
+msgstr "يجب أن يكون %{key} إما true أو false"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: expected text, a number, true/false or a list of them"
+msgstr "%{key}: المتوقع نص أو رقم أو true/false أو قائمة منها"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: not a middleware option (use lua, or wasm with config; fail_open)"
+msgstr "%{key}: ليس خيارًا للوسيط (استخدم lua، أو wasm مع config؛ fail_open)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: not a tcp option (use %{allowed})"
+msgstr "%{key}: ليس خيارًا لـ tcp (استخدم %{allowed})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: not used in files (backends: or container: say where requests go)"
+msgstr "%{key}: غير مستخدم في الملفات (backends: أو container: تحدد وجهة الطلبات)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{label} is required"
+msgstr "%{label} مطلوب"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{method} is not one of %{methods}"
+msgstr "%{method} ليست من %{methods}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{ms} ms"
+msgstr "%{ms} مللي ثانية"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is managed by Envoy and can't be changed here"
+msgstr "%{name} يديره Envoy ولا يمكن تغييره هنا"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a header name"
+msgstr "%{name} ليس اسم ترويسة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a policy name"
+msgstr "%{name} ليس اسم سياسة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a query parameter name"
+msgstr "%{name} ليس اسم معامل استعلام"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a server name (lowercase letters, digits and -)"
+msgstr "%{name} ليس اسم خادم (حروف صغيرة وأرقام و-)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} REJECTED %{type}"
+msgstr "%{node} رفض %{type}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} accepted %{type}"
+msgstr "%{node} قبِل %{type}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} connected"
+msgstr "%{node} متصل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} disconnected"
+msgstr "%{node} انقطع اتصاله"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{origin} is not an origin like https://app.example.com (or use *)"
+msgstr "%{origin} ليس أصلًا مثل https://app.example.com (أو استخدم *)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{prefix}enable=true but no %{prefix}host, %{prefix}routes.<name>.host or %{prefix}tcp.<name>.port"
+msgstr "%{prefix}enable=true لكن لا يوجد %{prefix}host أو %{prefix}routes.<name>.host أو %{prefix}tcp.<name>.port"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{problems}; route held back so it is never served without it"
+msgstr "%{problems}؛ المسار محجوز حتى لا يُقدَّم أبدًا بدون ذلك"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{rate}, burst %{burst}"
+msgstr "%{rate}، دفعة %{burst}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "All Envoys in sync"
+msgstr "جميع Envoy متزامنة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Basic auth"
+msgstr "Basic auth"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "CORS %{origins}"
+msgstr "CORS %{origins}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Compression"
+msgstr "الضغط"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Could not restart %{name}"
+msgstr "تعذّرت إعادة تشغيل %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Could not start %{name}"
+msgstr "تعذّر تشغيل %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Could not stop %{name}"
+msgstr "تعذّر إيقاف %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Docker changes are not enabled (ENVEX_DOCKER_WRITE_HOST)"
+msgstr "تغييرات Docker غير مفعّلة (ENVEX_DOCKER_WRITE_HOST)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy is applying a config"
+msgstr "Envoy يطبّق إعدادًا"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy rejected a config"
+msgstr "رفض Envoy إعدادًا"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Forward auth"
+msgstr "Forward auth"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Generation %{n} planned"
+msgstr "الجيل %{n} مخطط"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Give the token a name (up to 60 characters)."
+msgstr "أعطِ الرمز اسمًا (حتى 60 حرفًا)."
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "HTTP %{status} instead of the check answer"
+msgstr "HTTP %{status} بدلًا من رد الفحص"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "IP allow-list"
+msgstr "قائمة IP المسموح بها"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "IP allow-list (%{n})"
+msgstr "قائمة IP المسموح بها (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Lua syntax error"
+msgstr "خطأ في صياغة Lua"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Lua syntax error on line %{line}: %{message}"
+msgstr "خطأ في صياغة Lua في السطر %{line}: %{message}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Lua syntax error: %{errors}"
+msgstr "خطأ في صياغة Lua: %{errors}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Pushed %{type} to %{node}"
+msgstr "أُرسل %{type} إلى %{node}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Query parameters"
+msgstr "معاملات الاستعلام"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Rate limit"
+msgstr "حد المعدل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Request headers"
+msgstr "ترويسات الطلب"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Response headers"
+msgstr "ترويسات الاستجابة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Restarted %{name}"
+msgstr "أُعيد تشغيل %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Retries"
+msgstr "إعادات المحاولة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Sign-in"
+msgstr "تسجيل الدخول"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Started %{name}"
+msgstr "بدأ تشغيل %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Stopped %{name}"
+msgstr "أُوقف %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Timeout"
+msgstr "المهلة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Too many tokens (%{n}). Revoke unused ones first."
+msgstr "رموز كثيرة جدًا (%{n}). ألغِ غير المستخدمة أولًا."
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Wasm middleware %{name} quarantined"
+msgstr "عُزل الوسيط Wasm %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "a URL like https://example.com or https://example.com/new (no query)"
+msgstr "عنوان URL مثل https://example.com أو https://example.com/new (بدون query)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "a connection to a block that no longer exists"
+msgstr "اتصال بكتلة لم تعد موجودة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "a redirect route doesn't forward: remove backend.* and strip_prefix"
+msgstr "مسار إعادة التوجيه لا يمرّر الطلبات: أزل backend.* وstrip_prefix"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "an absolute path like /route123 (no query, no //)"
+msgstr "مسار مطلق مثل /route123 (بدون query، بدون //)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "another server answered (a different proxy or CDN in front?)"
+msgstr "أجاب خادم آخر (وكيل آخر أو CDN في الواجهة؟)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "applied generation %{n}"
+msgstr "طُبّق الجيل %{n}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "at most %{n} Wasm middlewares per route"
+msgstr "%{n} وسطاء Wasm على الأكثر لكل مسار"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend %{backend} (%{ip}) is on envex's own network or loopback; not allowed"
+msgstr "الخلفية %{backend} (%{ip}) على شبكة envex نفسها أو على loopback؛ غير مسموح"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend %{value}: expected [http://]host:port"
+msgstr "الخلفية %{value}: المتوقع [http://]host:port"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend %{value}: expected [http://]host:port or https://host[:port]"
+msgstr "الخلفية %{value}: المتوقع [http://]host:port أو https://host[:port]"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend host %{host} does not resolve (%{why}); its routes have no backend from it"
+msgstr "تعذّر تحليل مضيف الخلفية %{host} (%{why})؛ لا خلفية منه لمساراته"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend host %{host} does not resolve (%{why}); keeping its last addresses %{addresses}"
+msgstr "تعذّر تحليل مضيف الخلفية %{host} (%{why})؛ تُبقى آخر عناوينه %{addresses}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.path needs a prefix or exact path (a regex path has no part to replace)"
+msgstr "يحتاج backend.path إلى مسار بادئة أو مسار دقيق (مسار regex لا يحوي جزءًا للاستبدال)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.path replaces the path already; strip_prefix=true is backend.path=/"
+msgstr "backend.path يستبدل المسار أصلًا؛ strip_prefix=true يعادل backend.path=/"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.tls needs backend.tls.servername (the name in the backend's certificate) or backend.tls.insecure=true (no check, e.g. a self-signed certificate)"
+msgstr "يحتاج backend.tls إلى backend.tls.servername (الاسم في شهادة الخلفية) أو backend.tls.insecure=true (بلا تحقق، مثلًا لشهادة موقّعة ذاتيًا)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.tls needs backend.tls.servername or backend.tls.insecure=true"
+msgstr "يحتاج backend.tls إلى backend.tls.servername أو backend.tls.insecure=true"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.tls.servername and backend.tls.insecure need backend.tls=true"
+msgstr "يحتاج backend.tls.servername وbackend.tls.insecure إلى backend.tls=true"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backends: all http:// or all https://, not both"
+msgstr "backends: كلها http:// أو كلها https://، لا خليط"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backends: expected a list of [http://]host:port"
+msgstr "backends: المتوقع قائمة [http://]host:port"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backends: required (a list of [http://]host:port), or container: a container name"
+msgstr "backends: مطلوب (قائمة [http://]host:port)، أو container: اسم حاوية"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "basic auth (%{count} user)"
+msgid_plural "basic auth (%{count} users)"
+msgstr[0] "basic auth (لا مستخدمين، %{count})"
+msgstr[1] "basic auth (مستخدم واحد، %{count})"
+msgstr[2] "basic auth (مستخدمان، %{count})"
+msgstr[3] "basic auth (%{count} مستخدمين)"
+msgstr[4] "basic auth (%{count} مستخدمًا)"
+msgstr[5] "basic auth (%{count} مستخدم)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "basicauth.realm needs at least one basicauth.users.<user>"
+msgstr "يحتاج basicauth.realm إلى basicauth.users.<user> واحد على الأقل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "bridge not running"
+msgstr "الجسر لا يعمل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cannot read the route directory: %{reason}"
+msgstr "تعذّرت قراءة مجلد المسارات: %{reason}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cannot read: %{reason}"
+msgstr "تعذّرت القراءة: %{reason}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "certificate service unavailable"
+msgstr "خدمة الشهادات غير متاحة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "choose a Wasm module"
+msgstr "اختر وحدة Wasm"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "choose a container"
+msgstr "اختر حاوية"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "choose basic, forward or signin"
+msgstr "اختر basic أو forward أو signin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "compression"
+msgstr "الضغط"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "config must be JSON"
+msgstr "يجب أن يكون config بصيغة JSON"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "config must be JSON, like {\"header\": \"x-a\"}"
+msgstr "يجب أن يكون config بصيغة JSON، مثل {\"header\": \"x-a\"}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "connect this port to a container or an external server"
+msgstr "صِل هذا المنفذ بحاوية أو بخادم خارجي"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "connect this service to at least one container"
+msgstr "صِل هذه الخدمة بحاوية واحدة على الأقل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "container: a container name, or a list of them"
+msgstr "container: اسم حاوية أو قائمة أسماء"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "copies %{list}"
+msgstr "ينسخ %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cors.* needs cors.origins (e.g. https://app.example.com or *)"
+msgstr "يحتاج cors.* إلى cors.origins (مثل https://app.example.com أو *)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cors.credentials=true can't be combined with cors.origins=* (browsers refuse it)"
+msgstr "لا يمكن الجمع بين cors.credentials=true وcors.origins=* (المتصفحات ترفض ذلك)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "either lua or wasm, not both"
+msgstr "إما lua أو wasm، لا كلاهما"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter a domain"
+msgstr "أدخل نطاقًا"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter a path"
+msgstr "أدخل مسارًا"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter the port Envoy listens on"
+msgstr "أدخل المنفذ الذي يستمع عليه Envoy"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter where to redirect (a URL)"
+msgstr "أدخل وجهة إعادة التوجيه (عنوان URL)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "envex console account"
+msgstr "حساب وحدة تحكم envex"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "envex sign-in"
+msgstr "تسجيل الدخول إلى envex"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "every host lost a conflict; route not served"
+msgstr "خسر كل مضيف تعارضًا؛ المسار لا يُقدَّم"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expected a map"
+msgstr "المتوقع خريطة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expected a map of options"
+msgstr "المتوقع خريطة خيارات"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expected a map with routes: and policies:"
+msgstr "المتوقع خريطة تحوي routes: وpolicies:"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expose %{list}"
+msgstr "expose %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "failed, will retry"
+msgstr "فشل، ستُعاد المحاولة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "forward auth (%{authority})"
+msgstr "forward auth (%{authority})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "forwardauth.* needs forwardauth.url (e.g. http://authelia:9091/api/authz/forward-auth)"
+msgstr "يحتاج forwardauth.* إلى forwardauth.url (مثل http://authelia:9091/api/authz/forward-auth)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "from another CA; replacing"
+msgstr "من جهة إصدار أخرى؛ يجري الاستبدال"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "from the console"
+msgstr "من وحدة التحكم"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "generation %{n}"
+msgstr "الجيل %{n}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one address or network, e.g. 203.0.113.0/24"
+msgstr "أدخل عنوانًا أو شبكة واحدة على الأقل، مثل 203.0.113.0/24"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one header name"
+msgstr "أدخل اسم ترويسة واحدًا على الأقل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one method"
+msgstr "أدخل طريقة واحدة على الأقل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one origin"
+msgstr "أدخل أصلًا واحدًا على الأقل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "headers %{list}"
+msgstr "الترويسات %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "health is %{health}; withheld from traffic"
+msgstr "الحالة %{health}؛ مُستبعد من حركة المرور"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "instance %{id}"
+msgstr "النسخة %{id}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "issuing…"
+msgstr "جارٍ الإصدار…"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "labels differ from the oldest replica %{name}; using its route settings"
+msgstr "التسميات تختلف عن أقدم نسخة مكررة %{name}؛ تُستخدم إعدادات مسارها"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "list the query parameters to remove"
+msgstr "اذكر معاملات الاستعلام المراد إزالتها"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "lua (a script) or wasm (a module in deploy/wasm) is required"
+msgstr "مطلوب lua (سكربت) أو wasm (وحدة في deploy/wasm)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "max age %{n} s"
+msgstr "max age %{n} ث"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "methods %{list}"
+msgstr "الطرق %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name}"
+msgstr "الوسيط %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name} can't be used (%{why})"
+msgstr "لا يمكن استخدام الوسيط %{name} (%{why})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name} is defined differently by %{by}"
+msgstr "الوسيط %{name} معرَّف بشكل مختلف لدى %{by}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name} is not defined"
+msgstr "الوسيط %{name} غير معرَّف"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name}: Envoy couldn't load this plugin with this config (see Timeline); change it to retry"
+msgstr "الوسيط %{name}: لم يستطع Envoy تحميل هذه الإضافة بهذا الإعداد (انظر الخط الزمني)؛ غيّره لإعادة المحاولة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name}: module %{module} is not in deploy/wasm"
+msgstr "الوسيط %{name}: الوحدة %{module} ليست في deploy/wasm"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be a bcrypt or argon2id hash, never the password (make one with: just basicauth-hash <user>)"
+msgstr "يجب أن يكون تجزئة bcrypt أو argon2id، وليس كلمة المرور أبدًا (أنشئها بـ: just basicauth-hash <user>)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be a port number 1-65535"
+msgstr "يجب أن يكون رقم منفذ 1-65535"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be a whole number %{min}-%{max}"
+msgstr "يجب أن يكون عددًا صحيحًا %{min}-%{max}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be an integer"
+msgstr "يجب أن يكون عددًا صحيحًا"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be an integer 1-128"
+msgstr "يجب أن يكون عددًا صحيحًا 1-128"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be at least the rate (%{rate})"
+msgstr "يجب ألا يقل عن المعدل (%{rate})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be between 1ms and 24h"
+msgstr "يجب أن يكون بين 1ms و24h"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be http, h2c or grpc"
+msgstr "يجب أن يكون http أو h2c أو grpc"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be true or false"
+msgstr "يجب أن يكون true أو false"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must not be empty"
+msgstr "لا يجوز أن يكون فارغًا"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "name at least one policy"
+msgstr "سمِّ سياسة واحدة على الأقل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "name at least one server"
+msgstr "سمِّ خادمًا واحدًا على الأقل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "name must be lowercase letters, digits and -"
+msgstr "الاسم حروف صغيرة وأرقام و-"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "names are lowercase letters, digits and -"
+msgstr "الأسماء حروف صغيرة وأرقام و-"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no Envoy connected"
+msgstr "لا يوجد Envoy متصل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no certificate (ACME off)"
+msgstr "لا شهادة (ACME معطّل)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no hosts"
+msgstr "لا مضيفين"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no route directory configured"
+msgstr "لم يُضبط مجلد المسارات"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no routing change"
+msgstr "لا تغيير في التوجيه"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no running container %{name}"
+msgstr "لا توجد حاوية %{name} قيد التشغيل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no version %{version}"
+msgstr "لا يوجد إصدار %{version}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no virtual host for %{host}; Envoy answers with the envex 404"
+msgstr "لا مضيف افتراضي لـ %{host}؛ يجيب Envoy بصفحة 404 الخاصة بـ envex"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not a Connector document"
+msgstr "ليس مستند الموصِّل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not a host name"
+msgstr "ليس اسم مضيف"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not attached to network %{network}, so Envoy cannot reach it"
+msgstr "غير متصل بالشبكة %{network}، لذا لا يستطيع Envoy الوصول إليه"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not attached to network %{network}, so Envoy cannot reach it (attached: %{attached}); join %{network} or set edge.network"
+msgstr "غير متصل بالشبكة %{network}، لذا لا يستطيع Envoy الوصول إليه (متصل بـ: %{attached})؛ انضم إلى %{network} أو اضبط edge.network"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not defined by any container"
+msgstr "لا تعرّفه أي حاوية"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not used by any route"
+msgstr "لا يستخدمه أي مسار"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not valid YAML: %{error}"
+msgstr "YAML غير صالح: %{error}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "off"
+msgstr "معطّل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "on"
+msgstr "مفعّل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "origins %{list}"
+msgstr "الأصول %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name}"
+msgstr "السياسة %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} has conflicting definitions"
+msgstr "للسياسة %{name} تعريفات متعارضة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} has invalid options"
+msgstr "للسياسة %{name} خيارات غير صالحة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} is defined differently by %{by}; make the definitions identical or rename one"
+msgstr "السياسة %{name} معرَّفة بشكل مختلف لدى %{by}؛ وحّد التعريفات أو أعد تسمية أحدها"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} is not defined by any container (edge.policy.%{name}.*)"
+msgstr "السياسة %{name} لا تعرّفها أي حاوية (edge.policy.%{name}.*)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy name %{name}"
+msgstr "اسم السياسة %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "port %{port} is already in use (envex itself or another TCP route); route held back"
+msgstr "المنفذ %{port} مستخدم بالفعل (من envex نفسه أو من مسار TCP آخر)؛ المسار محجوز"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "port %{port} is published (ENVEX_TCP_PORTS): set tcp.%{name}.ipallow; route held back"
+msgstr "المنفذ %{port} منشور (ENVEX_TCP_PORTS): اضبط tcp.%{name}.ipallow؛ المسار محجوز"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "port: required (the port Envoy listens on)"
+msgstr "port: مطلوب (المنفذ الذي يستمع عليه Envoy)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "protocol=h2c is cleartext HTTP/2; with backend.tls use protocol=http or grpc"
+msgstr "protocol=h2c هو HTTP/2 غير مشفّر؛ مع backend.tls استخدم protocol=http أو grpc"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "query (%{n})"
+msgstr "query (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "query parameter names are letters, digits and . _ ~ -"
+msgstr "أسماء معاملات الاستعلام حروف وأرقام و. _ ~ -"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "queued"
+msgstr "في الطابور"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "rate limit %{rate}"
+msgstr "حد المعدل %{rate}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "ratelimit.burst needs ratelimit (e.g. ratelimit=100/s)"
+msgstr "يحتاج ratelimit.burst إلى ratelimit (مثل ratelimit=100/s)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "realm %{realm}"
+msgstr "realm %{realm}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "redirect.code needs redirect=<url>"
+msgstr "يحتاج redirect.code إلى redirect=<url>"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "remove %{name}"
+msgstr "يزيل %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "renewal due"
+msgstr "حان التجديد"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "renewing…"
+msgstr "جارٍ التجديد…"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "request headers (%{n})"
+msgstr "ترويسات الطلب (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "response headers (%{n})"
+msgstr "ترويسات الاستجابة (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "route %{name} is already defined in %{file}"
+msgstr "المسار %{name} معرَّف بالفعل في %{file}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "server names are lowercase letters, digits and - (not \"main\")"
+msgstr "أسماء الخوادم حروف صغيرة وأرقام و- (ليس \"main\")"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "set %{header}: %{value}"
+msgstr "يضبط %{header}: %{value}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "set edge.port: %{why}"
+msgstr "اضبط edge.port: %{why}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "set tcp.%{name}.target_port (the container's port)"
+msgstr "اضبط tcp.%{name}.target_port (منفذ الحاوية)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "several connections out: only containers may fan out (load balancing)"
+msgstr "عدة اتصالات صادرة: الحاويات وحدها يمكنها التفرّع (موازنة الحمل)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "several path labels set; using path.exact > path.regex > path"
+msgstr "ضُبطت عدة تسميات مسار؛ يُستخدم path.exact > path.regex > path"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "signin=envex and forwardauth.* both apply; a route asks one auth service"
+msgstr "ينطبق كل من signin=envex وforwardauth.*؛ المسار يسأل خدمة مصادقة واحدة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "strip_prefix only applies to prefix paths"
+msgstr "strip_prefix ينطبق على مسارات البادئة فقط"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "tcp route names are lowercase letters, digits and -"
+msgstr "أسماء مسارات tcp حروف صغيرة وأرقام و-"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the Wasm modules aren't all on any one server"
+msgstr "وحدات Wasm ليست كلها على خادم واحد"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the document is too large"
+msgstr "المستند كبير جدًا"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the image exposes no port"
+msgstr "الصورة لا تعرض أي منفذ"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the image exposes several (%{ports})"
+msgstr "الصورة تعرض عدة منافذ (%{ports})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the only sign-in is envex (edge.signin=envex); see forwardauth.* for others"
+msgstr "تسجيل الدخول الوحيد هو envex (edge.signin=envex)؛ لغيره انظر forwardauth.*"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the script is too large (64 KB at most)"
+msgstr "السكربت كبير جدًا (64 KB على الأكثر)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "this hash type is too weak; use bcrypt (htpasswd -nB) or argon2id (just basicauth-hash)"
+msgstr "نوع التجزئة هذا ضعيف جدًا؛ استخدم bcrypt (htpasswd -nB) أو argon2id (just basicauth-hash)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "this route ends here: connect it to a service or a container"
+msgstr "ينتهي هذا المسار هنا: صِله بخدمة أو بحاوية"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "timeout %{ms} ms"
+msgstr "المهلة %{ms} مللي ثانية"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown block %{type}"
+msgstr "كتلة غير معروفة %{type}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown key(s) %{keys} (use lua, or wasm with config; fail_open)"
+msgstr "مفاتيح غير معروفة %{keys} (استخدم lua، أو wasm مع config؛ fail_open)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown label %{key} ignored (typo?)"
+msgstr "تُجوهلت التسمية غير المعروفة %{key} (خطأ إملائي؟)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown option"
+msgstr "خيار غير معروف"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown option %{key}"
+msgstr "خيار غير معروف %{key}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown top-level key %{key} (use routes:, policies:, tcp: and middlewares:)"
+msgstr "مفتاح علوي غير معروف %{key} (استخدم routes: وpolicies: وtcp: وmiddlewares:)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use a URL like http://authelia:9091/api/authz/forward-auth"
+msgstr "استخدم عنوان URL مثل http://authelia:9091/api/authz/forward-auth"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use an http(s) URL without user:password, e.g. http://authelia:9091/api/authz/forward-auth"
+msgstr "استخدم عنوان http(s) بدون user:password، مثل http://authelia:9091/api/authz/forward-auth"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use e.g. 500ms, 15s, 2m"
+msgstr "استخدم مثلًا 500ms، 15s، 2m"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use letters, digits, '.', '_' or '-' (max 63)"
+msgstr "استخدم حروفًا وأرقامًا و'.' أو '_' أو '-' (63 على الأكثر)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use requests per time, e.g. 100/s, 600/min or 10000/h"
+msgstr "استخدم عدد الطلبات لكل مدة، مثل 100/s أو 600/min أو 10000/h"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use up to 100 printable ASCII characters, without quotes or backslashes"
+msgstr "حتى 100 حرف ASCII قابل للطباعة، بدون علامات اقتباس أو شرطات مائلة عكسية"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "user names are 1-64 letters, digits, . _ @ -"
+msgstr "أسماء المستخدمين 1-64 من الحروف والأرقام و. _ @ -"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "users %{list}"
+msgstr "المستخدمون %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "valid"
+msgstr "صالح"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "values must be one line, at most 1000 characters"
+msgstr "يجب أن تكون القيم في سطر واحد، 1000 حرف على الأكثر"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "version %{version}"
+msgstr "الإصدار %{version}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "virtual host %{domain} has no route for %{path}"
+msgstr "المضيف الافتراضي %{domain} ليس له مسار لـ %{path}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "waiting for %{nodes} to sync"
+msgstr "بانتظار تزامن %{nodes}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "wasm is a file name in deploy/wasm, like add_header.wasm"
+msgstr "wasm اسم ملف في deploy/wasm، مثل add_header.wasm"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "with credentials"
+msgstr "مع بيانات الاعتماد"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "write the middleware's Lua (on_request / on_response)"
+msgstr "اكتب Lua الخاص بالوسيط (on_request / on_response)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "xds_server connected"
+msgstr "xds_server متصل"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "xds_server unreachable"
+msgstr "تعذّر الوصول إلى xds_server"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "+%{count} endpoint"
+msgid_plural "+%{count} endpoints"
+msgstr[0] "+%{count} نقطة نهاية"
+msgstr[1] "+%{count} نقطة نهاية"
+msgstr[2] "+%{count} نقطة نهاية"
+msgstr[3] "+%{count} نقاط نهاية"
+msgstr[4] "+%{count} نقطة نهاية"
+msgstr[5] "+%{count} نقطة نهاية"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "+%{count} route"
+msgid_plural "+%{count} routes"
+msgstr[0] "+%{count} مسار"
+msgstr[1] "+%{count} مسار"
+msgstr[2] "+%{count} مسار"
+msgstr[3] "+%{count} مسارات"
+msgstr[4] "+%{count} مسارًا"
+msgstr[5] "+%{count} مسار"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "+%{count} service"
+msgid_plural "+%{count} services"
+msgstr[0] "+%{count} خدمة"
+msgstr[1] "+%{count} خدمة"
+msgstr[2] "+%{count} خدمة"
+msgstr[3] "+%{count} خدمات"
+msgstr[4] "+%{count} خدمة"
+msgstr[5] "+%{count} خدمة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "~%{count} endpoint"
+msgid_plural "~%{count} endpoints"
+msgstr[0] "~%{count} نقطة نهاية"
+msgstr[1] "~%{count} نقطة نهاية"
+msgstr[2] "~%{count} نقطة نهاية"
+msgstr[3] "~%{count} نقاط نهاية"
+msgstr[4] "~%{count} نقطة نهاية"
+msgstr[5] "~%{count} نقطة نهاية"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "~%{count} route"
+msgid_plural "~%{count} routes"
+msgstr[0] "~%{count} مسار"
+msgstr[1] "~%{count} مسار"
+msgstr[2] "~%{count} مسار"
+msgstr[3] "~%{count} مسارات"
+msgstr[4] "~%{count} مسارًا"
+msgstr[5] "~%{count} مسار"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "~%{count} service"
+msgid_plural "~%{count} services"
+msgstr[0] "~%{count} خدمة"
+msgstr[1] "~%{count} خدمة"
+msgstr[2] "~%{count} خدمة"
+msgstr[3] "~%{count} خدمات"
+msgstr[4] "~%{count} خدمة"
+msgstr[5] "~%{count} خدمة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "−%{count} endpoint"
+msgid_plural "−%{count} endpoints"
+msgstr[0] "−%{count} نقطة نهاية"
+msgstr[1] "−%{count} نقطة نهاية"
+msgstr[2] "−%{count} نقطة نهاية"
+msgstr[3] "−%{count} نقاط نهاية"
+msgstr[4] "−%{count} نقطة نهاية"
+msgstr[5] "−%{count} نقطة نهاية"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "−%{count} route"
+msgid_plural "−%{count} routes"
+msgstr[0] "−%{count} مسار"
+msgstr[1] "−%{count} مسار"
+msgstr[2] "−%{count} مسار"
+msgstr[3] "−%{count} مسارات"
+msgstr[4] "−%{count} مسارًا"
+msgstr[5] "−%{count} مسار"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "−%{count} service"
+msgid_plural "−%{count} services"
+msgstr[0] "−%{count} خدمة"
+msgstr[1] "−%{count} خدمة"
+msgstr[2] "−%{count} خدمة"
+msgstr[3] "−%{count} خدمات"
+msgstr[4] "−%{count} خدمة"
+msgstr[5] "−%{count} خدمة"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "at most %{n} names"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "list at least one group"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "list at least one user"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "names are at most 128 characters, without control characters"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "signin.groups and signin.users need signin=envex"
+msgstr ""

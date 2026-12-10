@@ -1,0 +1,71 @@
+# envex remote server __SERVER__: an Envoy configured by envex at __HOST__.
+#   docker compose --env-file .env up -d
+# Bind addresses in .env (default: public 80/443; 127.0.0.1:... to test).
+# The agent's image is envex's xds_server image (ENVEX_AGENT_IMAGE); load it
+# first, e.g. docker save envex/xds_server:dev | ssh <server> docker load.
+name: envex-remote
+
+services:
+  envoy:
+    image: envoyproxy/envoy:v1.40-latest
+    command: [-c, /etc/envoy/envoy.yaml, --service-cluster, __SERVER__, --log-level, info]
+    volumes:
+      - ./envoy.yaml:/etc/envoy/envoy.yaml:ro
+      - ./tls:/etc/envex/remote:ro
+      - ./wasm:/etc/envex/wasm:ro  # Wasm middleware modules (see the agent)
+    ports:
+      - "${ENVEX_HTTP_BIND:-0.0.0.0:80}:8080"
+      - "${ENVEX_HTTPS_BIND:-0.0.0.0:443}:8443"
+    networks: [envex_edge]
+    restart: unless-stopped
+
+  # WireGuard tunnel to envex's server (when envex has it on): in Envoy's
+  # network namespace, so Envoy reaches the other server's backends, and
+  # it reaches this one's. Without ./tunnel/wg0.conf it just waits.
+  tunnel:
+    build: ./tunnel-image
+    image: envex/tunnel:dev
+    network_mode: "service:envoy"
+    cap_add: [NET_ADMIN]
+    volumes:
+      - ./tunnel:/etc/envex/tunnel:ro
+    depends_on: [envoy]
+    restart: unless-stopped
+
+  # Reads this server's containers (through the read-only proxy) and
+  # reports them to envex over the same mutual-TLS link as Envoy.
+  agent:
+    image: ${ENVEX_AGENT_IMAGE:-envex/xds_server:dev}
+    command: [agent]
+    user: "101:101"  # owns the kit's key (install.sh)
+    environment:
+      ENVEX_AGENT_URL: https://__HOST__:__PORT__
+      ENVEX_AGENT_DOCKER: socket-proxy:2375
+    volumes:
+      - ./tls:/etc/envex/remote:ro
+      # It reports which modules this server has: Wasm routes come here only
+      # if their modules do.
+      - ./wasm:/etc/envex/wasm:ro
+    networks: [agent, egress]
+    depends_on: [socket-proxy]
+    restart: unless-stopped
+
+  socket-proxy:
+    image: tecnativa/docker-socket-proxy:3.4
+    environment:
+      CONTAINERS: 1
+      POST: 0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [agent]
+    restart: unless-stopped
+
+networks:
+  # This server's apps join it, as on the main server.
+  envex_edge:
+    name: envex_edge
+  # Agent ⇄ socket proxy only (no outside access).
+  agent:
+    internal: true
+  # Agent → envex.
+  egress: {}

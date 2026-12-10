@@ -1,0 +1,1317 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n>1);\n"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} diagnostic error"
+msgid_plural "%{count} diagnostic errors"
+msgstr[0] "%{count} tanılama hatası"
+msgstr[1] "%{count} tanılama hatası"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} resource"
+msgid_plural "%{count} resources"
+msgstr[0] "%{count} kaynak"
+msgstr[1] "%{count} kaynak"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} retry"
+msgid_plural "%{count} retries"
+msgstr[0] "%{count} yeniden deneme"
+msgstr[1] "%{count} yeniden deneme"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{count} routing problem"
+msgid_plural "%{count} routing problems"
+msgstr[0] "%{count} yönlendirme sorunu"
+msgstr[1] "%{count} yönlendirme sorunu"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{envoy_version} from %{address}"
+msgstr "%{address} adresinden %{envoy_version}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{first} (and %{count} more)"
+msgid_plural "%{first} (and %{count} more)"
+msgstr[0] "%{first} (ve %{count} tane daha)"
+msgstr[1] "%{first} (ve %{count} tane daha)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{from} can't connect to %{to}"
+msgstr "%{from}, %{to} ile bağlanamaz"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} %{kind} %{value} is also claimed by %{winner}, which wins (priority/age)"
+msgstr "%{host} %{kind} %{value} değerini %{winner} de talep ediyor ve o kazanıyor (öncelik/yaş)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} has no DNS record yet; point an A record at %{addresses}"
+msgstr "%{host} için henüz DNS kaydı yok; bir A kaydını %{addresses} adresine yönlendirin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} is not a valid host"
+msgstr "%{host} geçerli bir ana makine değil"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host} points at %{addresses}, not this server (%{public})"
+msgstr "%{host}, bu sunucuyu değil %{addresses} adresini gösteriyor (%{public})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host}: no certificate yet; HTTPS (and the redirect to it) starts once it is issued"
+msgstr "%{host}: henüz sertifika yok; HTTPS (ve ona yönlendirme) sertifika verilir verilmez başlar"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host}: no certificate, and ACME is off (set ENVEX_ACME_DIRECTORY); served over HTTP only"
+msgstr "%{host}: sertifika yok ve ACME kapalı (ENVEX_ACME_DIRECTORY ayarlayın); yalnızca HTTP üzerinden sunuluyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{host}: wildcard certificates need DNS validation, which envex doesn't do; this host is served over HTTP only"
+msgstr "%{host}: joker sertifikalar DNS doğrulaması gerektirir, envex bunu yapmaz; bu ana makine yalnızca HTTP üzerinden sunuluyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{item} is not an IP address or CIDR network"
+msgstr "%{item} bir IP adresi ya da CIDR ağı değil"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key} must be a port (1-65535)"
+msgstr "%{key} bir port olmalı (1-65535)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key} must be true or false"
+msgstr "%{key} true ya da false olmalı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: expected text, a number, true/false or a list of them"
+msgstr "%{key}: metin, sayı, true/false ya da bunların listesi bekleniyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: not a middleware option (use lua, or wasm with config; fail_open)"
+msgstr "%{key}: bir middleware seçeneği değil (lua ya da config ile wasm kullanın; fail_open)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: not a tcp option (use %{allowed})"
+msgstr "%{key}: bir tcp seçeneği değil (%{allowed} kullanın)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{key}: not used in files (backends: or container: say where requests go)"
+msgstr "%{key}: dosyalarda kullanılmaz (isteklerin nereye gideceğini backends: ya da container: belirtir)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{label} is required"
+msgstr "%{label} zorunludur"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{method} is not one of %{methods}"
+msgstr "%{method}, %{methods} arasında değil"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{ms} ms"
+msgstr "%{ms} ms"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is managed by Envoy and can't be changed here"
+msgstr "%{name} Envoy tarafından yönetilir ve burada değiştirilemez"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a header name"
+msgstr "%{name} bir başlık adı değil"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a policy name"
+msgstr "%{name} bir politika adı değil"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a query parameter name"
+msgstr "%{name} bir sorgu parametresi adı değil"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{name} is not a server name (lowercase letters, digits and -)"
+msgstr "%{name} bir sunucu adı değil (küçük harfler, rakamlar ve -)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} REJECTED %{type}"
+msgstr "%{node}, %{type} REDDETTİ"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} accepted %{type}"
+msgstr "%{node}, %{type} kabul etti"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} connected"
+msgstr "%{node} bağlandı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{node} disconnected"
+msgstr "%{node} bağlantısı kesildi"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{origin} is not an origin like https://app.example.com (or use *)"
+msgstr "%{origin}, https://app.example.com gibi bir köken değil (ya da * kullanın)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{prefix}enable=true but no %{prefix}host, %{prefix}routes.<name>.host or %{prefix}tcp.<name>.port"
+msgstr "%{prefix}enable=true ama %{prefix}host, %{prefix}routes.<name>.host ya da %{prefix}tcp.<name>.port yok"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{problems}; route held back so it is never served without it"
+msgstr "%{problems}; rota, bu olmadan hiç sunulmasın diye bekletiliyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "%{rate}, burst %{burst}"
+msgstr "%{rate}, ani yük %{burst}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "All Envoys in sync"
+msgstr "Tüm Envoy'lar eşitlenmiş"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Basic auth"
+msgstr "Basic auth"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "CORS %{origins}"
+msgstr "CORS %{origins}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Compression"
+msgstr "Sıkıştırma"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Could not restart %{name}"
+msgstr "%{name} yeniden başlatılamadı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Could not start %{name}"
+msgstr "%{name} başlatılamadı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Could not stop %{name}"
+msgstr "%{name} durdurulamadı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Docker changes are not enabled (ENVEX_DOCKER_WRITE_HOST)"
+msgstr "Docker değişiklikleri etkin değil (ENVEX_DOCKER_WRITE_HOST)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy is applying a config"
+msgstr "Envoy bir yapılandırma uyguluyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy rejected a config"
+msgstr "Envoy bir yapılandırmayı reddetti"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Forward auth"
+msgstr "Forward auth"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Generation %{n} planned"
+msgstr "%{n}. nesil planlandı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Give the token a name (up to 60 characters)."
+msgstr "Belirtece bir ad verin (en fazla 60 karakter)."
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "HTTP %{status} instead of the check answer"
+msgstr "Kontrol yanıtı yerine HTTP %{status}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "IP allow-list"
+msgstr "IP izin listesi"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "IP allow-list (%{n})"
+msgstr "IP izin listesi (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Lua syntax error"
+msgstr "Lua sözdizimi hatası"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Lua syntax error on line %{line}: %{message}"
+msgstr "%{line}. satırda Lua sözdizimi hatası: %{message}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Lua syntax error: %{errors}"
+msgstr "Lua sözdizimi hatası: %{errors}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Pushed %{type} to %{node}"
+msgstr "%{type}, %{node} düğümüne gönderildi"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Query parameters"
+msgstr "Sorgu parametreleri"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Rate limit"
+msgstr "Hız sınırı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Request headers"
+msgstr "İstek başlıkları"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Response headers"
+msgstr "Yanıt başlıkları"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Restarted %{name}"
+msgstr "%{name} yeniden başlatıldı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Retries"
+msgstr "Yeniden denemeler"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Sign-in"
+msgstr "Oturum açma"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Started %{name}"
+msgstr "%{name} başlatıldı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Stopped %{name}"
+msgstr "%{name} durduruldu"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Timeout"
+msgstr "Zaman aşımı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Too many tokens (%{n}). Revoke unused ones first."
+msgstr "Çok fazla belirteç (%{n}). Önce kullanılmayanları iptal edin."
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "Wasm middleware %{name} quarantined"
+msgstr "Wasm middleware %{name} karantinaya alındı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "a URL like https://example.com or https://example.com/new (no query)"
+msgstr "https://example.com ya da https://example.com/new gibi bir URL (query olmadan)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "a connection to a block that no longer exists"
+msgstr "artık var olmayan bir bloğa bağlantı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "a redirect route doesn't forward: remove backend.* and strip_prefix"
+msgstr "yönlendirme rotası iletmez: backend.* ve strip_prefix'i kaldırın"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "an absolute path like /route123 (no query, no //)"
+msgstr "/route123 gibi mutlak bir yol (query olmadan, // olmadan)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "another server answered (a different proxy or CDN in front?)"
+msgstr "başka bir sunucu yanıt verdi (önünde başka bir proxy ya da CDN mi var?)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "applied generation %{n}"
+msgstr "%{n}. nesil uygulandı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "at most %{n} Wasm middlewares per route"
+msgstr "rota başına en fazla %{n} Wasm middleware"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend %{backend} (%{ip}) is on envex's own network or loopback; not allowed"
+msgstr "backend %{backend} (%{ip}) envex'in kendi ağında ya da loopback üzerinde; izin verilmez"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend %{value}: expected [http://]host:port"
+msgstr "backend %{value}: [http://]host:port bekleniyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend %{value}: expected [http://]host:port or https://host[:port]"
+msgstr "backend %{value}: [http://]host:port ya da https://host[:port] bekleniyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend host %{host} does not resolve (%{why}); its routes have no backend from it"
+msgstr "backend ana makinesi %{host} çözümlenemiyor (%{why}); rotalarının ondan backend'i yok"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend host %{host} does not resolve (%{why}); keeping its last addresses %{addresses}"
+msgstr "backend ana makinesi %{host} çözümlenemiyor (%{why}); son adresleri %{addresses} korunuyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.path needs a prefix or exact path (a regex path has no part to replace)"
+msgstr "backend.path bir önek ya da tam yol gerektirir (regex yolunun değiştirilecek bir parçası yoktur)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.path replaces the path already; strip_prefix=true is backend.path=/"
+msgstr "backend.path yolu zaten değiştirir; strip_prefix=true, backend.path=/ demektir"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.tls needs backend.tls.servername (the name in the backend's certificate) or backend.tls.insecure=true (no check, e.g. a self-signed certificate)"
+msgstr "backend.tls, backend.tls.servername (backend sertifikasındaki ad) ya da backend.tls.insecure=true (denetimsiz, ör. kendinden imzalı sertifika için) gerektirir"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.tls needs backend.tls.servername or backend.tls.insecure=true"
+msgstr "backend.tls, backend.tls.servername ya da backend.tls.insecure=true gerektirir"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backend.tls.servername and backend.tls.insecure need backend.tls=true"
+msgstr "backend.tls.servername ve backend.tls.insecure, backend.tls=true gerektirir"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backends: all http:// or all https://, not both"
+msgstr "backends: hepsi http:// ya da hepsi https://, karışık değil"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backends: expected a list of [http://]host:port"
+msgstr "backends: [http://]host:port listesi bekleniyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "backends: required (a list of [http://]host:port), or container: a container name"
+msgstr "backends: zorunlu ([http://]host:port listesi) ya da container: bir konteyner adı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "basic auth (%{count} user)"
+msgid_plural "basic auth (%{count} users)"
+msgstr[0] "basic auth (%{count} kullanıcı)"
+msgstr[1] "basic auth (%{count} kullanıcı)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "basicauth.realm needs at least one basicauth.users.<user>"
+msgstr "basicauth.realm en az bir basicauth.users.<user> gerektirir"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "bridge not running"
+msgstr "köprü çalışmıyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cannot read the route directory: %{reason}"
+msgstr "rota dizini okunamıyor: %{reason}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cannot read: %{reason}"
+msgstr "okunamıyor: %{reason}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "certificate service unavailable"
+msgstr "sertifika hizmeti kullanılamıyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "choose a Wasm module"
+msgstr "bir Wasm modülü seçin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "choose a container"
+msgstr "bir konteyner seçin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "choose basic, forward or signin"
+msgstr "basic, forward ya da signin seçin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "compression"
+msgstr "sıkıştırma"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "config must be JSON"
+msgstr "config JSON olmalı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "config must be JSON, like {\"header\": \"x-a\"}"
+msgstr "config JSON olmalı, ör. {\"header\": \"x-a\"}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "connect this port to a container or an external server"
+msgstr "bu portu bir konteynere ya da harici bir sunucuya bağlayın"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "connect this service to at least one container"
+msgstr "bu hizmeti en az bir konteynere bağlayın"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "container: a container name, or a list of them"
+msgstr "container: bir konteyner adı ya da adlar listesi"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "copies %{list}"
+msgstr "%{list} kopyalar"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cors.* needs cors.origins (e.g. https://app.example.com or *)"
+msgstr "cors.*, cors.origins gerektirir (ör. https://app.example.com ya da *)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "cors.credentials=true can't be combined with cors.origins=* (browsers refuse it)"
+msgstr "cors.credentials=true, cors.origins=* ile birleştirilemez (tarayıcılar reddeder)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "either lua or wasm, not both"
+msgstr "ya lua ya wasm, ikisi birden değil"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter a domain"
+msgstr "bir alan adı girin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter a path"
+msgstr "bir yol girin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter the port Envoy listens on"
+msgstr "Envoy'un dinlediği portu girin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "enter where to redirect (a URL)"
+msgstr "nereye yönlendirileceğini girin (bir URL)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "envex console account"
+msgstr "envex konsol hesabı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "envex sign-in"
+msgstr "envex oturum açma"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "every host lost a conflict; route not served"
+msgstr "her ana makine bir çakışmayı kaybetti; rota sunulmuyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expected a map"
+msgstr "bir eşlem bekleniyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expected a map of options"
+msgstr "bir seçenek eşlemi bekleniyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expected a map with routes: and policies:"
+msgstr "routes: ve policies: içeren bir eşlem bekleniyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "expose %{list}"
+msgstr "expose %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "failed, will retry"
+msgstr "başarısız, yeniden denenecek"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "forward auth (%{authority})"
+msgstr "forward auth (%{authority})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "forwardauth.* needs forwardauth.url (e.g. http://authelia:9091/api/authz/forward-auth)"
+msgstr "forwardauth.*, forwardauth.url gerektirir (ör. http://authelia:9091/api/authz/forward-auth)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "from another CA; replacing"
+msgstr "başka bir CA'dan; değiştiriliyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "from the console"
+msgstr "konsoldan"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "generation %{n}"
+msgstr "%{n}. nesil"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one address or network, e.g. 203.0.113.0/24"
+msgstr "en az bir adres ya da ağ verin, ör. 203.0.113.0/24"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one header name"
+msgstr "en az bir başlık adı verin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one method"
+msgstr "en az bir yöntem verin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "give at least one origin"
+msgstr "en az bir köken verin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "headers %{list}"
+msgstr "başlıklar %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "health is %{health}; withheld from traffic"
+msgstr "sağlık durumu %{health}; trafikten çıkarıldı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "instance %{id}"
+msgstr "örnek %{id}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "issuing…"
+msgstr "veriliyor…"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "labels differ from the oldest replica %{name}; using its route settings"
+msgstr "etiketler en eski kopya %{name} ile farklı; onun rota ayarları kullanılıyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "list the query parameters to remove"
+msgstr "kaldırılacak sorgu parametrelerini listeleyin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "lua (a script) or wasm (a module in deploy/wasm) is required"
+msgstr "lua (bir betik) ya da wasm (deploy/wasm içinde bir modül) zorunludur"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "max age %{n} s"
+msgstr "max age %{n} sn"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "methods %{list}"
+msgstr "yöntemler %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name}"
+msgstr "middleware %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name} can't be used (%{why})"
+msgstr "middleware %{name} kullanılamaz (%{why})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name} is defined differently by %{by}"
+msgstr "middleware %{name}, %{by} tarafından farklı tanımlanmış"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name} is not defined"
+msgstr "middleware %{name} tanımlı değil"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name}: Envoy couldn't load this plugin with this config (see Timeline); change it to retry"
+msgstr "middleware %{name}: Envoy bu eklentiyi bu yapılandırmayla yükleyemedi (Zaman Çizelgesi'ne bakın); yeniden denemek için değiştirin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "middleware %{name}: module %{module} is not in deploy/wasm"
+msgstr "middleware %{name}: %{module} modülü deploy/wasm içinde yok"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be a bcrypt or argon2id hash, never the password (make one with: just basicauth-hash <user>)"
+msgstr "bir bcrypt ya da argon2id karması olmalı, asla parola değil (oluşturmak için: just basicauth-hash <user>)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be a port number 1-65535"
+msgstr "1-65535 arasında bir port numarası olmalı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be a whole number %{min}-%{max}"
+msgstr "%{min}-%{max} arasında bir tam sayı olmalı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be an integer"
+msgstr "bir tam sayı olmalı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be an integer 1-128"
+msgstr "1-128 arasında bir tam sayı olmalı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be at least the rate (%{rate})"
+msgstr "en az hız kadar olmalı (%{rate})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be between 1ms and 24h"
+msgstr "1ms ile 24h arasında olmalı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be http, h2c or grpc"
+msgstr "http, h2c ya da grpc olmalı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must be true or false"
+msgstr "true ya da false olmalı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "must not be empty"
+msgstr "boş olmamalı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "name at least one policy"
+msgstr "en az bir politika belirtin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "name at least one server"
+msgstr "en az bir sunucu belirtin"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "name must be lowercase letters, digits and -"
+msgstr "ad küçük harfler, rakamlar ve - içerir"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "names are lowercase letters, digits and -"
+msgstr "adlar küçük harfler, rakamlar ve - içerir"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no Envoy connected"
+msgstr "bağlı Envoy yok"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no certificate (ACME off)"
+msgstr "sertifika yok (ACME kapalı)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no hosts"
+msgstr "ana makine yok"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no route directory configured"
+msgstr "rota dizini yapılandırılmamış"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no routing change"
+msgstr "yönlendirme değişikliği yok"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no running container %{name}"
+msgstr "çalışan %{name} konteyneri yok"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no version %{version}"
+msgstr "%{version} sürümü yok"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "no virtual host for %{host}; Envoy answers with the envex 404"
+msgstr "%{host} için sanal ana makine yok; Envoy envex 404 sayfasıyla yanıt veriyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not a Connector document"
+msgstr "bir Bağlayıcı belgesi değil"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not a host name"
+msgstr "bir ana makine adı değil"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not attached to network %{network}, so Envoy cannot reach it"
+msgstr "%{network} ağına bağlı değil, bu yüzden Envoy ona ulaşamıyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not attached to network %{network}, so Envoy cannot reach it (attached: %{attached}); join %{network} or set edge.network"
+msgstr "%{network} ağına bağlı değil, bu yüzden Envoy ona ulaşamıyor (bağlı: %{attached}); %{network} ağına katılın ya da edge.network ayarlayın"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not defined by any container"
+msgstr "hiçbir konteyner tarafından tanımlanmamış"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not used by any route"
+msgstr "hiçbir rota tarafından kullanılmıyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "not valid YAML: %{error}"
+msgstr "geçersiz YAML: %{error}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "off"
+msgstr "kapalı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "on"
+msgstr "açık"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "origins %{list}"
+msgstr "kökenler %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name}"
+msgstr "politika %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} has conflicting definitions"
+msgstr "%{name} politikasının çelişen tanımları var"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} has invalid options"
+msgstr "%{name} politikasının geçersiz seçenekleri var"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} is defined differently by %{by}; make the definitions identical or rename one"
+msgstr "%{name} politikası %{by} tarafından farklı tanımlanmış; tanımları aynı yapın ya da birini yeniden adlandırın"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy %{name} is not defined by any container (edge.policy.%{name}.*)"
+msgstr "%{name} politikası hiçbir konteyner tarafından tanımlanmamış (edge.policy.%{name}.*)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "policy name %{name}"
+msgstr "politika adı %{name}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "port %{port} is already in use (envex itself or another TCP route); route held back"
+msgstr "%{port} portu zaten kullanımda (envex'in kendisi ya da başka bir TCP rotası); rota bekletiliyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "port %{port} is published (ENVEX_TCP_PORTS): set tcp.%{name}.ipallow; route held back"
+msgstr "%{port} portu yayımlanmış (ENVEX_TCP_PORTS): tcp.%{name}.ipallow ayarlayın; rota bekletiliyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "port: required (the port Envoy listens on)"
+msgstr "port: zorunlu (Envoy'un dinlediği port)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "protocol=h2c is cleartext HTTP/2; with backend.tls use protocol=http or grpc"
+msgstr "protocol=h2c şifresiz HTTP/2'dir; backend.tls ile protocol=http ya da grpc kullanın"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "query (%{n})"
+msgstr "query (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "query parameter names are letters, digits and . _ ~ -"
+msgstr "sorgu parametresi adları harfler, rakamlar ve . _ ~ - içerir"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "queued"
+msgstr "sırada"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "rate limit %{rate}"
+msgstr "hız sınırı %{rate}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "ratelimit.burst needs ratelimit (e.g. ratelimit=100/s)"
+msgstr "ratelimit.burst, ratelimit gerektirir (ör. ratelimit=100/s)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "realm %{realm}"
+msgstr "realm %{realm}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "redirect.code needs redirect=<url>"
+msgstr "redirect.code, redirect=<url> gerektirir"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "remove %{name}"
+msgstr "%{name} kaldırır"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "renewal due"
+msgstr "yenileme zamanı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "renewing…"
+msgstr "yenileniyor…"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "request headers (%{n})"
+msgstr "istek başlıkları (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "response headers (%{n})"
+msgstr "yanıt başlıkları (%{n})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "route %{name} is already defined in %{file}"
+msgstr "%{name} rotası zaten %{file} içinde tanımlı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "server names are lowercase letters, digits and - (not \"main\")"
+msgstr "sunucu adları küçük harfler, rakamlar ve - içerir (\"main\" değil)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "set %{header}: %{value}"
+msgstr "%{header} ayarlar: %{value}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "set edge.port: %{why}"
+msgstr "edge.port ayarlayın: %{why}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "set tcp.%{name}.target_port (the container's port)"
+msgstr "tcp.%{name}.target_port ayarlayın (konteynerin portu)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "several connections out: only containers may fan out (load balancing)"
+msgstr "birden çok giden bağlantı: yalnızca konteynerler dallanabilir (yük dengeleme)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "several path labels set; using path.exact > path.regex > path"
+msgstr "birden çok yol etiketi ayarlı; path.exact > path.regex > path kullanılıyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "signin=envex and forwardauth.* both apply; a route asks one auth service"
+msgstr "hem signin=envex hem forwardauth.* geçerli; bir rota tek bir kimlik doğrulama hizmetine sorar"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "strip_prefix only applies to prefix paths"
+msgstr "strip_prefix yalnızca önek yollarına uygulanır"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "tcp route names are lowercase letters, digits and -"
+msgstr "tcp rota adları küçük harfler, rakamlar ve - içerir"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the Wasm modules aren't all on any one server"
+msgstr "Wasm modüllerinin hepsi tek bir sunucuda değil"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the document is too large"
+msgstr "belge çok büyük"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the image exposes no port"
+msgstr "imaj hiçbir port açmıyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the image exposes several (%{ports})"
+msgstr "imaj birden çok port açıyor (%{ports})"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the only sign-in is envex (edge.signin=envex); see forwardauth.* for others"
+msgstr "tek oturum açma envex'tir (edge.signin=envex); diğerleri için forwardauth.* bölümüne bakın"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "the script is too large (64 KB at most)"
+msgstr "betik çok büyük (en fazla 64 KB)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "this hash type is too weak; use bcrypt (htpasswd -nB) or argon2id (just basicauth-hash)"
+msgstr "bu karma türü çok zayıf; bcrypt (htpasswd -nB) ya da argon2id (just basicauth-hash) kullanın"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "this route ends here: connect it to a service or a container"
+msgstr "bu rota burada bitiyor: onu bir hizmete ya da konteynere bağlayın"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "timeout %{ms} ms"
+msgstr "zaman aşımı %{ms} ms"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown block %{type}"
+msgstr "bilinmeyen blok %{type}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown key(s) %{keys} (use lua, or wasm with config; fail_open)"
+msgstr "bilinmeyen anahtar(lar) %{keys} (lua ya da config ile wasm kullanın; fail_open)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown label %{key} ignored (typo?)"
+msgstr "bilinmeyen etiket %{key} yok sayıldı (yazım hatası mı?)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown option"
+msgstr "bilinmeyen seçenek"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown option %{key}"
+msgstr "bilinmeyen seçenek %{key}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "unknown top-level key %{key} (use routes:, policies:, tcp: and middlewares:)"
+msgstr "bilinmeyen üst düzey anahtar %{key} (routes:, policies:, tcp: ve middlewares: kullanın)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use a URL like http://authelia:9091/api/authz/forward-auth"
+msgstr "http://authelia:9091/api/authz/forward-auth gibi bir URL kullanın"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use an http(s) URL without user:password, e.g. http://authelia:9091/api/authz/forward-auth"
+msgstr "user:password içermeyen bir http(s) URL'si kullanın, ör. http://authelia:9091/api/authz/forward-auth"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use e.g. 500ms, 15s, 2m"
+msgstr "ör. 500ms, 15s, 2m kullanın"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use letters, digits, '.', '_' or '-' (max 63)"
+msgstr "harfler, rakamlar, '.', '_' ya da '-' kullanın (en fazla 63)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use requests per time, e.g. 100/s, 600/min or 10000/h"
+msgstr "zaman başına istek kullanın, ör. 100/s, 600/min ya da 10000/h"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "use up to 100 printable ASCII characters, without quotes or backslashes"
+msgstr "tırnak ya da ters eğik çizgi olmadan en fazla 100 yazdırılabilir ASCII karakter"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "user names are 1-64 letters, digits, . _ @ -"
+msgstr "kullanıcı adları 1-64 harf, rakam, . _ @ - içerir"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "users %{list}"
+msgstr "kullanıcılar %{list}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "valid"
+msgstr "geçerli"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "values must be one line, at most 1000 characters"
+msgstr "değerler tek satır olmalı, en fazla 1000 karakter"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "version %{version}"
+msgstr "sürüm %{version}"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "virtual host %{domain} has no route for %{path}"
+msgstr "%{domain} sanal ana makinesinin %{path} için rotası yok"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "waiting for %{nodes} to sync"
+msgstr "%{nodes} eşitlemesi bekleniyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "wasm is a file name in deploy/wasm, like add_header.wasm"
+msgstr "wasm, deploy/wasm içinde bir dosya adıdır, ör. add_header.wasm"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "with credentials"
+msgstr "kimlik bilgileriyle"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "write the middleware's Lua (on_request / on_response)"
+msgstr "middleware'in Lua kodunu yazın (on_request / on_response)"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "xds_server connected"
+msgstr "xds_server bağlandı"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "xds_server unreachable"
+msgstr "xds_server erişilemiyor"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "+%{count} endpoint"
+msgid_plural "+%{count} endpoints"
+msgstr[0] "+%{count} uç nokta"
+msgstr[1] "+%{count} uç nokta"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "+%{count} route"
+msgid_plural "+%{count} routes"
+msgstr[0] "+%{count} rota"
+msgstr[1] "+%{count} rota"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "+%{count} service"
+msgid_plural "+%{count} services"
+msgstr[0] "+%{count} hizmet"
+msgstr[1] "+%{count} hizmet"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "~%{count} endpoint"
+msgid_plural "~%{count} endpoints"
+msgstr[0] "~%{count} uç nokta"
+msgstr[1] "~%{count} uç nokta"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "~%{count} route"
+msgid_plural "~%{count} routes"
+msgstr[0] "~%{count} rota"
+msgstr[1] "~%{count} rota"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "~%{count} service"
+msgid_plural "~%{count} services"
+msgstr[0] "~%{count} hizmet"
+msgstr[1] "~%{count} hizmet"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "−%{count} endpoint"
+msgid_plural "−%{count} endpoints"
+msgstr[0] "−%{count} uç nokta"
+msgstr[1] "−%{count} uç nokta"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "−%{count} route"
+msgid_plural "−%{count} routes"
+msgstr[0] "−%{count} rota"
+msgstr[1] "−%{count} rota"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "−%{count} service"
+msgid_plural "−%{count} services"
+msgstr[0] "−%{count} hizmet"
+msgstr[1] "−%{count} hizmet"
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "at most %{n} names"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "list at least one group"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "list at least one user"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "names are at most 128 characters, without control characters"
+msgstr ""
+
+#: lib/envex_web/domain_text.ex
+#, elixir-autogen, elixir-format
+msgid "signin.groups and signin.users need signin=envex"
+msgstr ""

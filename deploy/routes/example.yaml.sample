@@ -1,0 +1,28 @@
+# Routes to backends outside Docker. Copy to <name>.yaml in this directory;
+# envex reads every *.yaml / *.yml here within 2 seconds, no restart.
+# Keys are the label names without "edge." (docs/LABELS.md); nested maps
+# join with dots, lists with commas. Problems show up in the console.
+
+routes:
+  # Route name = service name (lowercase letters, digits, -).
+  nas:
+    host: nas.example.com
+    tls: true
+    backends:                     # [http://]host:port, one or more
+      - 192.168.1.10:5000
+    policies: [office]
+    basicauth:
+      users:
+        me: "$argon2id$..."       # just basicauth-hash me
+
+  # A service on the Docker host itself.
+  grafana:
+    host: grafana.example.com
+    tls: true
+    backends: host.docker.internal:3000
+    signin: envex                 # only for you (envex console account)
+
+policies:
+  office:
+    ipallow: 203.0.113.0/24
+    headers.response.set.x-frame-options: DENY

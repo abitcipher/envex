@@ -1,0 +1,92 @@
+# envex in a Kubernetes cluster: one pod with the control plane (console),
+# the xDS server and Envoy. Ingresses with `ingressClassName: envex` are
+# routed to their pods; `edge.*` annotations are route options
+# (docs/LABELS.md).
+
+images:
+  controlPlane: {repository: envex/control_plane, tag: dev}
+  xdsServer: {repository: envex/xds_server, tag: dev}
+  envoy: {repository: envoyproxy/envoy, tag: v1.40-latest}
+  pullPolicy: IfNotPresent
+
+# The public domain: the console is console.<domain>, and app sign-in sends
+# visitors there.
+domain: localhost
+
+ingressClass:
+  name: envex
+  # Make envex the cluster's default IngressClass (Ingresses without a class).
+  default: false
+
+# Gateway API: HTTPRoutes attached to Gateways of envex's GatewayClass
+# (when the Gateway API CRDs are installed: install them before envex, or
+# restart it afterwards).
+gatewayAPI:
+  enabled: true
+  controllerName: envex.io/gateway-controller
+  # Created when the CRDs are installed at install time.
+  gatewayClass: {create: true, name: envex}
+  # Conditions on our GatewayClasses, Gateways and HTTPRoutes; needs patch
+  # on their status.
+  status: true
+
+# Envoy's entry: 80 and 443. LoadBalancer on clouds and k3s (ServiceLB);
+# NodePort or hostPorts elsewhere.
+service:
+  type: LoadBalancer
+  annotations: {}
+  # Keep the visitor's address (needed for IP allow-lists and rate limits).
+  externalTrafficPolicy: Local
+  nodePorts: {http: null, https: null}
+# Bind 80/443 on the node directly (bare metal without a load balancer).
+hostPorts: false
+# TCP ports published on the edge Service for TCPRoutes (TCP listeners of
+# envex Gateways), e.g. [15432]. They become ENVEX_TCP_PORTS: a TCPRoute
+# on one of them needs an edge.ipallow annotation. Other TCP listener ports
+# are reached inside the cluster only (the envex pod's IP).
+tcp:
+  ports: []
+
+# Written into each Ingress's status (kubectl get ingress shows it); needs
+# patch on ingresses/status. Empty: not written.
+ingressAddress: []
+
+tls:
+  # ACME (Let's Encrypt) for Ingress tls hosts without a Secret.
+  acmeDirectory: ""        # e.g. https://acme-v02.api.letsencrypt.org/directory
+  acmeEmail: ""
+  # Serve the certificates in the TLS Secrets Ingresses and HTTPS listeners
+  # name. Gives envex read access to Secrets of the whole cluster.
+  secrets: false
+
+console:
+  # Sign-in: the hash `just admin-password` prints (or an existing Secret
+  # with the key ENVEX_ADMIN_PASSWORD_HASH). Without any sign-in the console
+  # only answers kubectl port-forward.
+  adminUser: admin
+  adminPasswordHash: ""
+  existingSecret: ""
+  # Route https://console.<domain> through envex itself (an Ingress); needs
+  # a sign-in.
+  public: false
+  # Session signing key; generated once and kept across upgrades when empty.
+  secretKeyBase: ""
+
+# Any other ENVEX_* setting (OIDC, ENVEX_PUBLIC_IPS, ...), see .env.example.
+env: {}
+
+# Users, API tokens, Connector drafts and certificates. Without persistence
+# they are lost when the pod moves (and certificates are issued again).
+persistence:
+  enabled: true
+  size: 1Gi
+  storageClass: ""
+
+resources:
+  controlPlane: {requests: {cpu: 100m, memory: 256Mi}}
+  xdsServer: {requests: {cpu: 50m, memory: 64Mi}}
+  envoy: {requests: {cpu: 100m, memory: 128Mi}}
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

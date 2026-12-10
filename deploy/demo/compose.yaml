@@ -1,0 +1,71 @@
+# Demo apps: how a user project opts in to envex.
+#   docker compose --env-file .env -f deploy/demo/compose.yaml up -d --scale whoami=2
+# Hosts derive from ENVEX_DOMAIN (default: localhost).
+name: envex-demo
+
+services:
+  whoami:
+    image: traefik/whoami:latest
+    networks: [envex_edge]
+    labels:
+      edge.enable: "true"
+      edge.host: "${ENVEX_DOMAIN:-localhost},whoami.${ENVEX_DOMAIN:-localhost}"
+      edge.port: "80"
+      # A named policy, defined once (here; any container may define it) and
+      # used by name below. Replicas define it identically, which is fine.
+      edge.policy.baseline.headers.response.set.x-frame-options: "DENY"
+      edge.policy.baseline.headers.response.set.x-content-type-options: "nosniff"
+      edge.policy.baseline.headers.response.remove: "server"
+      edge.policy.baseline.compress: "true"
+      edge.policies: "baseline"
+
+  api:
+    image: traefik/whoami:latest
+    command: ["--port", "4000", "--name", "api"]
+    networks: [envex_edge]
+    labels:
+      edge.enable: "true"
+      edge.host: "${ENVEX_DOMAIN:-localhost},app.${ENVEX_DOMAIN:-localhost}"
+      edge.path: "/api"
+      edge.strip_prefix: "true"
+      edge.port: "4000"
+      # Named policy plus options for this route only (inline).
+      edge.policies: "baseline"
+      edge.cors.origins: "https://app.example.com"
+      edge.ratelimit: "20/s"
+      edge.ratelimit.burst: "40"
+
+  # Only the documentation network may reach it: everyone else gets 403.
+  guarded:
+    image: traefik/whoami:latest
+    networks: [envex_edge]
+    labels:
+      edge.enable: "true"
+      edge.host: "guarded.${ENVEX_DOMAIN:-localhost}"
+      edge.port: "80"
+      edge.ipallow: "192.0.2.0/24"
+
+  # Basic auth: user "demo", password "demo-password" (a public demo, so
+  # the password is no secret). Make a hash with `just basicauth-hash <user>`;
+  # in a compose file every $ of it is written $$. The rate limit slows
+  # down password guessing.
+  secret:
+    image: traefik/whoami:latest
+    networks: [envex_edge]
+    labels:
+      edge.enable: "true"
+      edge.host: "secret.${ENVEX_DOMAIN:-localhost}"
+      edge.port: "80"
+      edge.basicauth.realm: "envex demo"
+      edge.basicauth.users.demo: "$$argon2id$$v=19$$m=19456,t=2,p=1$$ClgdcZ0OvQaX/eqN9a9V6g$$tq3egqaMe0FGDW7Q3wgDnTn3cMZniCgaWO/O4cQ6qWU"
+      edge.ratelimit: "10/s"
+      edge.ratelimit.burst: "20"
+
+  # Not labelled → must be ignored by envex.
+  hidden:
+    image: traefik/whoami:latest
+    networks: [envex_edge]
+
+networks:
+  envex_edge:
+    external: true

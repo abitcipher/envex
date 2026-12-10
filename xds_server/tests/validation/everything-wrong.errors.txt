@@ -1,0 +1,58 @@
+entrypoints[0].port: 0 is not a valid port
+entrypoints[0].address: "not-an-ip" is not an IP address
+entrypoints[1].name: duplicate name "web"
+certificates[0].sni_hosts[1]: "*" is not a valid SNI host
+certificates[0].files.cert_chain_path: must be an absolute path
+certificates[1].sni_hosts[0]: "A.example.com" is already served by certificate "c1"
+certificates[1].source: a certificate source is required
+certificates[2].sni_hosts: at least one host is required
+challenges[0].host: "*.bad" is not a valid host
+challenges[0].token: must be non-empty base64url
+challenges[0].key_authorization: must be <token>.<thumbprint>
+services[0].endpoints[0].address: "nope" is not an IP address
+services[0].endpoints[0].port: 70000 is not a valid port
+services[0].health_check.http_path: must start with '/'
+services[0].upstream_tls.sni: required unless insecure: it is the name verified in the certificate
+services[1].name: duplicate name "svc"
+services[1].upstream_tls.sni: must be a host name
+tcp_routes[0].port: 0 is not a valid port
+tcp_routes[0].port: port 0 is already in use
+tcp_routes[0].service: unknown service "missing"
+routes[0].servers[0]: server names are lowercase letters, digits and -
+routes[0].wasm[0].module: must be a file name like add_header.wasm
+routes[0].path_rewrite: must be an absolute path (no query, no //)
+routes[0].host_rewrite: must be a host name
+routes[0].hosts: at least one host is required
+routes[0].service: unknown service "missing"
+routes[0].entrypoints[0]: unknown entrypoint "nowhere"
+routes[0].path: "no-slash" must start with '/'
+routes[0].certificate: unknown certificate "unknown-cert"
+routes[0].policy.query_set[0].name: not a query parameter name
+routes[0].policy.query_remove[0]: not a query parameter name
+routes[0].policy.request_headers_set[0]: "Host" is not an allowed header name
+routes[0].policy.request_headers_set[0]: header values must be one line
+routes[0].policy.response_headers_remove[0]: "content-length" is not an allowed header name
+routes[0].policy.ip_allow: at least one network is required
+routes[0].policy.cors: credentials can't be combined with origin *
+routes[0].policy.rate_limit: requests and per_seconds must be positive
+routes[0].policy.rate_limit.burst: must be at least requests
+routes[0].policy.basic_auth.realm: printable ASCII without quotes or backslashes, at most 100
+routes[0].policy.basic_auth.users[0]: hash must be bcrypt or argon2id
+routes[0].policy.basic_auth.users[1]: duplicate user "bob"
+routes[0].policy.basic_auth.users[1]: hash must be bcrypt or argon2id
+routes[0].policy.basic_auth.users[2]: "" is not a valid user name
+routes[0].policy.basic_auth.users[2]: hash must be bcrypt or argon2id
+routes[0].policy.forward_auth.url: "ftp://auth" is not an http(s)://host[:port]/path URL
+routes[0].policy.forward_auth.response_headers[0]: "Bad Header" is not an allowed header name
+routes[0].policy.forward_auth.timeout_ms: at most 60s
+routes[0].policy.retries: at most 10
+routes[1].name: duplicate name "r1"
+routes[1].path_rewrite: needs a prefix or exact path
+routes[1].service: a redirect route has no service
+routes[1].redirect.scheme: must be http or https
+routes[1].redirect.host: must be a host name
+routes[1].redirect.port: must be a port number
+routes[1].redirect.path: must start with '/'
+routes[1].redirect.code: must be 301, 302, 303, 307 or 308
+routes[1].path.regex: must not be empty
+routes[2].strip_prefix: only valid with a prefix path

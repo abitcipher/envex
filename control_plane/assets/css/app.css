@@ -1,0 +1,391 @@
+/* See the Tailwind configuration guide for advanced usage
+   https://tailwindcss.com/docs/configuration */
+
+@import "tailwindcss" source(none);
+/* React Flow (xyflow) default theme; recoloured below through its --xy-* variables. */
+@import "../node_modules/@xyflow/react/dist/style.css";
+@import "phoenix-colocated/envex/colocated.css";
+@source "../css";
+@source "../js";
+@source "../ts";
+@source "../../lib/envex_web";
+/* Required for Tailwind to automatically pick up changes in colocated CSS files in dev */
+@source "../../_build/dev/phoenix-colocated/envex/*/";
+
+/* A Tailwind plugin that makes "hero-#{ICON}" classes available.
+   The heroicons installation itself is managed by your mix.exs */
+@plugin "../vendor/heroicons";
+
+/* daisyUI Tailwind Plugin. */
+@plugin "daisyui/packages/bundle/daisyui" {
+  themes: false;
+}
+
+/* daisyUI theme plugin.
+  We ship with two themes, a light one inspired on Phoenix colors and a dark one inspired
+  on Elixir colors. Build your own at: https://daisyui.com/theme-generator/ */
+@plugin "daisyui/packages/bundle/daisyui-theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: oklch(20.5% 0.018 255);
+  --color-base-200: oklch(17% 0.016 255);
+  --color-base-300: oklch(27% 0.02 255);
+  --color-base-content: oklch(93% 0.012 255);
+  --color-primary: oklch(78% 0.13 205);
+  --color-primary-content: oklch(20% 0.04 220);
+  --color-secondary: oklch(58% 0.233 277.117);
+  --color-secondary-content: oklch(96% 0.018 272.314);
+  --color-accent: oklch(60% 0.25 292.717);
+  --color-accent-content: oklch(96% 0.016 293.756);
+  --color-neutral: oklch(32% 0.02 255);
+  --color-neutral-content: oklch(92% 0.01 255);
+  --color-info: oklch(72% 0.12 240);
+  --color-info-content: oklch(18% 0.03 240);
+  --color-success: oklch(74% 0.15 160);
+  --color-success-content: oklch(20% 0.04 160);
+  --color-warning: oklch(80% 0.15 80);
+  --color-warning-content: oklch(22% 0.05 80);
+  --color-error: oklch(68% 0.19 22);
+  --color-error-content: oklch(98% 0.01 22);
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "daisyui/packages/bundle/daisyui-theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(99.5% 0.002 255);
+  --color-base-200: oklch(97% 0.005 255);
+  --color-base-300: oklch(91% 0.008 255);
+  --color-base-content: oklch(24% 0.02 255);
+  --color-primary: oklch(52% 0.13 225);
+  --color-primary-content: oklch(98% 0.01 225);
+  --color-secondary: oklch(55% 0.027 264.364);
+  --color-secondary-content: oklch(98% 0.002 247.839);
+  --color-accent: oklch(0% 0 0);
+  --color-accent-content: oklch(100% 0 0);
+  --color-neutral: oklch(40% 0.02 255);
+  --color-neutral-content: oklch(98% 0.005 255);
+  --color-info: oklch(55% 0.15 250);
+  --color-info-content: oklch(98% 0.01 250);
+  --color-success: oklch(56% 0.13 160);
+  --color-success-content: oklch(98% 0.01 160);
+  --color-warning: oklch(66% 0.16 65);
+  --color-warning-content: oklch(20% 0.04 65);
+  --color-error: oklch(56% 0.2 25);
+  --color-error-content: oklch(98% 0.01 25);
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Add variants based on LiveView classes */
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+
+/* Use the data attribute for dark mode  */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Make LiveView wrapper divs transparent for layout */
+[data-phx-session], [data-phx-teleported-src] { display: contents }
+
+/* This file is for your main application CSS */
+
+/* ── envex console ─────────────────────────────────────────────────────────── */
+
+/* Main menu: a column of icons at the inline-start edge, or opened with
+   labels (<html data-menu="open">, Layouts.app's .MainMenu hook). On wide
+   screens the open menu pushes the content; below 64rem it slides over it. */
+:root { --ex-menu-rail: 4rem; --ex-menu-wide: 15rem; }
+.ex-menu {
+  position: fixed; inset-block: 0; inset-inline-start: 0; z-index: 40;
+  inline-size: var(--ex-menu-rail);
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  transition: inline-size 200ms ease, box-shadow 200ms ease;
+}
+.ex-content { padding-inline-start: var(--ex-menu-rail); transition: padding-inline-start 200ms ease; }
+:root[data-menu="open"] .ex-menu { inline-size: var(--ex-menu-wide); }
+/* Collapsed: icons only; the labels stay for screen readers. */
+:root:not([data-menu="open"]) .ex-menu .ex-menu-label {
+  position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+:root:not([data-menu="open"]) .ex-menu-open-only,
+:root[data-menu="open"] .ex-menu-closed-only { display: none; }
+:root:not([data-menu="open"]) .ex-menu .ex-menu-item { justify-content: center; padding-inline: 0; }
+.ex-menu-backdrop { display: none; }
+@media (min-width: 64rem) {
+  :root[data-menu="open"] .ex-content { padding-inline-start: var(--ex-menu-wide); }
+}
+@media (width < 64rem) {
+  :root[data-menu="open"] .ex-menu { box-shadow: 0 0 2rem color-mix(in oklab, black 25%, transparent); }
+  :root[data-menu="open"] .ex-menu-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 35;
+    background: color-mix(in oklab, black 30%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex-menu, .ex-content { transition: none; }
+}
+
+:root { font-feature-settings: "cv11", "ss01"; }
+.font-mono, code, pre { font-variant-ligatures: none; }
+
+/* Data tables: semantic <table> inside a focusable, labelled scroll region.
+   The header row stays visible while scrolling. In narrow containers rows
+   become cards, with column labels taken from each cell's data-label. */
+.ex-table-wrap {
+  overflow: auto;
+  max-block-size: min(70vh, 48rem);
+  container-type: inline-size;
+  border-radius: var(--radius-box);
+  border: 1px solid var(--color-base-300);
+}
+.ex-table-wrap:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.ex-table { inline-size: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.875rem; }
+.ex-table thead { position: sticky; inset-block-start: 0; z-index: 1; }
+.ex-table thead th {
+  background: var(--color-base-200);
+  font-weight: 500; font-size: 0.75rem; letter-spacing: 0.02em; text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
+  text-align: start; padding: 0.625rem 0.875rem; border-block-end: 1px solid var(--color-base-300);
+  white-space: nowrap;
+}
+.ex-table tbody :is(th, td) { padding: 0.625rem 0.875rem; border-block-end: 1px solid var(--color-base-300); vertical-align: top; text-align: start; }
+.ex-table tbody th { font-weight: 500; }
+.ex-table tbody tr:last-child :is(th, td) { border-block-end: 0; }
+.ex-table tbody tr { transition: background-color 120ms ease; }
+.ex-table tbody tr:hover { background: color-mix(in oklab, var(--color-base-200) 70%, transparent); }
+
+@container (width < 640px) {
+  .ex-table, .ex-table tbody, .ex-table tr, .ex-table th, .ex-table td { display: block; }
+  .ex-table thead { display: none; }
+  .ex-table tbody tr { border-block-end: 1px solid var(--color-base-300); padding-block: 0.5rem; }
+  .ex-table tbody :is(th, td) { border: 0; padding-block: 0.25rem; }
+  .ex-table tbody th { background: var(--color-base-200); }
+  .ex-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-size: 0.75rem; color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+  }
+}
+
+/* Topology island */
+/* Classic renderer only: React Flow sizes its own SVG layers. */
+.ex-topology [data-canvas] > svg { display: block; inline-size: 100%; block-size: auto; }
+.ex-topology .link { fill: none; stroke: color-mix(in oklab, var(--color-base-content) 22%, transparent); stroke-width: 1.25; transition: stroke 150ms ease, opacity 150ms ease; }
+.ex-topology .node rect { fill: var(--color-base-100); stroke: var(--color-base-300); stroke-width: 1; transition: stroke 150ms ease; }
+.ex-topology .node .label { fill: var(--color-base-content); font-size: 12px; }
+.ex-topology .node .sublabel { fill: color-mix(in oklab, var(--color-base-content) 55%, transparent); font-size: 10.5px; }
+.ex-topology .node .dot-ok { fill: var(--color-success); }
+.ex-topology .node .dot-warning { fill: var(--color-warning); }
+.ex-topology .node .dot-error { fill: var(--color-error); }
+.ex-topology .col-title { fill: color-mix(in oklab, var(--color-base-content) 50%, transparent); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+.ex-topology.has-focus .link:not(.on) { opacity: 0.12; }
+.ex-topology.has-focus .node:not(.on) { opacity: 0.35; }
+.ex-topology .link.on { stroke: var(--color-primary); stroke-width: 1.75; }
+.ex-topology .node.on rect { stroke: var(--color-primary); }
+.ex-topology .node:focus-visible rect { stroke: var(--color-primary); stroke-width: 2; }
+
+/* Diff island */
+.ex-diff { font-size: 12px; line-height: 1.55; }
+.ex-diff .ln { color: color-mix(in oklab, var(--color-base-content) 40%, transparent); user-select: none; text-align: end; padding-inline: 0.5rem; }
+.ex-diff .add { background: color-mix(in oklab, var(--color-success) 16%, transparent); }
+.ex-diff .del { background: color-mix(in oklab, var(--color-error) 14%, transparent); }
+.ex-diff .fold { color: color-mix(in oklab, var(--color-base-content) 55%, transparent); background: var(--color-base-200); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
+
+/* ── shadcn/ui tokens, mapped onto the daisyUI theme ───────────────────────────
+   React islands use shadcn/ui class names (bg-card, text-muted-foreground…).
+   They resolve to the same daisyUI variables the HEEx pages use, so both
+   follow the light/dark/system theme. `primary` and `secondary` stay daisyUI's. */
+@theme inline {
+  --color-background: var(--color-base-100);
+  --color-foreground: var(--color-base-content);
+  --color-card: var(--color-base-100);
+  --color-card-foreground: var(--color-base-content);
+  --color-popover: var(--color-base-100);
+  --color-popover-foreground: var(--color-base-content);
+  --color-primary-foreground: var(--color-primary-content);
+  --color-muted: var(--color-base-200);
+  --color-muted-foreground: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+  --color-border: var(--color-base-300);
+  --color-input: var(--color-base-300);
+  --color-ring: var(--color-primary);
+  --color-destructive: var(--color-error);
+}
+
+/* React Flow, themed from the same variables */
+.ex-flow .react-flow {
+  --xy-background-color: transparent;
+  --xy-background-pattern-dots-color: color-mix(in oklab, var(--color-base-content) 18%, transparent);
+  --xy-edge-stroke: color-mix(in oklab, var(--color-base-content) 30%, transparent);
+  --xy-edge-stroke-width: 1.5;
+  --xy-node-background-color: transparent;
+  --xy-node-border: none;
+  --xy-node-boxshadow-hover: none;
+  --xy-node-boxshadow-selected: none;
+  --xy-minimap-background-color: var(--color-base-200);
+  --xy-minimap-mask-background-color: color-mix(in oklab, var(--color-base-100) 70%, transparent);
+  --xy-minimap-node-background-color: var(--color-base-300);
+  --xy-controls-button-background-color: var(--color-base-100);
+  --xy-controls-button-background-color-hover: var(--color-base-200);
+  --xy-controls-button-color: var(--color-base-content);
+  --xy-controls-button-color-hover: var(--color-base-content);
+  --xy-controls-button-border-color: var(--color-base-300);
+  --xy-controls-box-shadow: none;
+}
+.ex-flow .react-flow__node { padding: 0; width: auto; border-radius: 0.75rem; }
+.ex-flow .react-flow__node-column { pointer-events: none; }
+.ex-flow .react-flow__controls { border: 1px solid var(--color-base-300); border-radius: var(--radius-field); overflow: hidden; }
+.ex-flow .react-flow__minimap { border: 1px solid var(--color-base-300); border-radius: var(--radius-box); overflow: hidden; }
+.ex-flow .react-flow__edge-path { transition: stroke 150ms ease, opacity 150ms ease; }
+.ex-flow .react-flow__edge-path.lit { stroke: var(--color-primary); stroke-width: 2.25; }
+.ex-flow .react-flow__edge-path.dim { opacity: 0.15; }
+.ex-flow .react-flow__edge-path.draining { stroke: var(--color-warning); stroke-dasharray: 4 4; }
+.ex-flow.reduce-motion .react-flow__edge.animated path { animation: none; }
+
+/* Settings: "System (currently light|dark)" follows the OS preference live,
+   with no JS. */
+.ex-sys-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  .ex-sys-light { display: none; }
+  .ex-sys-dark { display: inline; }
+}
+
+/* Copy button feedback: icon swap + status text (not colour alone). */
+.ex-copy .ex-copied-icon { display: none; }
+.ex-copy[data-copied] .ex-copy-icon { display: none; }
+.ex-copy[data-copied] .ex-copied-icon { display: inline-block; }
+.ex-copy-tip { opacity: 0; transition: opacity 150ms; }
+.ex-copy[data-copied] + .ex-copy-tip, .ex-copy[data-failed] + .ex-copy-tip { opacity: 1; }
+.ex-copy[data-failed] + .ex-copy-tip { color: var(--color-error); }
+@media (prefers-reduced-motion: reduce) { .ex-copy-tip { transition: none; } }
+
+/* Traffic sparklines: past seconds recessive, the current one in the accent. */
+.ex-spark-base { stroke: color-mix(in oklab, var(--color-base-content) 15%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ex-spark-bar { fill: color-mix(in oklab, var(--color-base-content) 30%, transparent); }
+.ex-spark-now { fill: var(--color-primary); }
+.ex-spark-hit { fill: transparent; }
+.ex-spark-col:hover .ex-spark-bar { fill: color-mix(in oklab, var(--color-base-content) 60%, transparent); }
+@media (forced-colors: active) { .ex-spark-bar, .ex-spark-now { fill: CanvasText; } }
+
+/* Live traffic on topology links: width = rate (set inline), red = 5xx > 1%. */
+.ex-topology .link.busy, .ex-flow .react-flow__edge-path.busy { stroke: color-mix(in oklab, var(--color-primary) 55%, var(--color-base-content) 10%); }
+.ex-topology .link.erroring, .ex-flow .react-flow__edge-path.erroring { stroke: var(--color-error); }
+.ex-topology .link { pointer-events: stroke; }
+
+/* ── Abris: a framed short explanation ──────────────────────────────────────
+   Thin outline, slightly rounded. The text starts at the normal padding; the
+   title sits in the bottom-end corner (bottom-left in RTL) on a 75%-transparent
+   backing, painted above the text if the two ever overlap.
+   "Rainbow glowy hover effect for abris": abris.js sets --abris-x/--abris-y
+   (pointer, relative to the frame) and --abris-on (1 when the pointer is
+   near; `.abris-glow` gives any 1px-bordered card the effect alone). Only the outline lights up, in a rainbow around the pointer, plus a
+   faint halo outside it; nothing glows under the pointer. */
+.abris {
+  position: relative;
+  isolation: isolate;
+  padding: 0.625rem 0.75rem 1.5rem;
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 16%, transparent);
+  border-radius: 0.5rem;
+}
+.abris-title {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  padding: 0.125rem 0.5rem;
+  border-start-start-radius: 0.375rem;
+  border-end-end-radius: calc(0.5rem - 1px);
+  background: color-mix(in oklab, var(--color-base-100) 25%, transparent);
+  font-weight: 600;
+  color: var(--color-base-content);
+}
+.abris::before, .abris::after, .abris-glow::before, .abris-glow::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg at var(--abris-x, 50%) var(--abris-y, 50%),
+    #ff3d3d, #ff9f1a, #ffe14d, #4dff88, #33d6ff, #5b6cff, #c04dff, #ff3d3d);
+  mask:
+    radial-gradient(var(--abris-r, 9rem) circle at var(--abris-x, 50%) var(--abris-y, 50%), #000, transparent 70%),
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: intersect, exclude, add;
+  opacity: var(--abris-on, 0);
+  transition: opacity 300ms ease;
+}
+.abris::before, .abris-glow::before { inset: -1px; padding: 1px; z-index: 2; }
+.abris::after, .abris-glow::after { inset: -4px; padding: 3px; --abris-r: 7rem; opacity: calc(var(--abris-on, 0) * 0.3); }
+/* The effect alone, for existing cards with a 1px border (e.g. Settings panels). */
+.abris-glow { position: relative; --abris-r: 14rem; }
+.abris-glow::after { --abris-r: 11rem; }
+@media (forced-colors: active) { .abris::before, .abris::after, .abris-glow::before, .abris-glow::after { display: none; } }
+
+/* ── Scripts and writing direction ───────────────────────────────────────────
+   Font stacks per language, the system fonts first: no font is downloaded.
+   For Chinese and Japanese the order matters, since the same characters are
+   drawn differently. */
+html:lang(ar),
+html:lang(ur) {
+  --font-sans: "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro", system-ui, sans-serif;
+}
+html:lang(yi) {
+  --font-sans: "Noto Sans Hebrew", "Segoe UI", "Arial Hebrew", Arial, system-ui, sans-serif;
+}
+html:lang(hi) {
+  --font-sans: "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", Mangal, system-ui, sans-serif;
+}
+html:lang(bn) {
+  --font-sans: "Noto Sans Bengali", "Nirmala UI", "Kohinoor Bangla", Vrinda, system-ui, sans-serif;
+}
+html:lang(ja) {
+  --font-sans: "Hiragino Sans", "Yu Gothic UI", Meiryo, "Noto Sans CJK JP", "Noto Sans JP", system-ui, sans-serif;
+}
+html:lang(zh-CN) {
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", system-ui, sans-serif;
+}
+html:lang(ar),
+html:lang(ur),
+html:lang(yi),
+html:lang(hi),
+html:lang(bn),
+html:lang(ja),
+html:lang(zh-CN) {
+  --default-font-family: var(--font-sans);
+}
+/* Hints in a text box are prose, not code. */
+::placeholder {
+  font-family: var(--font-sans);
+}
+
+/* In right-to-left pages, code, host names, paths and what people type take
+   their direction from their own first letter: "/api" stays "/api", an
+   Arabic hint stays right to left. */
+:where(code, kbd, samp, pre, .font-mono, input, textarea):dir(rtl) {
+  unicode-bidi: plaintext;
+}
+/* …while still lining up with the right-to-left text around them. */
+:where(code, kbd, samp, .font-mono):dir(rtl) {
+  text-align: right;
+}

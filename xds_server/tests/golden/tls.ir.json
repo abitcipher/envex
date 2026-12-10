@@ -1,0 +1,34 @@
+{
+  "generation": "3",
+  "entrypoints": [
+    { "name": "web", "port": 8080, "protocol": "ENTRYPOINT_PROTOCOL_HTTP" },
+    { "name": "websecure", "port": 8443, "protocol": "ENTRYPOINT_PROTOCOL_HTTPS" }
+  ],
+  "services": [
+    {
+      "name": "shop",
+      "protocol": "UPSTREAM_PROTOCOL_HTTP1",
+      "lbPolicy": "LB_POLICY_ROUND_ROBIN",
+      "endpoints": [{ "address": "172.30.0.21", "port": 80, "health": "ENDPOINT_HEALTH_HEALTHY" }]
+    },
+    {
+      "name": "blog",
+      "protocol": "UPSTREAM_PROTOCOL_HTTP1",
+      "lbPolicy": "LB_POLICY_ROUND_ROBIN",
+      "endpoints": [{ "address": "172.30.0.22", "port": 80, "health": "ENDPOINT_HEALTH_HEALTHY" }]
+    }
+  ],
+  "routes": [
+    { "name": "shop", "hosts": ["shop.example.com"], "service": "shop",
+      "certificate": "shop.example.com", "httpsRedirect": true },
+    { "name": "blog", "hosts": ["blog.example.com"], "service": "blog" }
+  ],
+  "certificates": [
+    { "name": "shop.example.com", "sniHosts": ["shop.example.com"],
+      "files": { "certChainPath": "/var/lib/envex/certs/shop.example.com/1a2b/fullchain.pem",
+                 "privateKeyPath": "/var/lib/envex/certs/shop.example.com/1a2b/privkey.pem" } }
+  ],
+  "challenges": [
+    { "host": "blog.example.com", "token": "tok_EN-1", "keyAuthorization": "tok_EN-1.thumb_PRINT" }
+  ]
+}

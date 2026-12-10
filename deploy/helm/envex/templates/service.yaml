@@ -1,0 +1,52 @@
+# Envoy: the way in for every routed app.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "envex.name" . }}-edge
+  namespace: {{ .Release.Namespace }}
+  labels: {{- include "envex.labels" . | nindent 4 }}
+  {{- with .Values.service.annotations }}
+  annotations: {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ .Values.service.type }}
+  {{- if ne .Values.service.type "ClusterIP" }}
+  externalTrafficPolicy: {{ .Values.service.externalTrafficPolicy }}
+  {{- end }}
+  selector: {{- include "envex.selector" . | nindent 4 }}
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      {{- with .Values.service.nodePorts.http }}
+      nodePort: {{ . }}
+      {{- end }}
+    - name: https
+      port: 443
+      targetPort: https
+      {{- with .Values.service.nodePorts.https }}
+      nodePort: {{ . }}
+      {{- end }}
+    {{- range .Values.tcp.ports }}
+    - name: tcp-{{ . }}
+      port: {{ . }}
+      targetPort: {{ . }}
+    {{- end }}
+{{- if .Values.console.public }}
+---
+# The console's backend for its Ingress (console.public). Without it the
+# console listens on localhost only: kubectl port-forward.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "envex.name" . }}-console
+  namespace: {{ .Release.Namespace }}
+  labels: {{- include "envex.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector: {{- include "envex.selector" . | nindent 4 }}
+  ports:
+    - name: console
+      port: 4000
+      targetPort: console
+{{- end }}

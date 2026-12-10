@@ -1,0 +1,187 @@
+defmodule Envex.Labels.Tcp do
+  @moduledoc """
+  TCP routes from labels: `edge.tcp.<name>.<key>`.
+
+      edge.tcp.mysql.port: "3307"          # Envoy listens here (required)
+      edge.tcp.mysql.target_port: "3306"   # the container's port (default: its one exposed port)
+      edge.tcp.mysql.ipallow: "10.0.0.0/8" # who may connect (required on a published port)
+      edge.tcp.mysql.network: "..."        # which of the container's networks
+      edge.tcp.mysql.backend.tls: "true"   # + .servername / .insecure, as for HTTP
+      edge.tcp.mysql.servers: "main"       # which servers listen (default: all)
+      edge.tcp.mysql.weight: "2"           # this replica's share (1-128, default 1)
+
+  Route files and the Connector produce the same labels. Pure.
+  """
+
+  alias Envex.Diagnostic
+
+  defmodule Spec do
+    @moduledoc "One TCP route asked for by a workload."
+    @type t :: %__MODULE__{}
+    defstruct [
+      :name,
+      :port,
+      :target_port,
+      :network,
+      ip_allow: [],
+      weight: 1,
+      backend_tls: false,
+      backend_tls_servername: nil,
+      backend_tls_insecure: false,
+      servers: []
+    ]
+  end
+
+  @keys ~w(port target_port ipallow network backend.tls backend.tls.servername backend.tls.insecure servers
+            weight)
+  @name ~r/^[a-z0-9][a-z0-9-]{0,40}$/
+
+  def keys, do: @keys
+
+  @doc "Does this workload ask for any TCP route?"
+  def any?(labels, prefix),
+    do: Enum.any?(labels, fn {k, _} -> String.starts_with?(k, prefix <> "tcp.") end)
+
+  @doc "The workload's TCP routes, and problems with them."
+  @spec parse(%{String.t() => String.t()}, String.t()) :: {[Spec.t()], [Diagnostic.t()]}
+  def parse(labels, prefix \\ "edge.") do
+    {grouped, unknown} =
+      Enum.reduce(labels, {%{}, []}, fn {key, value}, {acc, bad} ->
+        case String.split(key, prefix <> "tcp.", parts: 2) do
+          ["", rest] ->
+            case String.split(rest, ".", parts: 2) do
+              [name, k] when k in @keys ->
+                {Map.update(acc, name, %{k => value}, &Map.put(&1, k, value)), bad}
+
+              _ ->
+                {acc, [key | bad]}
+            end
+
+          _ ->
+            {acc, bad}
+        end
+      end)
+
+    unknown_diags =
+      for key <- Enum.sort(unknown),
+          do: Diagnostic.warning(:unknown_label, "unknown label #{inspect(key)} ignored (typo?)")
+
+    {specs, diags} =
+      grouped
+      |> Enum.sort()
+      |> Enum.map(fn {name, kv} -> build(name, kv) end)
+      |> Enum.reduce({[], []}, fn
+        {:ok, s}, {ok, ds} -> {[s | ok], ds}
+        {:error, d}, {ok, ds} -> {ok, ds ++ d}
+      end)
+
+    {Enum.reverse(specs), unknown_diags ++ diags}
+  end
+
+  defp build(name, kv) do
+    ctx = [route: "tcp." <> name]
+
+    results = [
+      check(Regex.match?(@name, name), "tcp route names are lowercase letters, digits and -"),
+      req_port(kv["port"], "port"),
+      opt_port(kv["target_port"], "target_port"),
+      ipallow(kv["ipallow"]),
+      opt_bool(kv["backend.tls"], "backend.tls"),
+      opt_bool(kv["backend.tls.insecure"], "backend.tls.insecure"),
+      if(kv["servers"], do: Envex.Labels.server_names(kv["servers"]), else: {:ok, []}),
+      weight(kv["weight"])
+    ]
+
+    case for({:error, msg} <- results, do: msg) do
+      [] ->
+        [
+          _,
+          {:ok, port},
+          {:ok, target},
+          {:ok, cidrs},
+          {:ok, tls},
+          {:ok, insecure},
+          {:ok, servers},
+          {:ok, weight}
+        ] = results
+
+        servername =
+          kv["backend.tls.servername"] &&
+            String.downcase(String.trim(kv["backend.tls.servername"]))
+
+        cond do
+          tls and is_nil(servername) and not insecure ->
+            {:error,
+             [
+               Diagnostic.error(
+                 :invalid_label,
+                 "backend.tls needs backend.tls.servername or backend.tls.insecure=true",
+                 ctx
+               )
+             ]}
+
+          true ->
+            {:ok,
+             %Spec{
+               name: name,
+               port: port,
+               target_port: target,
+               network: kv["network"] && String.trim(kv["network"]),
+               ip_allow: cidrs,
+               backend_tls: tls,
+               backend_tls_servername: servername,
+               backend_tls_insecure: insecure,
+               servers: servers,
+               weight: weight
+             }}
+        end
+
+      msgs ->
+        {:error, for(m <- msgs, do: Diagnostic.error(:invalid_label, "tcp.#{name}: #{m}", ctx))}
+    end
+  end
+
+  defp check(true, _), do: :ok
+  defp check(false, msg), do: {:error, msg}
+
+  defp req_port(nil, key), do: {:error, "#{key} is required"}
+  defp req_port(v, key), do: opt_port(v, key)
+
+  defp opt_port(nil, _), do: {:ok, nil}
+
+  defp opt_port(v, key) do
+    case Integer.parse(String.trim(v)) do
+      {p, ""} when p in 1..65_535 -> {:ok, p}
+      _ -> {:error, "#{key} must be a port (1-65535)"}
+    end
+  end
+
+  defp weight(nil), do: {:ok, 1}
+
+  defp weight(v) do
+    case Integer.parse(String.trim(v)) do
+      {w, ""} when w in 1..128 -> {:ok, w}
+      _ -> {:error, "weight must be an integer 1-128"}
+    end
+  end
+
+  defp opt_bool(nil, _), do: {:ok, false}
+
+  defp opt_bool(v, key) do
+    case String.downcase(String.trim(v)) do
+      t when t in ~w(true 1 yes on) -> {:ok, true}
+      f when f in ~w(false 0 no off) -> {:ok, false}
+      _ -> {:error, "#{key} must be true or false"}
+    end
+  end
+
+  # Same rules as the HTTP ipallow option.
+  defp ipallow(nil), do: {:ok, []}
+
+  defp ipallow(v) do
+    case Envex.Policy.parse(%{"ipallow" => v}) do
+      {:ok, %{ip_allow: cidrs}} -> {:ok, cidrs}
+      {:error, [msg | _]} -> {:error, msg}
+    end
+  end
+end

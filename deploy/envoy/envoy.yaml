@@ -1,0 +1,98 @@
+# Envex Envoy bootstrap.
+# Static on purpose: Envoy only knows who it is and where the xDS server is.
+# Listeners, routes, clusters, endpoints and secrets all arrive over ADS.
+#
+# node.id / node.cluster are overridden per instance with
+#   --service-node <id> --service-cluster <cluster>
+# xds_server keys its per-node state on node.id.
+
+node:
+  id: envoy-edge-0
+  cluster: main  # the server; overridden by --service-cluster (ENVEX_SERVER)
+  metadata:
+    envex.role: edge
+
+admin:
+  # Reachable only on the internal network. compose publishes it to 127.0.0.1.
+  # The control-plane UI proxies a read-only GET allowlist.
+  address:
+    socket_address: { address: 0.0.0.0, port_value: 9901 }
+
+dynamic_resources:
+  ads_config:
+    api_type: GRPC
+    transport_api_version: V3
+    set_node_on_first_message_only: true
+    grpc_services:
+      - envoy_grpc:
+          cluster_name: xds_cluster
+          # Reconnect quickly after an xds_server restart. The default backoff
+          # grows to 30s, which delays the next config change.
+          retry_policy:
+            retry_back_off:
+              base_interval: 0.25s
+              max_interval: 5s
+  cds_config:
+    resource_api_version: V3
+    ads: {}
+  lds_config:
+    resource_api_version: V3
+    ads: {}
+
+static_resources:
+  clusters:
+    - name: xds_cluster
+      type: STRICT_DNS
+      dns_lookup_family: V4_ONLY
+      # While xds_server restarts its name doesn't resolve; look again soon,
+      # not after the default 5s. Basic-auth routes wait for it (ext_authz
+      # goes over this cluster), as does the next config change.
+      dns_refresh_rate: 1s
+      dns_failure_refresh_rate:
+        base_interval: 0.25s
+        max_interval: 1s
+      connect_timeout: 1s
+      typed_extension_protocol_options:
+        envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+          "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+          explicit_http_config:
+            http2_protocol_options:
+              connection_keepalive:
+                interval: 30s
+                timeout: 5s
+      load_assignment:
+        cluster_name: xds_cluster
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address: { address: xds_server, port_value: 18000 }
+
+# Stats are pushed to xds_server on every flush (no admin polling): server
+# and cluster gauges, with health per endpoint (clusters set
+# track_cluster_stats.per_endpoint_stats). Access logs come per listener (LDS).
+stats_flush_interval: 5s
+stats_sinks:
+  - name: envoy.stat_sinks.metrics_service
+    typed_config:
+      "@type": type.googleapis.com/envoy.config.metrics.v3.MetricsServiceConfig
+      transport_api_version: V3
+      emit_tags_as_labels: true
+      grpc_service:
+        envoy_grpc:
+          cluster_name: xds_cluster
+
+# Caps downstream connections. Without this, recent Envoy versions log an
+# "unbounded" warning at startup.
+overload_manager:
+  resource_monitors:
+    - name: envoy.resource_monitors.global_downstream_max_connections
+      typed_config:
+        "@type": type.googleapis.com/envoy.extensions.resource_monitors.downstream_connections.v3.DownstreamConnectionsConfig
+        max_active_downstream_connections: 50000
+
+layered_runtime:
+  layers:
+    - name: static
+      static_layer:
+        envoy.reloadable_features.http_reject_path_with_fragment: true

@@ -1,0 +1,80 @@
+# Sign-in demos (HTTPS, so meant for a server with ACME on):
+#   just sso-demo        (makes secrets on first run, then starts this)
+#
+#   https://sso.<domain>     whoami behind Authelia (forward auth)
+#   https://auth.<domain>    the Authelia login portal
+#   https://signin.<domain>  whoami behind envex sign-in (the console account)
+#   https://signin.<domain>/staff  the same, only for the group "demo"
+#                            (single sign-on; same host, no new certificate)
+#
+# The Authelia user is "demo"; its random password is in
+# deploy/sso-demo/secrets/demo-password (on the server, never in git).
+name: envex-sso-demo
+
+services:
+  authelia:
+    image: authelia/authelia:4.39
+    networks: [envex_edge]
+    environment:
+      ENVEX_DOMAIN: ${ENVEX_DOMAIN:?set ENVEX_DOMAIN}
+      X_AUTHELIA_CONFIG_FILTERS: template
+      AUTHELIA_SESSION_SECRET_FILE: /secrets/session
+      AUTHELIA_STORAGE_ENCRYPTION_KEY_FILE: /secrets/storage
+      AUTHELIA_IDENTITY_VALIDATION_RESET_PASSWORD_JWT_SECRET_FILE: /secrets/jwt
+    volumes:
+      - ./configuration.yml:/config/configuration.yml:ro
+      - ./secrets/users.yml:/config/users.yml:ro
+      - ./secrets:/secrets:ro
+      - authelia-data:/data
+    labels:
+      edge.enable: "true"
+      edge.host: "auth.${ENVEX_DOMAIN}"
+      edge.port: "9091"
+      edge.tls: "true"
+      # No edge.ratelimit: the portal loads ~40 scripts at once, and a low
+      # limit would break it. Authelia limits password guessing itself
+      # (regulation in configuration.yml).
+    restart: unless-stopped
+
+  sso:
+    image: traefik/whoami:latest
+    networks: [envex_edge]
+    labels:
+      edge.enable: "true"
+      edge.host: "sso.${ENVEX_DOMAIN}"
+      edge.port: "80"
+      edge.tls: "true"
+      edge.forwardauth.url: "http://authelia:9091/api/authz/forward-auth"
+      edge.forwardauth.response_headers: "Remote-User, Remote-Groups, Remote-Email, Remote-Name"
+    restart: unless-stopped
+
+  signin:
+    image: traefik/whoami:latest
+    networks: [envex_edge]
+    labels:
+      edge.enable: "true"
+      edge.host: "signin.${ENVEX_DOMAIN}"
+      edge.port: "80"
+      edge.tls: "true"
+      edge.signin: "envex"
+    restart: unless-stopped
+
+  staff:
+    image: traefik/whoami:latest
+    networks: [envex_edge]
+    labels:
+      edge.enable: "true"
+      edge.host: "signin.${ENVEX_DOMAIN}"
+      edge.path: "/staff"
+      edge.port: "80"
+      edge.tls: "true"
+      edge.signin: "envex"
+      edge.signin.groups: "demo"
+    restart: unless-stopped
+
+volumes:
+  authelia-data:
+
+networks:
+  envex_edge:
+    external: true

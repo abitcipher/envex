@@ -1,0 +1,21 @@
+envex is running in {{ .Release.Namespace }}.
+
+Route an app: an Ingress with `ingressClassName: {{ .Values.ingressClass.name }}`
+(options as edge.* annotations, see docs/LABELS.md).
+{{- if .Values.gatewayAPI.enabled }}
+Or an HTTPRoute attached to a Gateway with `gatewayClassName: {{ .Values.gatewayAPI.gatewayClass.name }}`
+{{- if not (.Capabilities.APIVersions.Has "gateway.networking.k8s.io/v1/GatewayClass") }}
+(the Gateway API CRDs aren't installed: install them, then upgrade this
+release and restart envex)
+{{- end }}.
+{{- end }}
+
+Where traffic enters:
+  kubectl -n {{ .Release.Namespace }} get service {{ include "envex.name" . }}-edge
+
+The console:
+  kubectl -n {{ .Release.Namespace }} port-forward deployment/{{ include "envex.name" . }} 4000
+  then open http://localhost:4000
+{{- if .Values.console.public }}
+  or https://console.{{ .Values.domain }}
+{{- end }}

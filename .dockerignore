@@ -1,0 +1,7 @@
+**/target
+**/_build
+**/deps
+**/node_modules
+.git
+deploy/certs
+.env

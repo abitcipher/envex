@@ -1,0 +1,28 @@
+{
+  "generation": "1",
+  "entrypoints": [
+    { "name": "web", "address": "0.0.0.0", "port": 8080, "protocol": "ENTRYPOINT_PROTOCOL_HTTP" }
+  ],
+  "services": [
+    {
+      "name": "demo-whoami",
+      "protocol": "UPSTREAM_PROTOCOL_HTTP1",
+      "lbPolicy": "LB_POLICY_ROUND_ROBIN",
+      "endpoints": [
+        { "address": "172.30.0.11", "port": 80, "health": "ENDPOINT_HEALTH_HEALTHY",
+          "origin": { "provider": "docker", "ref": "whoami-1" } },
+        { "address": "172.30.0.12", "port": 80, "health": "ENDPOINT_HEALTH_HEALTHY",
+          "origin": { "provider": "docker", "ref": "whoami-2" } }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "name": "demo-whoami/default",
+      "hosts": ["whoami.localhost"],
+      "path": { "prefix": "/" },
+      "service": "demo-whoami",
+      "entrypoints": ["web"]
+    }
+  ]
+}

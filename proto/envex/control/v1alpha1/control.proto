@@ -1,0 +1,581 @@
+// Envex control API: the contract between control_plane (Elixir, client)
+// and xds_server (Rust, server).
+//
+// Elixir sends a *domain-level* intermediate representation (IR).
+// Rust owns translation to Envoy resources, versioning and the ADS protocol.
+// Nothing Envoy-specific belongs in this file. If a field mirrors an Envoy
+// knob, express it as intent ("timeout", "strip_prefix"), not as Envoy config.
+syntax = "proto3";
+
+package envex.control.v1alpha1;
+
+service ControlPlane {
+  // Replaces the full desired state. Idempotent: applying the same snapshot
+  // twice is a no-op. Rejected snapshots leave the current state untouched.
+  rpc ApplySnapshot(Snapshot) returns (ApplySnapshotResponse);
+
+  // Long-lived stream of data-plane events. The first message is always
+  // ServerHello. If its applied_generation is behind the client's, the client
+  // must re-apply (this covers xds_server restarts).
+  rpc WatchDataPlane(WatchDataPlaneRequest) returns (stream DataPlaneEvent);
+
+  // Point-in-time view of connected Envoy nodes and their per-type ACK state.
+  rpc ListNodes(ListNodesRequest) returns (ListNodesResponse);
+
+  // The last container list each remote server's agent reported.
+  rpc ListAgentReports(ListAgentReportsRequest) returns (ListAgentReportsResponse);
+
+  // Renders the Envoy resources (as JSON) for the current snapshot, for the
+  // UI inspector and intended-vs-actual diffs.
+  rpc RenderResources(RenderResourcesRequest) returns (RenderResourcesResponse);
+}
+
+// ───────────────────────────── Desired state (IR) ─────────────────────────────
+
+message Snapshot {
+  // Monotonic counter owned by the control plane. Used for humans and the UI.
+  // Envoy versions are content hashes computed by xds_server.
+  uint64 generation = 1;
+  repeated Entrypoint entrypoints = 2;
+  repeated Service services = 3;
+  repeated Route routes = 4;
+  repeated Certificate certificates = 5;
+  repeated HttpChallenge challenges = 6;
+  repeated TcpRoute tcp_routes = 7;
+  // Remote servers' link (mutual TLS); unset = local Envoys only.
+  RemoteAccess remote = 8;
+  // The server the control plane runs on ("" = "main"). Endpoints without a
+  // server are there, as are Envoys of servers that aren't remote.
+  string local_server = 9;
+  // WireGuard tunnel between the local server and remote ones: each
+  // server's Envoy can reach the others' backends through it. Unset = none.
+  Tunnel tunnel = 10;
+  // Set by xds_server in a server's own view only (never by the control
+  // plane): the tunnel listener this server's Envoy opens.
+  TunnelView tunnel_view = 11;
+}
+
+message Tunnel {
+  uint32 port = 1; // the tunnel listener's port on every server
+  // Servers on the tunnel and their tunnel addresses. The local server
+  // links to every remote one; remote ones only to the local server.
+  repeated TunnelPeer servers = 2;
+}
+
+message TunnelPeer {
+  string server = 1;
+  string address = 2; // IP literal on the tunnel
+}
+
+// A server's tunnel listener: requests from its peers name the service
+// (header x-envex-service), and go to that service's local backends only.
+message TunnelView {
+  uint32 port = 1;
+  repeated string sources = 2; // peers' tunnel addresses (others are refused)
+  repeated TunnelTarget targets = 3;
+}
+
+message TunnelTarget {
+  string service = 1; // the x-envex-service value
+  string cluster = 2; // its local-only cluster here
+}
+
+// The port remote Envoys connect to (ENVEX_REMOTE_ADDR): xds_server's
+// certificate, envex's CA (client certificates must be signed by it), and
+// the servers allowed in. A client certificate not listed (revoked) is
+// refused, and its Envoy must announce that server as its node.cluster.
+message RemoteAccess {
+  string ca_pem = 1;
+  string server_cert_pem = 2;
+  string server_key_pem = 3;
+  repeated RemoteServer servers = 4;
+}
+
+message RemoteServer {
+  string name = 1; // the server (node.cluster)
+  string cert_sha256 = 2; // hex SHA-256 of the client certificate (DER)
+}
+
+// Envoy listens on `port` (every interface of its container) and forwards
+// the bytes to `service`. Reachable from containers on the edge network as
+// envoy:<port>; from outside only if the host publishes the port (`public`,
+// ENVEX_TCP_PORTS), which needs an allow-list.
+message TcpRoute {
+  string name = 1; // stable, unique
+  uint32 port = 2;
+  string service = 3; // Service.name
+  repeated string ip_allow = 4; // CIDRs; empty = every client
+  bool public = 5;
+  Origin origin = 6;
+  repeated string servers = 7; // empty = all servers
+}
+
+enum EntrypointProtocol {
+  ENTRYPOINT_PROTOCOL_UNSPECIFIED = 0;
+  ENTRYPOINT_PROTOCOL_HTTP = 1;
+  ENTRYPOINT_PROTOCOL_HTTPS = 2;
+}
+
+// An Envoy listener.
+message Entrypoint {
+  string name = 1; // e.g. "web", "websecure"
+  string address = 2; // default "0.0.0.0"
+  uint32 port = 3;
+  EntrypointProtocol protocol = 4;
+}
+
+enum UpstreamProtocol {
+  UPSTREAM_PROTOCOL_UNSPECIFIED = 0; // = HTTP1
+  UPSTREAM_PROTOCOL_HTTP1 = 1;
+  UPSTREAM_PROTOCOL_H2C = 2;
+  UPSTREAM_PROTOCOL_GRPC = 3;
+}
+
+enum LbPolicy {
+  LB_POLICY_UNSPECIFIED = 0; // = ROUND_ROBIN
+  LB_POLICY_ROUND_ROBIN = 1;
+  LB_POLICY_LEAST_REQUEST = 2;
+  LB_POLICY_RANDOM = 3;
+}
+
+// An Envoy cluster (EDS-backed) together with its endpoints.
+message Service {
+  string name = 1; // stable; becomes the cluster name
+  UpstreamProtocol protocol = 2;
+  LbPolicy lb_policy = 3;
+  uint32 connect_timeout_ms = 4; // 0 = default (1000)
+  HealthCheck health_check = 5; // unset = no active health checking
+  repeated Endpoint endpoints = 6;
+  Origin origin = 7;
+  UpstreamTls upstream_tls = 8; // unset = plain HTTP to the backends
+}
+
+// HTTPS to the backends.
+message UpstreamTls {
+  string sni = 1; // also the name verified in the certificate; "" only with insecure
+  bool insecure = 2; // no certificate check (self-signed backends)
+}
+
+message HealthCheck {
+  string http_path = 1;
+  uint32 interval_ms = 2;
+  uint32 timeout_ms = 3;
+  uint32 unhealthy_threshold = 4;
+  uint32 healthy_threshold = 5;
+}
+
+enum EndpointHealth {
+  ENDPOINT_HEALTH_UNSPECIFIED = 0; // = UNKNOWN
+  ENDPOINT_HEALTH_HEALTHY = 1;
+  ENDPOINT_HEALTH_UNHEALTHY = 2;
+  ENDPOINT_HEALTH_DRAINING = 3;
+}
+
+message Endpoint {
+  string address = 1; // IP literal
+  uint32 port = 2;
+  EndpointHealth health = 3;
+  uint32 weight = 4; // 0 = 1
+  Origin origin = 5; // e.g. container id/name
+  // The server the backend runs on ("" = the local server): elsewhere, it is
+  // reached through the tunnel or not at all.
+  string server = 6;
+  // Set by xds_server in a server's view: 0 = its own backends; 1 = another
+  // server's, through the tunnel (used when its own are missing or down).
+  uint32 priority = 7;
+  bool tunnel = 8; // the address is a peer's tunnel listener
+}
+
+message PathMatch {
+  oneof kind {
+    string prefix = 1;
+    string exact = 2;
+    string regex = 3; // RE2
+  }
+}
+
+message Route {
+  string name = 1; // stable, unique
+  repeated string hosts = 2; // VirtualHost domains; "*.example.com" allowed
+  PathMatch path = 3;
+  string service = 4; // Service.name
+  repeated string entrypoints = 5; // Entrypoint.name; empty = all HTTP(S) entrypoints
+  int32 priority = 6; // already resolved into order by the compiler; kept for display
+  bool strip_prefix = 7;
+  uint32 timeout_ms = 8; // 0 = default (15000)
+  bool https_redirect = 9; // on plain HTTP entrypoints only
+  // Certificate.name. A route is served on HTTPS entrypoints only if set.
+  string certificate = 10;
+  Origin origin = 11;
+  // Effective per-route options: named policies merged in order, then the
+  // route's inline options (the control plane resolves them).
+  RoutePolicy policy = 12;
+  // Host header sent to the service instead of the client's ("" = keep).
+  string host_rewrite = 13;
+  // Replaces the matched path before forwarding ("" = keep): for a prefix
+  // path, /prefix/x → <path_rewrite>/x; for an exact path, the whole path.
+  // Not with strip_prefix (that is path_rewrite "/") or regex paths.
+  string path_rewrite = 14;
+  // Answer with a redirect instead of forwarding (service is then empty).
+  Redirect redirect = 15;
+  // Lua run on the route's requests and responses (Envex.Middleware: the
+  // route's middlewares, in order, as one script). "" = none.
+  string lua_script = 16;
+  repeated string middlewares = 17; // names, for display
+  // Wasm middleware, in order (after the Lua script), at most 4.
+  repeated WasmCall wasm = 18;
+  // Servers (Envoy node clusters) that serve this route; empty = all.
+  repeated string servers = 19;
+  // Besides host and path, every one of these must match (Gateway API
+  // HTTPRoute matches; edge.match.* labels). Routes with more of them come
+  // first among routes with the same path.
+  repeated ValueMatch headers = 20; // names lower case
+  repeated ValueMatch query = 21; // query parameters
+  string method = 22; // upper case; "" = any
+}
+
+// One request header or query parameter a route requires.
+message ValueMatch {
+  string name = 1;
+  string value = 2;
+  bool regex = 3; // value is an RE2 the whole value must match
+}
+
+// A proxy-wasm module run on a route, with its configuration.
+message WasmCall {
+  string name = 1; // the middleware's name
+  string module = 2; // file name in /etc/envex/wasm
+  string config = 3; // JSON given to the plugin ("" = none)
+  bool fail_open = 4; // let requests through if the plugin fails
+}
+
+// Where a redirect route sends the client. Empty fields keep the request's.
+message Redirect {
+  string scheme = 1; // "http" or "https"
+  string host = 2;
+  uint32 port = 3; // 0 = the scheme's default
+  string path = 4; // replaces the whole path; "" keeps it
+  uint32 code = 5; // 301, 302, 303, 307 or 308
+  string prefix = 6; // replaces the matched path prefix; excludes path
+}
+
+message RoutePolicy {
+  repeated HeaderValue request_headers_set = 1; // overwrite or add (append: add)
+  repeated string request_headers_remove = 2;
+  repeated HeaderValue response_headers_set = 3;
+  repeated string response_headers_remove = 4;
+  IpAllow ip_allow = 5; // absent = every client
+  Cors cors = 6;
+  RateLimit rate_limit = 7;
+  bool compress = 8; // gzip/brotli, as the client accepts
+  uint32 retries = 9; // 0 = default
+  BasicAuth basic_auth = 10; // absent = no credentials asked
+  ForwardAuth forward_auth = 11; // absent = no auth service asked
+  // Query parameters set (overwrite or add) / removed before forwarding.
+  // Values, like header values above, are in Envoy's format (commands such
+  // as %REQ(x)% allowed, a literal % written %%).
+  repeated HeaderValue query_set = 12;
+  repeated string query_remove = 13;
+}
+
+// Asks an auth service (Authelia, Authentik, oauth2-proxy, ...) about every
+// request, Traefik ForwardAuth style: Envoy sends a GET to `url` with the
+// client's headers plus X-Forwarded-{Method,Proto,Host,Uri,For} and
+// X-Original-URL. A 2xx lets the request through, copying
+// `response_headers` from the answer into it; any other answer (a redirect
+// to the login page, 401, ...) goes back to the client as it is.
+message ForwardAuth {
+  string url = 1; // http(s)://host[:port]/path
+  repeated string response_headers = 2; // lower case
+  uint32 timeout_ms = 3; // 0 = 5s
+}
+
+// HTTP basic auth, checked by xds_server (Envoy ext_authz): a request
+// without valid credentials gets 401. The app receives the user name in
+// x-forwarded-user and never sees the Authorization header.
+message BasicAuth {
+  string realm = 1; // shown by browsers; empty = "envex"
+  repeated BasicAuthUser users = 2; // sorted by name
+}
+
+message BasicAuthUser {
+  string name = 1;
+  string hash = 2; // bcrypt ($2a$/$2b$/$2y$) or argon2id PHC string; never shown
+}
+
+message HeaderValue {
+  string name = 1; // lower case
+  string value = 2;
+  bool append = 3; // add after existing values instead of replacing them
+}
+
+message IpAllow {
+  repeated string cidrs = 1; // "203.0.113.0/24", "2001:db8::/32"; others get 403
+}
+
+message Cors {
+  repeated string origins = 1; // exact origins, or ["*"]
+  repeated string methods = 2; // empty = GET, HEAD, POST
+  repeated string headers = 3;
+  repeated string expose_headers = 4;
+  bool credentials = 5;
+  uint32 max_age_s = 6; // 0 = browser default
+}
+
+// Local to each Envoy, for the whole route (all clients together).
+message RateLimit {
+  uint32 requests = 1; // per per_seconds
+  uint32 per_seconds = 2;
+  uint32 burst = 3; // bucket size, >= requests
+}
+
+// TLS material, delivered to Envoy through SDS.
+message Certificate {
+  string name = 1;
+  repeated string sni_hosts = 2;
+  oneof source {
+    FileCertificate files = 3; // paths visible to the Envoy process
+  }
+  // The same certificate's contents, for remote servers' Envoys (they don't
+  // have the files); set only when remote servers exist. Local Envoys keep
+  // reading the files, and only remote servers' views carry this.
+  CertificatePem pem = 4;
+}
+
+message CertificatePem {
+  string cert_chain = 1;
+  string private_key = 2;
+}
+
+message FileCertificate {
+  string cert_chain_path = 1;
+  string private_key_path = 2;
+}
+
+// An ACME HTTP-01 answer. Every plain HTTP entrypoint serves
+// `key_authorization` at /.well-known/acme-challenge/<token> for `host`,
+// ahead of all other routes (and of HTTPS redirects). Not secret: the ACME
+// server fetches it over plain HTTP.
+message HttpChallenge {
+  string host = 1;
+  string token = 2; // base64url, as issued by the ACME server
+  string key_authorization = 3;
+}
+
+// Where an IR object came from, for UI traceability. It is ignored by
+// translation, so it must never affect the Envoy config hash.
+message Origin {
+  string provider = 1; // "docker", "file", "api"
+  string ref = 2; // container id, file path, ...
+  map<string, string> attributes = 3; // container name, compose project, ...
+}
+
+message ApplySnapshotResponse {
+  bool accepted = 1;
+  repeated ValidationError errors = 2; // non-empty iff !accepted
+  // Per Envoy type URL → content-hash version now in the cache.
+  map<string, string> versions = 3;
+  // Type URLs whose version changed (and were pushed).
+  repeated string changed_types = 4;
+}
+
+message ValidationError {
+  string path = 1; // e.g. "routes[3].service"
+  string message = 2;
+}
+
+// ───────────────────────────── Data-plane events ─────────────────────────────
+
+message WatchDataPlaneRequest {}
+
+message DataPlaneEvent {
+  int64 at_unix_ms = 1;
+  oneof event {
+    ServerHello hello = 2;
+    NodeConnected node_connected = 3;
+    NodeDisconnected node_disconnected = 4;
+    ResourcesPushed pushed = 5;
+    Acked acked = 6;
+    Nacked nacked = 7;
+    TrafficTick traffic = 8;
+    EnvoyStats envoy_stats = 9;
+    AgentReport agent_report = 10; // a remote server's containers changed
+  }
+}
+
+message ServerHello {
+  string instance_id = 1; // changes on every xds_server start
+  uint64 applied_generation = 2; // 0 = nothing applied yet (warm-up gate closed)
+  string server_version = 3;
+}
+
+message Node {
+  string id = 1;
+  string cluster = 2;
+  string envoy_version = 3;
+  string peer_address = 4;
+  string stream_id = 5; // unique per ADS stream; one node can reconnect
+}
+
+message NodeConnected {
+  Node node = 1;
+}
+
+message NodeDisconnected {
+  Node node = 1;
+  string reason = 2;
+}
+
+message ResourcesPushed {
+  string node_id = 1;
+  string type_url = 2;
+  string version = 3;
+  string nonce = 4;
+  uint32 resource_count = 5;
+  uint64 generation = 6;
+}
+
+message Acked {
+  string node_id = 1;
+  string type_url = 2;
+  string version = 3;
+}
+
+message Nacked {
+  string node_id = 1;
+  string type_url = 2;
+  string rejected_version = 3;
+  string current_version = 4; // what Envoy is still running
+  int32 error_code = 5; // google.rpc.Code from error_detail
+  string error_message = 6;
+}
+
+// ───────────────────────────── Traffic (pushed by Envoy) ─────────────────────────────
+
+// Requests seen in one window (about 1 s), from Envoy's gRPC access logs.
+// Sent only for windows with traffic.
+message TrafficTick {
+  int64 window_start_unix_ms = 1;
+  uint32 window_ms = 2;
+  // Upper bounds of the latency buckets; one more bucket counts the slower ones.
+  repeated uint32 latency_bounds_ms = 3;
+  repeated RouteTraffic routes = 4;
+  repeated RequestSample samples = 5; // capped; oldest first
+  uint32 samples_dropped = 6; // requests over the cap, counted but not sampled
+}
+
+message RouteTraffic {
+  string node_id = 1;
+  string route = 2; // Route.name; "" when no route matched
+  string service = 3; // upstream cluster; "" for redirects and local replies
+  uint32 requests = 4;
+  repeated uint32 status_classes = 5; // [no response, 1xx, 2xx, 3xx, 4xx, 5xx]
+  repeated uint32 latency_buckets = 6; // len(latency_bounds_ms) + 1
+  uint64 latency_sum_ms = 7;
+  uint64 bytes_received = 8;
+  uint64 bytes_sent = 9;
+}
+
+message RequestSample {
+  int64 at_unix_ms = 1;
+  string node_id = 2;
+  string route = 3;
+  string service = 4;
+  string method = 5;
+  string authority = 6;
+  string path = 7; // without the query string (it can carry secrets)
+  uint32 status = 8; // 0 = no response
+  uint32 duration_ms = 9;
+  string client = 10; // downstream address as Envoy saw it
+  string upstream = 11; // endpoint that answered, ip:port
+  string flags = 12; // Envoy response flags, short form ("UF,URX")
+  string protocol = 13; // HTTP/1.1, HTTP/2, HTTP/3
+}
+
+// Envoy's own stats, pushed on every stats flush (about 5 s).
+message EnvoyStats {
+  string node_id = 1;
+  bool live = 2; // server.state == LIVE
+  uint64 uptime_s = 3;
+  uint64 memory_allocated_bytes = 4;
+  uint64 downstream_cx_active = 5;
+  repeated ClusterStats clusters = 6;
+}
+
+// Envoy's stats sink has no per-endpoint health; these gauges tell the
+// control plane *when* to read the detail from the admin API (once).
+message ClusterStats {
+  string name = 1;
+  uint32 healthy = 2; // membership_healthy
+  uint32 degraded = 3; // membership_degraded
+  uint32 total = 4; // membership_total
+  uint64 changes = 5; // membership_change counter (any change to the host set)
+}
+
+// ───────────────────────────── Queries ─────────────────────────────
+
+message ListNodesRequest {}
+
+message NodeTypeState {
+  string type_url = 1;
+  string acked_version = 2;
+  string pending_version = 3; // sent, awaiting ACK/NACK
+  string nacked_version = 4;
+  string last_error = 5;
+}
+
+message NodeStatus {
+  Node node = 1;
+  int64 connected_at_unix_ms = 2;
+  repeated NodeTypeState types = 3;
+}
+
+message ListNodesResponse {
+  repeated NodeStatus nodes = 1;
+  uint64 applied_generation = 2;
+}
+
+message RenderResourcesRequest {
+  repeated string type_urls = 1; // empty = all
+}
+
+message RenderedResource {
+  string type_url = 1;
+  string name = 2;
+  string json = 3; // Envoy proto rendered as canonical proto3 JSON
+}
+
+message RenderResourcesResponse {
+  uint64 generation = 1;
+  map<string, string> versions = 2;
+  repeated RenderedResource resources = 3;
+}
+
+// ── Remote servers' agents ────────────────────────────────────────────────
+
+// Served on the remote (mutual TLS) port only: an agent on a remote server
+// reports that server's containers. Which server is taken from the client
+// certificate, never from the message.
+service Agent {
+  rpc Report(AgentReport) returns (AgentReportAck);
+}
+
+message AgentReport {
+  string server = 1; // set by xds_server from the certificate
+  // Running containers, each a reduced Docker inspect document (JSON: Id,
+  // Name, Created, Config.{Labels,ExposedPorts,Image}, State, and the
+  // networks' IPAddress). No environment variables.
+  repeated string containers = 2;
+  string agent_version = 3;
+  int64 received_unix_ms = 4; // set by xds_server
+  // Wasm modules this server has (its deploy/wasm, mounted for Envoy).
+  repeated string wasm_modules = 5;
+}
+
+message AgentReportAck {}
+
+message ListAgentReportsRequest {}
+
+message ListAgentReportsResponse {
+  repeated AgentReport reports = 1;
+}

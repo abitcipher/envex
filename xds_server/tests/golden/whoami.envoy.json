@@ -1,0 +1,385 @@
+{
+  "CDS": {
+    "resources": [
+      {
+        "connect_timeout": "1s",
+        "eds_cluster_config": {
+          "eds_config": {
+            "ads": {},
+            "resource_api_version": "V3"
+          }
+        },
+        "name": "demo-whoami",
+        "type": "EDS"
+      }
+    ],
+    "version": "0b03d742b2580b32"
+  },
+  "EDS": {
+    "resources": [
+      {
+        "cluster_name": "demo-whoami",
+        "endpoints": [
+          {
+            "lb_endpoints": [
+              {
+                "endpoint": {
+                  "address": {
+                    "socket_address": {
+                      "address": "172.30.0.11",
+                      "port_value": 80
+                    }
+                  }
+                },
+                "health_status": "HEALTHY",
+                "load_balancing_weight": 1
+              },
+              {
+                "endpoint": {
+                  "address": {
+                    "socket_address": {
+                      "address": "172.30.0.12",
+                      "port_value": 80
+                    }
+                  }
+                },
+                "health_status": "HEALTHY",
+                "load_balancing_weight": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "version": "74b198d97ab6dfdf"
+  },
+  "LDS": {
+    "resources": [
+      {
+        "address": {
+          "socket_address": {
+            "address": "0.0.0.0",
+            "port_value": 8080
+          }
+        },
+        "filter_chains": [
+          {
+            "filters": [
+              {
+                "name": "envoy.filters.network.http_connection_manager",
+                "typed_config": {
+                  "@type": "type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager",
+                  "access_log": [
+                    {
+                      "name": "envoy.access_loggers.stdout",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.access_loggers.stream.v3.StdoutAccessLog"
+                      }
+                    },
+                    {
+                      "name": "envoy.access_loggers.http_grpc",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.access_loggers.grpc.v3.HttpGrpcAccessLogConfig",
+                        "common_config": {
+                          "buffer_flush_interval": "1s",
+                          "buffer_size_bytes": 65536,
+                          "grpc_service": {
+                            "envoy_grpc": {
+                              "cluster_name": "xds_cluster"
+                            }
+                          },
+                          "log_name": "envex",
+                          "transport_api_version": "V3"
+                        }
+                      }
+                    }
+                  ],
+                  "http_filters": [
+                    {
+                      "name": "envoy.filters.http.cors",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.filters.http.cors.v3.Cors"
+                      }
+                    },
+                    {
+                      "name": "envoy.filters.http.rbac",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.filters.http.rbac.v3.RBAC"
+                      }
+                    },
+                    {
+                      "name": "envoy.filters.http.local_ratelimit",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.filters.http.local_ratelimit.v3.LocalRateLimit",
+                        "stat_prefix": "envex_rate_limit"
+                      }
+                    },
+                    {
+                      "disabled": true,
+                      "name": "envoy.filters.http.ext_authz",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthz",
+                        "allowed_headers": {
+                          "patterns": [
+                            {
+                              "exact": "authorization"
+                            }
+                          ]
+                        },
+                        "grpc_service": {
+                          "envoy_grpc": {
+                            "cluster_name": "xds_cluster"
+                          },
+                          "timeout": "3s"
+                        },
+                        "stat_prefix": "envex_auth",
+                        "status_on_error": {
+                          "code": "ServiceUnavailable"
+                        },
+                        "transport_api_version": "V3"
+                      }
+                    },
+                    {
+                      "disabled": true,
+                      "name": "envex.forward_auth",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua",
+                        "default_source_code": {
+                          "inline_string": "-- envex forward auth: Traefik ForwardAuth semantics, run by Envoy's Lua\n-- filter on routes with a ForwardAuth policy. The route's settings arrive in\n-- the filter context (built in translate/forward_auth.rs):\n--   cluster, authority, path, timeout_ms, response_headers (list)\n--\n-- A GET goes to the auth service with the client's headers plus\n-- X-Forwarded-{Method,Proto,Host,Uri} and X-Original-{URL,Method}.\n-- 2xx: the request continues, with `response_headers` copied from the answer\n-- (removed when the answer lacks them, so a client can't supply its own) and\n-- the answer's Set-Cookie added to the response. Anything else goes back to\n-- the client as the auth service sent it. Any failure here answers 503: a\n-- request is never let through unchecked.\n\nlocal NS = \"envex.forward_auth\"\n\n-- Not passed on: hop-by-hop and framing headers.\nlocal SKIP = {\n  [\"connection\"] = true, [\"keep-alive\"] = true, [\"proxy-connection\"] = true,\n  [\"te\"] = true, [\"trailer\"] = true, [\"transfer-encoding\"] = true,\n  [\"upgrade\"] = true, [\"content-length\"] = true, [\"expect\"] = true,\n}\n\nlocal function values(v)\n  if type(v) == \"table\" then return v end\n  return { v }\nend\n\nlocal function check(handle)\n  -- Read everything before httpCall: it yields, and handles taken before\n  -- it (headers, filter context) are no longer valid afterwards.\n  local ctx = handle:filterContext()\n  local cluster = ctx:get(\"cluster\")\n  local timeout_ms = ctx:get(\"timeout_ms\")\n  local copy = {}\n  for _, name in ipairs(ctx:get(\"response_headers\") or {}) do\n    copy[#copy + 1] = name\n  end\n  local h = handle:headers()\n  local scheme = h:get(\":scheme\") or \"http\"\n  local host = h:get(\":authority\") or \"\"\n  local uri = h:get(\":path\") or \"/\"\n  local method = h:get(\":method\") or \"GET\"\n\n  local req = {}\n  for name, value in pairs(h) do\n    if string.sub(name, 1, 1) ~= \":\" and not SKIP[name] then\n      if req[name] then\n        req[name] = req[name] .. (name == \"cookie\" and \"; \" or \", \") .. value\n      else\n        req[name] = value\n      end\n    end\n  end\n  req[\":method\"] = \"GET\"\n  req[\":path\"] = ctx:get(\"path\")\n  req[\":authority\"] = ctx:get(\"authority\")\n  req[\"x-forwarded-method\"] = method\n  req[\"x-forwarded-proto\"] = scheme\n  req[\"x-forwarded-host\"] = host\n  req[\"x-forwarded-uri\"] = uri\n  req[\"x-original-method\"] = method\n  req[\"x-original-url\"] = scheme .. \"://\" .. host .. uri\n\n  local headers, body = handle:httpCall(cluster, req, \"\", {\n    timeout_ms = timeout_ms,\n    return_duplicate_headers = true,\n  })\n  local status = tonumber(values(headers[\":status\"])[1]) or 503\n\n  if status >= 200 and status < 300 then\n    h = handle:headers()\n    for _, name in ipairs(copy) do\n      local v = headers[name]\n      if v == nil then\n        h:remove(name)\n      else\n        h:replace(name, table.concat(values(v), \", \"))\n      end\n    end\n    if headers[\"set-cookie\"] then\n      handle:streamInfo():dynamicMetadata():set(NS, \"set_cookie\",\n        table.concat(values(headers[\"set-cookie\"]), \"\\n\"))\n    end\n    return\n  end\n\n  local out = { [\":status\"] = tostring(status) }\n  for name, value in pairs(headers) do\n    if string.sub(name, 1, 1) ~= \":\" and not SKIP[name] then\n      out[name] = value\n    end\n  end\n  handle:respond(out, body or \"\")\nend\n\nfunction envoy_on_request(handle)\n  local ok, err = pcall(check, handle)\n  if not ok then\n    handle:logErr(\"envex forward auth: \" .. tostring(err))\n    handle:respond({ [\":status\"] = \"503\", [\"content-type\"] = \"text/plain\" },\n      \"envex: the auth service could not be asked\\n\")\n  end\nend\n\nfunction envoy_on_response(handle)\n  local md = handle:streamInfo():dynamicMetadata():get(NS)\n  if md and md[\"set_cookie\"] then\n    for cookie in string.gmatch(md[\"set_cookie\"], \"[^\\n]+\") do\n      handle:headers():add(\"set-cookie\", cookie)\n    end\n  end\nend\n"
+                        },
+                        "stat_prefix": "envex_forward_auth"
+                      }
+                    },
+                    {
+                      "name": "envex.strip_signin",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua",
+                        "default_source_code": {
+                          "inline_string": "local NAME = \"envex_signin=\"\nfunction envoy_on_request(handle)\n  local h = handle:headers()\n  local n = h:getNumValues(\"cookie\")\n  if n == 0 then return end\n  local seen, kept = false, {}\n  for i = 0, n - 1 do\n    for part in string.gmatch(h:getAtIndex(\"cookie\", i), \"[^;]+\") do\n      part = string.gsub(part, \"^%s+\", \"\")\n      if string.sub(part, 1, #NAME) == NAME then\n        seen = true\n      elseif part ~= \"\" then\n        kept[#kept + 1] = part\n      end\n    end\n  end\n  if not seen then return end\n  h:remove(\"cookie\")\n  if #kept > 0 then h:add(\"cookie\", table.concat(kept, \"; \")) end\nend\n"
+                        },
+                        "stat_prefix": "envex_strip_signin"
+                      }
+                    },
+                    {
+                      "disabled": true,
+                      "name": "envoy.filters.http.header_mutation",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.filters.http.header_mutation.v3.HeaderMutation"
+                      }
+                    },
+                    {
+                      "disabled": true,
+                      "name": "envex.middleware",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua",
+                        "stat_prefix": "envex_middleware"
+                      }
+                    },
+                    {
+                      "name": "envex.wasm.1",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.common.matching.v3.ExtensionWithMatcher",
+                        "extension_config": {
+                          "name": "composite",
+                          "typed_config": {
+                            "@type": "type.googleapis.com/envoy.extensions.filters.http.composite.v3.Composite"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "name": "envex.wasm.2",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.common.matching.v3.ExtensionWithMatcher",
+                        "extension_config": {
+                          "name": "composite",
+                          "typed_config": {
+                            "@type": "type.googleapis.com/envoy.extensions.filters.http.composite.v3.Composite"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "name": "envex.wasm.3",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.common.matching.v3.ExtensionWithMatcher",
+                        "extension_config": {
+                          "name": "composite",
+                          "typed_config": {
+                            "@type": "type.googleapis.com/envoy.extensions.filters.http.composite.v3.Composite"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "name": "envex.wasm.4",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.common.matching.v3.ExtensionWithMatcher",
+                        "extension_config": {
+                          "name": "composite",
+                          "typed_config": {
+                            "@type": "type.googleapis.com/envoy.extensions.filters.http.composite.v3.Composite"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "disabled": true,
+                      "name": "envoy.filters.http.compressor",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.filters.http.compressor.v3.Compressor",
+                        "compressor_library": {
+                          "name": "gzip",
+                          "typed_config": {
+                            "@type": "type.googleapis.com/envoy.extensions.compression.gzip.compressor.v3.Gzip"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "name": "envoy.filters.http.router",
+                      "typed_config": {
+                        "@type": "type.googleapis.com/envoy.extensions.filters.http.router.v3.Router"
+                      }
+                    }
+                  ],
+                  "merge_slashes": true,
+                  "normalize_path": true,
+                  "rds": {
+                    "config_source": {
+                      "ads": {},
+                      "resource_api_version": "V3"
+                    },
+                    "route_config_name": "web-routes"
+                  },
+                  "server_name": "envex",
+                  "stat_prefix": "web",
+                  "strip_any_host_port": true,
+                  "upgrade_configs": [
+                    {
+                      "upgrade_type": "websocket"
+                    }
+                  ],
+                  "use_remote_address": true
+                }
+              }
+            ]
+          }
+        ],
+        "name": "web"
+      }
+    ],
+    "version": "244f781105d2b886"
+  },
+  "RDS": {
+    "resources": [
+      {
+        "name": "web-routes",
+        "virtual_hosts": [
+          {
+            "domains": [
+              "whoami.localhost"
+            ],
+            "name": "whoami.localhost",
+            "retry_policy": {
+              "host_selection_retry_max_attempts": 3,
+              "num_retries": 2,
+              "retry_host_predicate": [
+                {
+                  "name": "envoy.retry_host_predicates.previous_hosts",
+                  "typed_config": {
+                    "@type": "type.googleapis.com/envoy.extensions.retry.host.previous_hosts.v3.PreviousHostsPredicate"
+                  }
+                }
+              ],
+              "retry_on": "connect-failure,refused-stream,reset-before-request"
+            },
+            "routes": [
+              {
+                "match": {
+                  "headers": [
+                    {
+                      "name": ":method",
+                      "string_match": {
+                        "safe_regex": {
+                          "regex": "^(GET|HEAD|OPTIONS)$"
+                        }
+                      }
+                    }
+                  ],
+                  "prefix": "/"
+                },
+                "name": "demo-whoami/default/idempotent",
+                "route": {
+                  "cluster": "demo-whoami",
+                  "retry_policy": {
+                    "host_selection_retry_max_attempts": 3,
+                    "num_retries": 2,
+                    "retry_host_predicate": [
+                      {
+                        "name": "envoy.retry_host_predicates.previous_hosts",
+                        "typed_config": {
+                          "@type": "type.googleapis.com/envoy.extensions.retry.host.previous_hosts.v3.PreviousHostsPredicate"
+                        }
+                      }
+                    ],
+                    "retry_on": "connect-failure,refused-stream,reset-before-request,reset"
+                  },
+                  "timeout": "15s"
+                }
+              },
+              {
+                "match": {
+                  "prefix": "/"
+                },
+                "name": "demo-whoami/default",
+                "route": {
+                  "cluster": "demo-whoami",
+                  "timeout": "15s"
+                }
+              }
+            ]
+          },
+          {
+            "domains": [
+              "*"
+            ],
+            "name": "envex-fallback",
+            "retry_policy": {
+              "host_selection_retry_max_attempts": 3,
+              "num_retries": 2,
+              "retry_host_predicate": [
+                {
+                  "name": "envoy.retry_host_predicates.previous_hosts",
+                  "typed_config": {
+                    "@type": "type.googleapis.com/envoy.extensions.retry.host.previous_hosts.v3.PreviousHostsPredicate"
+                  }
+                }
+              ],
+              "retry_on": "connect-failure,refused-stream,reset-before-request"
+            },
+            "routes": [
+              {
+                "direct_response": {
+                  "body": {
+                    "inline_string": "envex: no route for this host\n"
+                  },
+                  "status": 404
+                },
+                "match": {
+                  "prefix": "/"
+                },
+                "name": "envex-not-found"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "version": "1460ce84f720afb4"
+  },
+  "SDS": {
+    "resources": [],
+    "version": "af1349b9f5f9a1a6"
+  }
+}

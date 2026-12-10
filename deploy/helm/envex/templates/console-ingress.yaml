@@ -1,0 +1,26 @@
+{{- if .Values.console.public }}
+{{- if not (or .Values.console.adminPasswordHash .Values.console.existingSecret .Values.env.ENVEX_OIDC_ISSUER) }}
+{{- fail "console.public needs a sign-in: console.adminPasswordHash, console.existingSecret or OIDC (env.ENVEX_OIDC_*)" }}
+{{- end }}
+# The console at https://console.<domain>, routed by envex itself.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ include "envex.name" . }}-console
+  namespace: {{ .Release.Namespace }}
+  labels: {{- include "envex.labels" . | nindent 4 }}
+spec:
+  ingressClassName: {{ .Values.ingressClass.name }}
+  tls:
+    - hosts: ["console.{{ .Values.domain }}"]
+  rules:
+    - host: console.{{ .Values.domain }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "envex.name" . }}-console
+                port: {name: console}
+{{- end }}

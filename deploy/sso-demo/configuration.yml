@@ -1,0 +1,64 @@
+# Authelia for the envex sign-in demo. Secrets come from files
+# (compose.yaml); {{ env "ENVEX_DOMAIN" }} is filled in at start.
+theme: auto
+
+server:
+  address: tcp://0.0.0.0:9091
+
+log:
+  level: info
+
+# Envoy (envex) is the only client; it reaches Authelia over envex_edge.
+authentication_backend:
+  file:
+    path: /config/users.yml
+    password:
+      algorithm: argon2
+
+access_control:
+  default_policy: deny
+  rules:
+    - domain: 'sso.{{ env "ENVEX_DOMAIN" }}'
+      policy: one_factor
+
+session:
+  cookies:
+    - domain: '{{ env "ENVEX_DOMAIN" }}'
+      authelia_url: 'https://auth.{{ env "ENVEX_DOMAIN" }}'
+      default_redirection_url: 'https://sso.{{ env "ENVEX_DOMAIN" }}'
+
+regulation:
+  max_retries: 3
+  find_time: 2m
+  ban_time: 10m
+
+storage:
+  local:
+    path: /data/db.sqlite3
+
+# OpenID Connect provider for the envex console (Phase 13.3): envex is a
+# confidential client with PKCE. The client secret's digest, the HMAC secret
+# and the signing key are made by scripts/sso-demo-setup.sh.
+identity_providers:
+  oidc:
+    hmac_secret: {{ secret "/secrets/oidc-hmac" | msquote }}
+    jwks:
+      - key_id: envex-demo
+        key: {{ secret "/secrets/oidc-key.pem" | mindent 10 "|" | msquote }}
+    clients:
+      - client_id: envex
+        client_name: envex console
+        client_secret: {{ secret "/secrets/oidc-client-digest" | msquote }}
+        public: false
+        authorization_policy: one_factor
+        consent_mode: implicit
+        require_pkce: true
+        pkce_challenge_method: S256
+        redirect_uris:
+          - 'https://console.{{ env "ENVEX_DOMAIN" }}/auth/oidc/callback'
+        scopes: [openid, profile, email, groups]
+        token_endpoint_auth_method: client_secret_basic
+
+notifier:
+  filesystem:
+    filename: /data/notification.txt

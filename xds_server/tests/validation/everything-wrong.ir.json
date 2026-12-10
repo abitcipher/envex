@@ -1,0 +1,72 @@
+{
+  "generation": "1",
+  "entrypoints": [
+    { "name": "web", "address": "not-an-ip", "port": 0 },
+    { "name": "web", "port": 8080 }
+  ],
+  "certificates": [
+    { "name": "c1", "sniHosts": ["a.example.com", "*"], "files": { "certChainPath": "rel.crt", "privateKeyPath": "/abs.key" } },
+    { "name": "c2", "sniHosts": ["A.example.com"] },
+    { "name": "c3", "files": { "certChainPath": "/x", "privateKeyPath": "/y" } }
+  ],
+  "challenges": [
+    { "host": "*.bad", "token": "", "keyAuthorization": "only-one-part" }
+  ],
+  "services": [
+    {
+      "name": "svc",
+      "endpoints": [{ "address": "nope", "port": 70000 }],
+      "healthCheck": { "httpPath": "health" },
+      "upstreamTls": { "sni": "" }
+    },
+    { "name": "svc", "upstreamTls": { "sni": "*.x" } }
+  ],
+  "tcpRoutes": [
+    { "name": "db", "port": 0, "service": "missing" }
+  ],
+  "routes": [
+    {
+      "name": "r1",
+      "hosts": [],
+      "path": { "prefix": "no-slash" },
+      "service": "missing",
+      "entrypoints": ["nowhere"],
+      "certificate": "unknown-cert",
+      "pathRewrite": "x//y",
+      "hostRewrite": "*.wild",
+      "servers": ["Bad Server"],
+      "wasm": [{ "module": "../evil.so" }],
+      "policy": {
+        "querySet": [{ "name": "bad name", "value": "1" }],
+        "queryRemove": [""],
+        "requestHeadersSet": [{ "name": "Host", "value": "a\nb" }],
+        "responseHeadersRemove": ["content-length"],
+        "ipAllow": { "cidrs": [] },
+        "cors": { "origins": ["*"], "credentials": true },
+        "rateLimit": { "requests": 10, "perSeconds": 0, "burst": 5 },
+        "basicAuth": { "realm": "has \"quote\"", "users": [
+          { "name": "bob", "hash": "plaintext" },
+          { "name": "bob", "hash": "plaintext" },
+          { "name": "", "hash": "x" }
+        ] },
+        "forwardAuth": { "url": "ftp://auth", "responseHeaders": ["Bad Header"], "timeoutMs": 90000 },
+        "retries": 11
+      }
+    },
+    {
+      "name": "r1",
+      "hosts": ["ok.example.com"],
+      "path": { "regex": "" },
+      "pathRewrite": "/ok",
+      "redirect": { "scheme": "gopher", "host": "*.bad", "port": 70000, "path": "rel", "code": 200 },
+      "service": "svc"
+    },
+    {
+      "name": "r3",
+      "hosts": ["ok.example.com"],
+      "path": { "exact": "/e" },
+      "stripPrefix": true,
+      "service": "svc"
+    }
+  ]
+}

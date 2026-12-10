@@ -1,0 +1,200 @@
+{
+  "generation": "1",
+  "entrypoints": [
+    {
+      "name": "web",
+      "address": "0.0.0.0",
+      "port": 8080,
+      "protocol": "ENTRYPOINT_PROTOCOL_HTTP"
+    }
+  ],
+  "services": [
+    {
+      "name": "api",
+      "protocol": "UPSTREAM_PROTOCOL_HTTP1",
+      "lbPolicy": "LB_POLICY_ROUND_ROBIN",
+      "endpoints": [
+        {
+          "address": "172.30.0.21",
+          "port": 8080,
+          "health": "ENDPOINT_HEALTH_HEALTHY"
+        }
+      ]
+    },
+    {
+      "name": "nas",
+      "endpoints": [
+        {
+          "address": "192.168.1.10",
+          "port": 5001
+        }
+      ],
+      "upstreamTls": {
+        "sni": "nas.example.lan"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "name": "api",
+      "hosts": [
+        "api.localhost"
+      ],
+      "path": {
+        "prefix": "/"
+      },
+      "service": "api",
+      "policy": {
+        "requestHeadersSet": [
+          {
+            "name": "x-env",
+            "value": "prod"
+          }
+        ],
+        "responseHeadersSet": [
+          {
+            "name": "x-frame-options",
+            "value": "DENY"
+          }
+        ],
+        "responseHeadersRemove": [
+          "server"
+        ],
+        "ipAllow": {
+          "cidrs": [
+            "203.0.113.0/24",
+            "2001:db8::/32"
+          ]
+        },
+        "cors": {
+          "origins": [
+            "https://app.example.com"
+          ],
+          "methods": [
+            "GET",
+            "POST"
+          ],
+          "headers": [
+            "authorization"
+          ],
+          "credentials": true,
+          "maxAgeS": 600
+        },
+        "rateLimit": {
+          "requests": 100,
+          "perSeconds": 1,
+          "burst": 200
+        },
+        "compress": true,
+        "retries": 3,
+        "basicAuth": {
+          "realm": "Staff",
+          "users": [
+            {
+              "name": "alice",
+              "hash": "$argon2id$v=19$m=19456,t=2,p=1$Z96OgtB4Ph5dFdevRVRVug$0+jiNV/iiMJ+apYR0LZZ95ow2udrebIP0k2StWrDsLo"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "sso",
+      "hosts": [
+        "sso.localhost"
+      ],
+      "path": {
+        "prefix": "/"
+      },
+      "service": "api",
+      "policy": {
+        "forwardAuth": {
+          "url": "https://auth.example.com/api/authz/forward-auth",
+          "responseHeaders": [
+            "remote-user",
+            "remote-groups"
+          ],
+          "timeoutMs": 3000
+        }
+      }
+    },
+    {
+      "name": "nas",
+      "hosts": [
+        "nas.localhost"
+      ],
+      "path": {
+        "prefix": "/"
+      },
+      "service": "nas",
+      "hostRewrite": "nas.example.lan"
+    },
+    {
+      "name": "anower",
+      "hosts": [
+        "domain3.localhost"
+      ],
+      "path": {
+        "prefix": "/anower"
+      },
+      "service": "nas",
+      "pathRewrite": "/route123",
+      "hostRewrite": "domain11.example",
+      "policy": {
+        "querySet": [
+          {
+            "name": "db",
+            "value": "%REQ(x-db)%"
+          }
+        ],
+        "queryRemove": [
+          "debug"
+        ],
+        "requestHeadersSet": [
+          {
+            "name": "x-client",
+            "value": "%DOWNSTREAM_REMOTE_ADDRESS_WITHOUT_PORT%"
+          }
+        ]
+      },
+      "luaScript": "function envoy_on_request(h) h:headers():add(\"x-mw\", \"1\") end",
+      "middlewares": [
+        "tag"
+      ],
+      "wasm": [
+        {
+          "name": "greet",
+          "module": "add_header.wasm",
+          "config": "{\"header\":\"x-greet\",\"value\":\"hi\"}"
+        }
+      ]
+    },
+    {
+      "name": "www",
+      "hosts": [
+        "www.domain3.localhost"
+      ],
+      "path": {
+        "prefix": "/"
+      },
+      "service": "",
+      "httpsRedirect": true,
+      "redirect": {
+        "scheme": "https",
+        "host": "domain3.localhost",
+        "code": 308
+      }
+    }
+  ],
+  "tcpRoutes": [
+    {
+      "name": "mysql2",
+      "port": 3307,
+      "service": "nas",
+      "ipAllow": [
+        "203.0.113.0/24"
+      ],
+      "public": true
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Rust
+/xds_server/target/
+# Elixir / Phoenix
+/control_plane/_build/
+/control_plane/deps/
+/control_plane/priv/static/assets/
+/control_plane/assets/node_modules/
+*.ez
+erl_crash.dump
+# Local secrets / certs
+/deploy/certs/*
+!/deploy/certs/.gitkeep
+/deploy/pebble/pebble.minica.pem
+.env
+# Editors
+.idea/
+.vscode/
+.elixir_ls/
+/deploy/sso-demo/secrets/
+/deploy/routes/*.yaml
+/deploy/routes/*.yml
+/deploy/compose.tcp.yaml
+/deploy/wasm/*.wasm
+/remote-kits/

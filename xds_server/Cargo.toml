@@ -1,0 +1,59 @@
+[package]
+name = "envex-xds"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Envex xDS server: compiles the envex IR into Envoy resources and serves them over ADS"
+license = "Apache-2.0"
+publish = false
+
+[[bin]]
+name = "envex-xds"
+path = "src/main.rs"
+
+[dependencies]
+envoy-types = { version = "0.8", features = ["reflection"] }
+tonic = { version = "0.14", features = ["tls-ring"] }
+sha2 = "0.10"
+tonic-prost = "0.14"
+prost = "0.14"
+prost-reflect = { version = "0.16", features = ["serde"] }
+tonic-reflection = "0.14"
+tonic-health = "0.14"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync", "time", "net", "io-util"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+blake3 = "1"
+serde_json = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt", "json"] }
+anyhow = "1"
+uuid = { version = "1", features = ["v4"] }
+bcrypt = "0.19.3"
+argon2 = "0.6.0"
+base64 = "0.23.1"
+
+[build-dependencies]
+tonic-prost-build = "0.14"
+
+[dev-dependencies]
+pretty_assertions = "1"
+regex = "1.13.2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# Clippy's pedantic group, minus the lints that only add noise to an
+# application binary (it has no external API callers to document or guard).
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+missing_errors_doc = "allow"   # no library callers: errors are handled in-crate
+missing_panics_doc = "allow"   # the only panics are on bugs (poisoned locks, invariants)
+must_use_candidate = "allow"   # would mark nearly every getter
+doc_markdown = "allow"         # product names (ApplySnapshot, Envoy, envex) in prose
+module_name_repetitions = "allow"   # names mirror the proto (ir::RoutePolicy …)
+assert_is_empty = "allow"      # its `[] as [T; 0]` form reads worse than `.is_empty()`
+
+[lints.rust]
+unsafe_code = "forbid"

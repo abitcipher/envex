@@ -1,0 +1,26 @@
+{
+  "generation": "7",
+  "entrypoints": [{ "name": "web", "port": 8080 }],
+  "services": [
+    {
+      "name": "grpc-api",
+      "protocol": "UPSTREAM_PROTOCOL_GRPC",
+      "lbPolicy": "LB_POLICY_LEAST_REQUEST",
+      "connectTimeoutMs": 500,
+      "healthCheck": { "httpPath": "/healthz", "intervalMs": 2000 },
+      "endpoints": [
+        { "address": "10.0.0.22", "port": 9000, "health": "ENDPOINT_HEALTH_DRAINING" },
+        { "address": "10.0.0.21", "port": 9000, "health": "ENDPOINT_HEALTH_HEALTHY", "weight": 3 }
+      ]
+    },
+    { "name": "web-app", "endpoints": [{ "address": "10.0.0.30", "port": 4000 }] }
+  ],
+  "routes": [
+    { "name": "app-root", "hosts": ["app.test", "*"], "path": { "prefix": "/" }, "service": "web-app" },
+    { "name": "app-api", "hosts": ["app.test"], "path": { "prefix": "/api/" }, "service": "grpc-api",
+      "stripPrefix": true, "timeoutMs": 60000 },
+    { "name": "app-health", "hosts": ["app.test"], "path": { "exact": "/health" }, "service": "web-app" },
+    { "name": "app-v", "hosts": ["App.Test"], "path": { "regex": "/v[0-9]+/.*" }, "service": "web-app", "priority": 5 },
+    { "name": "old-redirect", "hosts": ["old.test"], "httpsRedirect": true }
+  ]
+}

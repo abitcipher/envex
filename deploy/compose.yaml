@@ -1,0 +1,186 @@
+# Envex core stack.
+#   docker compose --env-file .env -f deploy/compose.yaml up -d --build
+# Demo apps live in deploy/demo/compose.yaml and join the shared `envex_edge`
+# network, the same way any user project would.
+name: envex
+
+services:
+  envoy:
+    image: envoyproxy/envoy:v1.40-latest
+    command:
+      - -c
+      - /etc/envoy/envoy.yaml
+      - --service-node
+      - ${ENVEX_NODE_ID:-envoy-edge-1}
+      # The server this Envoy belongs to (routes may name servers: edge.servers).
+      - --service-cluster
+      - ${ENVEX_SERVER:-main}
+      - --log-level
+      - ${ENVOY_LOG_LEVEL:-info}
+    volumes:
+      - ./envoy/envoy.yaml:/etc/envoy/envoy.yaml:ro
+      - certs:/var/lib/envex/certs:ro
+      # Wasm middleware modules (deploy/wasm/*.wasm), read-only.
+      - ${ENVEX_WASM_DIR:-./wasm}:/etc/envex/wasm:ro
+    ports:
+      - "${ENVEX_HTTP_PORT:-80}:8080"
+      - "${ENVEX_HTTPS_PORT:-443}:8443"
+      - "127.0.0.1:${ENVEX_ADMIN_PORT:-9901}:9901"   # admin: never public
+    networks: [envex_edge, envex_mesh]
+    restart: unless-stopped
+    healthcheck:
+      # The admin port answers even before xDS arrives. /ready turns 200 once
+      # initial xDS has been received.
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/9901 && printf \"GET /ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q LIVE <&3'"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+
+  # The control plane reads Docker through this proxy only: GET-only,
+  # restricted to containers, events and networks.
+  socket-proxy:
+    image: tecnativa/docker-socket-proxy:3.4
+    environment:
+      CONTAINERS: 1
+      EVENTS: 1
+      NETWORKS: 1
+      INFO: 1
+      PING: 1
+      VERSION: 1
+      POST: 0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [envex_docker]
+    restart: unless-stopped
+
+  # Docker writes for console actions (envex owns its host): attach a
+  # container to envex_edge, start/stop/restart. Only the control plane
+  # shares envex_docker with it; reads stay on the read-only proxy above.
+  socket-proxy-write:
+    image: tecnativa/docker-socket-proxy:3.4
+    environment:
+      CONTAINERS: 1
+      NETWORKS: 1
+      POST: 1
+      ALLOW_START: 1
+      ALLOW_STOP: 1
+      ALLOW_RESTARTS: 1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks: [envex_docker]
+    restart: unless-stopped
+
+  xds_server:
+    build:
+      context: ..
+      dockerfile: xds_server/Dockerfile
+    image: envex/xds_server:dev
+    environment:
+      RUST_LOG: ${XDS_LOG:-info}
+      ENVEX_ADS_ADDR: 0.0.0.0:18000
+      ENVEX_CONTROL_ADDR: 0.0.0.0:18001
+      # The last applied config, served at once after a restart.
+      ENVEX_STATE_DIR: /var/lib/envex-xds
+    volumes:
+      - xds_state:/var/lib/envex-xds
+    ports:
+      - "127.0.0.1:18001:18001"  # control API: loopback only (grpcurl)
+    networks: [envex_mesh]
+    restart: unless-stopped
+
+  control_plane:
+    build: ../control_plane
+    image: envex/control_plane:dev
+    environment:
+      PHX_SERVER: "true"
+      # Public console host (also accepted: localhost / 127.0.0.1 via the tunnel).
+      PHX_HOST: ${ENVEX_UI_HOST:-console.${ENVEX_DOMAIN:-localhost}}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:?set SECRET_KEY_BASE in .env (mix phx.gen.secret)}
+      DOCKER_HOST: tcp://socket-proxy:2375
+      ENVEX_DOCKER_WRITE_HOST: tcp://socket-proxy-write:2375
+      ENVEX_XDS_CONTROL: xds_server:18001
+      ENVEX_SERVER: ${ENVEX_SERVER:-main}
+      # Remote servers reach xds_server here (mutual TLS); see .env.example.
+      ENVEX_REMOTE_HOST: ${ENVEX_REMOTE_HOST:-}
+      ENVEX_REMOTE_PORT: ${ENVEX_REMOTE_PORT:-18443}
+      # WireGuard tunnel to remote servers (public UDP port; empty = off).
+      ENVEX_TUNNEL_PORT: ${ENVEX_TUNNEL_PORT:-}
+      ENVEX_EDGE_NETWORK: envex_edge
+      ENVOY_ADMIN_URLS: envoy-edge-1=http://envoy:9901
+      ENVEX_PROBE_URL: http://envoy:8080
+      # HTTPS: ACME is off until a directory URL is set (see .env.example).
+      ENVEX_ACME_DIRECTORY: ${ENVEX_ACME_DIRECTORY:-}
+      ENVEX_ACME_EMAIL: ${ENVEX_ACME_EMAIL:-}
+      ENVEX_ACME_CA_CERTFILE: ${ENVEX_ACME_CA_CERTFILE:-}
+      # Console sign-in. Without a hash, proxied requests are refused.
+      ENVEX_ADMIN_USER: ${ENVEX_ADMIN_USER:-admin}
+      ENVEX_ADMIN_PASSWORD_HASH: ${ENVEX_ADMIN_PASSWORD_HASH:-}
+      ENVEX_OIDC_ISSUER: ${ENVEX_OIDC_ISSUER:-}
+      ENVEX_OIDC_CLIENT_ID: ${ENVEX_OIDC_CLIENT_ID:-}
+      ENVEX_OIDC_CLIENT_SECRET: ${ENVEX_OIDC_CLIENT_SECRET:-}
+      ENVEX_OIDC_ROLES: ${ENVEX_OIDC_ROLES:-}
+      ENVEX_OIDC_NAME: ${ENVEX_OIDC_NAME:-}
+      ENVEX_OIDC_GROUPS_CLAIM: ${ENVEX_OIDC_GROUPS_CLAIM:-}
+      ENVEX_OIDC_SCOPES: ${ENVEX_OIDC_SCOPES:-}
+      ENVEX_CONSOLE_PUBLIC: ${ENVEX_CONSOLE_PUBLIC:-false}
+      # envex sign-in for apps (edge.signin=envex): cookie for the whole
+      # domain; visitors sign in on the console (its public URL).
+      ENVEX_DOMAIN: ${ENVEX_DOMAIN:-localhost}
+      ENVEX_SIGNIN_CONSOLE_URL: ${ENVEX_SIGNIN_CONSOLE_URL:-}
+      # This server's public addresses, for domain checks before certificates;
+      # unset: what the console's host name resolves to.
+      ENVEX_PUBLIC_IPS: ${ENVEX_PUBLIC_IPS:-}
+      # Host ports published for TCP routes (scripts/compose-tcp.sh).
+      ENVEX_TCP_PORTS: ${ENVEX_TCP_PORTS:-}
+      # Routes to backends outside Docker: YAML files in deploy/routes/.
+      ENVEX_FILE_DIR: /etc/envex/routes
+    # The console routes itself through Envoy (dogfooding the labels):
+    # console.<domain> over HTTPS, only when ENVEX_CONSOLE_PUBLIC=true.
+    labels:
+      edge.enable: ${ENVEX_CONSOLE_PUBLIC:-false}
+      edge.host: console.${ENVEX_DOMAIN:-localhost}
+      edge.port: "4000"
+      edge.network: envex_mesh
+      edge.service: envex-console
+      edge.tls: "true"
+    # Envoy's group, so keys can be written readable by Envoy and no one else.
+    group_add: ["101"]
+    volumes:
+      - certs:/var/lib/envex/certs
+      - data:/var/lib/envex/data      # API tokens; control plane only
+      - tunnel:/var/lib/envex/tunnel  # the tunnel sidecar's config
+      - ${ENVEX_ROUTES_DIR:-./routes}:/etc/envex/routes:ro
+      # The same Wasm modules Envoy loads, to list and check them.
+      - ${ENVEX_WASM_DIR:-./wasm}:/etc/envex/wasm:ro
+    # Lets route files name the Docker host itself (services on the host).
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports:
+      - "127.0.0.1:4000:4000"    # UI via SSH tunnel; public access goes through Envoy
+    networks: [envex_mesh, envex_docker]
+    depends_on: [socket-proxy, socket-proxy-write, xds_server]
+    restart: unless-stopped
+
+volumes:
+  certs:
+    name: envex_certs
+  # The tunnel sidecar's config (written by control_plane).
+  tunnel:
+    name: envex_tunnel
+  data:
+    name: envex_data
+  xds_state:
+    name: envex_xds_state
+
+networks:
+  # Shared with app containers (other compose projects join it as external).
+  envex_edge:
+    name: envex_edge
+  # Internal control traffic: Envoy ⇄ xds_server ⇄ control_plane.
+  envex_mesh:
+    name: envex_mesh
+  # Docker API (read and write proxies) ⇄ control plane only: Envoy is not on
+  # it, so no route can ever point at the Docker API.
+  envex_docker:
+    name: envex_docker
+    internal: true

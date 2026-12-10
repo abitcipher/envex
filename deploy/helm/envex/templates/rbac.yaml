@@ -1,0 +1,85 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ include "envex.name" . }}
+  namespace: {{ .Release.Namespace }}
+  labels: {{- include "envex.labels" . | nindent 4 }}
+---
+# Read-only, except status: of the Gateway API objects envex serves
+# (gatewayAPI.status) and of its Ingresses (ingressAddress); and TLS Secrets
+# are read only with tls.secrets.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ include "envex.name" . }}
+  labels: {{- include "envex.labels" . | nindent 4 }}
+rules:
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingresses", "ingressclasses"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: [""]
+    resources: ["services"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["discovery.k8s.io"]
+    resources: ["endpointslices"]
+    verbs: ["get", "list", "watch"]
+  {{- if .Values.tls.secrets }}
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list", "watch"]
+  {{- end }}
+  {{- if .Values.gatewayAPI.enabled }}
+  - apiGroups: ["gateway.networking.k8s.io"]
+    resources: ["gatewayclasses", "gateways", "httproutes", "grpcroutes", "tcproutes", "referencegrants"]
+    verbs: ["get", "list", "watch"]
+  # For allowedRoutes namespace selectors.
+  - apiGroups: [""]
+    resources: ["namespaces"]
+    verbs: ["get", "list", "watch"]
+  {{- if .Values.gatewayAPI.status }}
+  - apiGroups: ["gateway.networking.k8s.io"]
+    resources: ["gatewayclasses/status", "gateways/status", "httproutes/status", "grpcroutes/status", "tcproutes/status"]
+    verbs: ["patch"]
+  {{- end }}
+  {{- end }}
+  {{- if .Values.ingressAddress }}
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingresses/status"]
+    verbs: ["patch"]
+  {{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ include "envex.name" . }}
+  labels: {{- include "envex.labels" . | nindent 4 }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ include "envex.name" . }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ include "envex.name" . }}
+    namespace: {{ .Release.Namespace }}
+---
+apiVersion: networking.k8s.io/v1
+kind: IngressClass
+metadata:
+  name: {{ .Values.ingressClass.name }}
+  labels: {{- include "envex.labels" . | nindent 4 }}
+  {{- if .Values.ingressClass.default }}
+  annotations:
+    ingressclass.kubernetes.io/is-default-class: "true"
+  {{- end }}
+spec:
+  controller: envex.io/ingress-controller
+{{- if and .Values.gatewayAPI.enabled .Values.gatewayAPI.gatewayClass.create (.Capabilities.APIVersions.Has "gateway.networking.k8s.io/v1/GatewayClass") }}
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: {{ .Values.gatewayAPI.gatewayClass.name }}
+  labels: {{- include "envex.labels" . | nindent 4 }}
+spec:
+  controllerName: {{ .Values.gatewayAPI.controllerName }}
+{{- end }}
