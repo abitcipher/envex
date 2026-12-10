@@ -1,6 +1,6 @@
 [package]
 name = "envex-xds"
-version = "0.1.0"
+version = "0.18.0"
 edition = "2024"
 rust-version = "1.88"
 description = "Envex xDS server: compiles the envex IR into Envoy resources and serves them over ADS"

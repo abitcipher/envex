@@ -52,8 +52,9 @@ reserved=" 80 443 8080 8443 9901 4000 15080 18000 18001 18443 ${remote} "
   if [[ -n $tunnel ]]; then
     # The WireGuard sidecar, in Envoy's network namespace (wg0 is Envoy's).
     echo "  tunnel:"
-    echo "    build: ../control_plane/priv/tunnel"
-    echo "    image: envex/tunnel:dev"
+    # From the sources in a checkout; the package uses the release image.
+    if [[ -d control_plane/priv/tunnel ]]; then echo "    build: ../control_plane/priv/tunnel"; fi
+    echo "    image: \${ENVEX_TUNNEL_IMAGE:-envex/tunnel:dev}"
     echo "    network_mode: \"service:envoy\""
     echo "    cap_add: [NET_ADMIN]"
     echo "    volumes: [\"tunnel:/etc/envex/tunnel:ro\"]"

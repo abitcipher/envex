@@ -453,10 +453,23 @@ in English and Ukrainian, with screenshots. Decisions:
 
 Steps:
 
-1. **Release images**: versioned `control_plane` and `xds_server` images
-   (amd64 and arm64) built by a script; a compose file that uses image
-   references instead of `build:`. Publishing to ghcr.io is public: asked
-   before the first push.
+1. ✅ **Release images.** `VERSION` (0.18.0) is the one version;
+   `scripts/set-version.sh` writes it into mix.exs, Cargo.toml/.lock and
+   the chart (`--check` verifies). Images
+   `ghcr.io/abitcipher/envex-{control-plane,xds-server,tunnel}:<version>`:
+   `scripts/release-images.sh` builds them for this machine (`--push`,
+   `PLATFORMS=` with buildx), `.github/workflows/release-images.yml` builds
+   amd64 and arm64 natively on a `v<version>` tag and joins them into one
+   tag. `deploy/compose.yaml` takes `ENVEX_CONTROL_PLANE_IMAGE`,
+   `ENVEX_XDS_IMAGE` (dev defaults), the tunnel sidecar `ENVEX_TUNNEL_IMAGE`
+   (built only in a checkout); `scripts/compose-release.py DIR` writes the
+   package's compose file (no `build:`, release defaults) and
+   `release.env`. The chart defaults to the release images (empty tag =
+   appVersion). Tested on a fresh Docker-in-Docker host from loaded images
+   (`--pull never`): routes in ~5 s. Found there and fixed: Envoy could
+   start before `xds_server` had a DNS name and then stall on the host's
+   search domain: Envoy `depends_on` xds_server, and its resolver skips
+   search domains. Not pushed yet: publishing is asked first.
 2. **The package**: `.deb` layout, systemd unit, `envex` command with the
    setup wizard, maintainer scripts (config kept on upgrade and removal,
    purged only with `purge`).

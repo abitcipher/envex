@@ -12,6 +12,14 @@ up:
     scripts/compose-tcp.sh
     docker compose --env-file .env -f deploy/compose.yaml -f deploy/compose.tcp.yaml up -d --build
 
+# Release images for VERSION (this machine's architecture; --push to publish)
+release-images *args:
+    scripts/release-images.sh {{args}}
+
+# The packaged compose file (no build:, release images) into DIR
+compose-release dir:
+    scripts/compose-release.py {{dir}}
+
 down:
     docker compose --env-file .env -f deploy/compose.yaml down
 

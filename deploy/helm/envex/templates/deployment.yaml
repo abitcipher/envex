@@ -33,7 +33,7 @@ spec:
       {{- end }}
       containers:
         - name: control-plane
-          image: "{{ .Values.images.controlPlane.repository }}:{{ .Values.images.controlPlane.tag }}"
+          image: "{{ .Values.images.controlPlane.repository }}:{{ .Values.images.controlPlane.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.images.pullPolicy }}
           env:
             - {name: PHX_SERVER, value: "true"}
@@ -85,7 +85,7 @@ spec:
             - {name: data, mountPath: /var/lib/envex/certs, subPath: certs}
           resources: {{- toYaml .Values.resources.controlPlane | nindent 12 }}
         - name: xds-server
-          image: "{{ .Values.images.xdsServer.repository }}:{{ .Values.images.xdsServer.tag }}"
+          image: "{{ .Values.images.xdsServer.repository }}:{{ .Values.images.xdsServer.tag | default .Chart.AppVersion }}"
           imagePullPolicy: {{ .Values.images.pullPolicy }}
           env:
             - {name: RUST_LOG, value: info}

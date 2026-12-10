@@ -39,6 +39,16 @@ dynamic_resources:
     resource_api_version: V3
     ads: {}
 
+# Container names only: never try the host's search domains (a router's
+# domain that doesn't answer stalled the lookup of xds_server on a fresh
+# start).
+typed_dns_resolver_config:
+  name: envoy.network.dns_resolver.cares
+  typed_config:
+    "@type": type.googleapis.com/envoy.extensions.network.dns_resolver.cares.v3.CaresDnsResolverConfig
+    dns_resolver_options:
+      no_default_search_domain: true
+
 static_resources:
   clusters:
     - name: xds_cluster

@@ -1,0 +1,89 @@
+# envex release images: on a version tag (v0.18.0, matching VERSION), each
+# image is built natively on amd64 and arm64 runners and pushed by digest,
+# then one multi-arch tag per image is made from both. Same images as
+# scripts/release-images.sh builds locally.
+name: release images
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io/${{ github.repository_owner }}
+
+jobs:
+  build:
+    strategy:
+      fail-fast: true
+      matrix:
+        platform: [linux/amd64, linux/arm64]
+        image:
+          - {name: envex-xds-server, file: xds_server/Dockerfile, context: .}
+          - {name: envex-control-plane, file: control_plane/Dockerfile, context: control_plane}
+          - {name: envex-tunnel, file: control_plane/priv/tunnel/Dockerfile, context: control_plane/priv/tunnel}
+    runs-on: ${{ matrix.platform == 'linux/arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version matches the tag
+        run: |
+          scripts/set-version.sh --check
+          if [[ $GITHUB_REF == refs/tags/v* ]]; then [[ "v$(cat VERSION)" == "${GITHUB_REF#refs/tags/}" ]]; fi
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ matrix.image.context }}
+          file: ${{ matrix.image.file }}
+          platforms: ${{ matrix.platform }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.licenses=MIT
+          outputs: type=image,name=${{ env.REGISTRY }}/${{ matrix.image.name }},push-by-digest=true,name-canonical=true,push=true
+          cache-from: type=gha,scope=${{ matrix.image.name }}-${{ matrix.platform }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.image.name }}-${{ matrix.platform }}
+      - name: Keep the digest
+        run: |
+          mkdir -p /tmp/digests
+          echo "${{ steps.build.outputs.digest }}" > "/tmp/digests/${{ matrix.image.name }}-${{ strategy.job-index }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digest-${{ matrix.image.name }}-${{ strategy.job-index }}
+          path: /tmp/digests/*
+          retention-days: 1
+
+  manifest:
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        image: [envex-xds-server, envex-control-plane, envex-tunnel]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: digest-${{ matrix.image }}-*
+          merge-multiple: true
+          path: /tmp/digests
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: One tag for both architectures
+        run: |
+          v=$(cat VERSION)
+          img=$REGISTRY/${{ matrix.image }}
+          docker buildx imagetools create -t "$img:$v" $(for f in /tmp/digests/*; do printf '%s@%s ' "$img" "$(cat "$f")"; done)
+          docker buildx imagetools inspect "$img:$v"

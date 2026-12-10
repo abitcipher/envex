@@ -7,8 +7,10 @@ reads the cluster and never changes your objects.
 
 ## Install
 
-The chart is `deploy/helm/envex`. The images aren't published to a registry
-yet, so build them and make them available to the cluster first:
+The chart is `deploy/helm/envex`. By default it runs the release images
+for its `appVersion` (`ghcr.io/abitcipher/envex-control-plane` and
+`envex-xds-server`, amd64 and arm64). To run images built from a checkout
+instead:
 
 ```sh
 docker build -t envex/control_plane:dev control_plane
@@ -18,7 +20,9 @@ docker build -f xds_server/Dockerfile -t envex/xds_server:dev .
 kind load docker-image envex/control_plane:dev envex/xds_server:dev
 # k3s (on the node)
 docker save envex/control_plane:dev envex/xds_server:dev | k3s ctr images import -
-# anything else: push them to your registry and set images.*.repository/tag
+# then add to helm install:
+#   --set images.controlPlane.repository=envex/control_plane --set images.controlPlane.tag=dev
+#   --set images.xdsServer.repository=envex/xds_server --set images.xdsServer.tag=dev
 ```
 
 Then install it:

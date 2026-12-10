@@ -4,8 +4,9 @@
 # (docs/LABELS.md).
 
 images:
-  controlPlane: {repository: envex/control_plane, tag: dev}
-  xdsServer: {repository: envex/xds_server, tag: dev}
+  # Release images; an empty tag means the chart's appVersion.
+  controlPlane: {repository: ghcr.io/abitcipher/envex-control-plane, tag: ""}
+  xdsServer: {repository: ghcr.io/abitcipher/envex-xds-server, tag: ""}
   envoy: {repository: envoyproxy/envoy, tag: v1.40-latest}
   pullPolicy: IfNotPresent
 

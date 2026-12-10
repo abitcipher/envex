@@ -27,6 +27,9 @@ services:
       - "${ENVEX_HTTPS_PORT:-443}:8443"
       - "127.0.0.1:${ENVEX_ADMIN_PORT:-9901}:9901"   # admin: never public
     networks: [envex_edge, envex_mesh]
+    # xds_server's name must exist at Envoy's first lookup (a fresh install
+    # starts everything at once).
+    depends_on: [xds_server]
     restart: unless-stopped
     healthcheck:
       # The admin port answers even before xDS arrives. /ready turns 200 once
@@ -75,7 +78,8 @@ services:
     build:
       context: ..
       dockerfile: xds_server/Dockerfile
-    image: envex/xds_server:dev
+    # Release images (the package): ENVEX_XDS_IMAGE=ghcr.io/abitcipher/envex-xds-server:<version>.
+    image: ${ENVEX_XDS_IMAGE:-envex/xds_server:dev}
     environment:
       RUST_LOG: ${XDS_LOG:-info}
       ENVEX_ADS_ADDR: 0.0.0.0:18000
@@ -91,7 +95,7 @@ services:
 
   control_plane:
     build: ../control_plane
-    image: envex/control_plane:dev
+    image: ${ENVEX_CONTROL_PLANE_IMAGE:-envex/control_plane:dev}
     environment:
       PHX_SERVER: "true"
       # Public console host (also accepted: localhost / 127.0.0.1 via the tunnel).

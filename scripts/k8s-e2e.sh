@@ -48,6 +48,8 @@ ok "images loaded into kind"
 helm upgrade --install envex deploy/helm/envex --kubeconfig "$KCFG" -n "$NS" --create-namespace \
   --set service.type=ClusterIP --set tls.secrets=true --set 'ingressAddress={203.0.113.10}' \
   --set 'tcp.ports={15432}' --set 'udp.ports={5353}' \
+  --set images.controlPlane.repository=envex/control_plane --set images.controlPlane.tag=dev \
+  --set images.xdsServer.repository=envex/xds_server --set images.xdsServer.tag=dev \
   --wait --timeout 180s >/dev/null
 # Restart so a rebuilt :dev image is used even when the chart didn't change.
 k -n "$NS" rollout restart deploy/envex >/dev/null
