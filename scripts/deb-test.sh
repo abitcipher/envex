@@ -8,13 +8,16 @@
 # on a machine people are working on. Everything it makes is named
 # pkgtest-* and removed at the end; ports stay inside its own network.
 #
-#   scripts/deb-test.sh DIR [DISTRO]      DISTRO: debian:trixie (default),
-#                                         debian:bookworm, ubuntu:24.04, ubuntu:22.04
+#   scripts/deb-test.sh DIR [DISTRO] [docker-repo]
+#     DISTRO: debian:trixie (default), debian:bookworm, ubuntu:24.04, ubuntu:22.04
+#     docker-repo: install Docker from Docker's own apt repository first
+#     (docker-ce + docker-compose-plugin), as on Debian 12, whose own
+#     docker-compose is version 1
 # DIR holds envex_<v>_all.deb, optionally a newer envex_<v2>_all.deb (the
 # upgrade step), and optionally envex-images.tar.gz (images not on a
 # registry yet; the upgrade's tags are made from the first version's).
 set -euo pipefail
-dir=$(realpath "$1"); distro=${2:-debian:trixie}
+dir=$(realpath "$1"); distro=${2:-debian:trixie}; repo=${3:-}
 n=pkgtest-$(echo "$distro" | tr -c 'a-z0-9\n' '-')
 mapfile -t debs < <(ls "$dir"/envex_*_all.deb | sort -V)
 (( ${#debs[@]} )) || { echo "no envex_*_all.deb in $dir" >&2; exit 2; }
@@ -49,8 +52,8 @@ if [[ -f $dir/envex-images.tar.gz ]]; then
   fi
 fi
 
-echo "== $distro: envex $v1${v2:+ → $v2}"
-docker exec -i -e V1="$v1" -e V2="$v2" "$n-deb" bash -s <<'TEST'
+echo "== $distro${repo:+ ($repo)}: envex $v1${v2:+ → $v2}"
+docker exec -i -e V1="$v1" -e V2="$v2" -e REPO="$repo" "$n-deb" bash -s <<'TEST'
 set -uo pipefail
 export DEBIAN_FRONTEND=noninteractive
 fails=0
@@ -65,9 +68,22 @@ route() { # route HOST → 0 when the app answers through envex within 30 s
 printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d; chmod +x /usr/sbin/policy-rc.d
 apt-get update -qq >/dev/null
 
+if [[ $REPO == docker-repo ]]; then
+  # Docker's instructions (docs.docker.com/engine/install/debian).
+  . /etc/os-release
+  apt-get install -y -qq ca-certificates curl >/dev/null
+  install -m 0755 -d /etc/apt/keyrings
+  curl -fsSL "https://download.docker.com/linux/$ID/gpg" -o /etc/apt/keyrings/docker.asc
+  echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/$ID $VERSION_CODENAME stable" \
+    > /etc/apt/sources.list.d/docker.list
+  apt-get update -qq >/dev/null
+  apt-get install -y -qq docker-ce docker-ce-cli containerd.io docker-compose-plugin >/dev/null 2>&1 \
+    && ok "Docker's repository: docker-ce + docker-compose-plugin" || { fail "Docker's repository"; exit 1; }
+fi
+
 out=$(apt-get install -y "/pkg/envex_${V1}_all.deb" 2>&1)
 if dpkg -s envex 2>/dev/null | grep -q '^Status: install ok installed'; then
-  ok "install $V1 with apt (Docker $(dpkg-query -W -f '${Version}' docker.io 2>/dev/null || dpkg-query -W -f '${Version}' docker-ce), compose $(docker compose version --short))"
+  ok "install $V1 with apt (Docker CLI $(docker version --format '{{.Client.Version}}' 2>/dev/null), compose $(docker compose version --short))"
 else
   fail "install $V1"; echo "$out" | tail -15; exit 1
 fi

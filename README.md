@@ -50,6 +50,12 @@ sudo envex setup                          # domain, certificates, console, passw
 envex help                                # status, logs, doctor, admin-password, edit, ...
 ```
 
+Debian 13 and Ubuntu 22.04/24.04 have everything in their own
+repositories. Debian 12's own `docker-compose` is version 1, so install
+Docker from Docker's repository first
+([docs.docker.com/engine/install/debian](https://docs.docker.com/engine/install/debian/)):
+`sudo apt install docker-ce docker-ce-cli containerd.io docker-compose-plugin`.
+
 Settings live in `/etc/envex/envex.env` and are kept on upgrades and on
 removal; `apt purge envex` deletes them. Route files go in
 `/etc/envex/routes/`. `scripts/build-deb.sh` builds the package, and

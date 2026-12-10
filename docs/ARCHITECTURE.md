@@ -495,6 +495,17 @@ Steps:
    Debian 13 on the VPS.
 3. **Tests and release**: install, upgrade and removal on clean Debian 12/13
    and Ubuntu 22.04/24.04; a GitHub Release with the .deb (asked first).
+   ✅ Tests (`scripts/deb-test.sh` on the VPS, 24 checks each), all passed:
+
+   | Distribution | Docker and Compose | Result |
+   |---|---|---|
+   | Debian 13 | docker.io 26.1, docker-compose 2.26 (Debian) | passed |
+   | Debian 12 | docker-ce, docker-compose-plugin 5.8 (Docker's repository; Debian's own Compose is v1, so apt refuses the package) | passed |
+   | Ubuntu 24.04 | docker.io 29.1, docker-compose-v2 2.40 (Ubuntu) | passed |
+   | Ubuntu 22.04 | docker.io 29.1, docker-compose-v2 2.40 (Ubuntu) | passed |
+
+   The test containers have no systemd: `envex.service` itself (boot,
+   `systemctl`) still needs a real host. Release: not yet (asked first).
 4. **User guide (English)**: overview, install, first route, the console,
    labels and route files, policies and sign-in, the Connector, TCP/UDP and
    TLS passthrough, certificates, users, several servers, Kubernetes,
