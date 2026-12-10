@@ -17,14 +17,15 @@ defmodule Envex.TcpPorts do
   def reserved, do: @reserved
 
   @doc "`\"15432-15440, 3307\"` → `{:ok, [{15432, 15440}, {3307, 3307}]}`."
-  @spec parse(String.t() | nil) :: {:ok, ranges()} | {:error, String.t()}
-  def parse(nil), do: {:ok, []}
+  @spec parse(String.t() | nil, [pos_integer()]) :: {:ok, ranges()} | {:error, String.t()}
+  def parse(text, reserved \\ @reserved)
+  def parse(nil, _reserved), do: {:ok, []}
 
-  def parse(text) when is_binary(text) do
+  def parse(text, reserved) when is_binary(text) do
     text
     |> String.split([",", " ", "\n"], trim: true)
     |> Enum.reduce_while({:ok, []}, fn item, {:ok, acc} ->
-      case range(item) do
+      case range(item, reserved) do
         {:ok, r} -> {:cont, {:ok, [r | acc]}}
         {:error, msg} -> {:halt, {:error, "#{inspect(item)}: #{msg}"}}
       end
@@ -35,12 +36,12 @@ defmodule Envex.TcpPorts do
     end
   end
 
-  defp range(item) do
+  defp range(item, reserved) do
     with [a | b] when length(b) <= 1 <- String.split(item, "-"),
          {:ok, lo} <- port(a),
          {:ok, hi} <- port(List.first(b, a)),
          true <- lo <= hi || {:error, "the range goes backwards"},
-         [] <- Enum.filter(@reserved, &(&1 in lo..hi)) do
+         [] <- Enum.filter(reserved, &(&1 in lo..hi)) do
       {:ok, {lo, hi}}
     else
       {:error, msg} ->

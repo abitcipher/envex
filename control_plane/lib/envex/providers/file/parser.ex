@@ -75,19 +75,20 @@ defmodule Envex.Providers.File.Parser do
       {:ok, %{} = doc} ->
         unknown =
           for k <- Map.keys(doc),
-              to_string(k) not in ["routes", "policies", "tcp", "middlewares"] do
+              to_string(k) not in ["routes", "policies", "tcp", "udp", "middlewares"] do
             diag(
               file,
               nil,
-              "unknown top-level key #{inspect(to_string(k))} (use routes:, policies:, tcp: and middlewares:)"
+              "unknown top-level key #{inspect(to_string(k))} (use routes:, policies:, tcp:, udp: and middlewares:)"
             )
           end
 
         {routes, rds} = section(doc["routes"], file, "routes", &route/3)
         {tcp, tds} = section(doc["tcp"], file, "tcp", &tcp_route/3)
+        {udp, uds} = section(doc["udp"], file, "udp", &udp_route/3)
         {policies, pds} = section(doc["policies"], file, "policies", &policy/3)
         {mws, mds} = section(doc["middlewares"], file, "middlewares", &middleware/3)
-        {routes ++ tcp, policies ++ mws, unknown ++ rds ++ tds ++ pds ++ mds}
+        {routes ++ tcp ++ udp, policies ++ mws, unknown ++ rds ++ tds ++ uds ++ pds ++ mds}
 
       {:ok, _} ->
         {[], [], [diag(file, nil, "expected a map with routes: and policies:")]}
@@ -113,11 +114,11 @@ defmodule Envex.Providers.File.Parser do
           {ok, ds ++ [diag(file, name, "expected a map of options")]}
 
         # `enable: false` switches a route off without deleting it.
-        what in ["routes", "tcp"] and Map.get(body, "enable") in [false, "false"] ->
+        what in ["routes", "tcp", "udp"] and Map.get(body, "enable") in [false, "false"] ->
           {ok, ds}
 
         true ->
-          body = if what in ["routes", "tcp"], do: Map.delete(body, "enable"), else: body
+          body = if what in ["routes", "tcp", "udp"], do: Map.delete(body, "enable"), else: body
 
           case fun.(name, body, file) do
             {:ok, item} -> {ok ++ [item], ds}
@@ -227,6 +228,51 @@ defmodule Envex.Providers.File.Parser do
 
   # https:// backends mean TLS to them, verified against their name.
   defp tcp_backend_tls(options, backends), do: backend_tls(options, backends)
+
+  # A UDP route: the same keys as edge.udp.<name>.* labels, plus backends:
+  # (host:port) or container:. `kind: :udp` routes make udp labels.
+  @udp_keys ~w(port target_port ipallow network idle_timeout)
+
+  defp udp_route(name, body, file) do
+    {backends, body} = Map.pop(body, "backends")
+    {containers, body} = Map.pop(body, "container")
+
+    with {:ok, containers} <- containers(containers),
+         {:ok, options} <- flatten(body),
+         :ok <- only_udp_keys(options, containers != []),
+         {:ok, backends} <- backends(backends, containers != []),
+         :ok <- plain_backends(backends) do
+      {:ok,
+       %{
+         name: name,
+         file: file,
+         options: options,
+         backends: backends,
+         containers: containers,
+         kind: :udp
+       }}
+    end
+  end
+
+  defp only_udp_keys(options, containers?) do
+    allowed = if containers?, do: @udp_keys, else: @udp_keys -- ["target_port", "network"]
+
+    case Map.keys(options) -- allowed do
+      [] ->
+        if Map.has_key?(options, "port"),
+          do: :ok,
+          else: {:error, ["port: required (the UDP port Envoy listens on)"]}
+
+      ks ->
+        {:error, Enum.map(ks, &"#{&1}: not a udp option (use #{Enum.join(allowed, ", ")})")}
+    end
+  end
+
+  defp plain_backends(backends) do
+    if Enum.any?(backends, & &1.tls),
+      do: {:error, ["backends: UDP backends are host:port (no https://)"]},
+      else: :ok
+  end
 
   # Lua middleware (Envex.Middleware): lua: the script, fail_open: true|false.
   defp middleware(name, body, file) do
@@ -384,7 +430,7 @@ defmodule Envex.Providers.File.Parser do
                                                                                        boolean())) ::
           [Workload.t()]
   def workloads(routes, policies, addresses, prefix \\ "edge.", denied? \\ fn _ -> false end) do
-    {tcp, routes} = Enum.split_with(routes, &(Map.get(&1, :kind) == :tcp))
+    {tcp, routes} = Enum.split_with(routes, &(Map.get(&1, :kind) in [:tcp, :udp]))
     tcp_ws = tcp_workloads(tcp, addresses, prefix, denied?)
 
     route_ws =
@@ -491,13 +537,14 @@ defmodule Envex.Providers.File.Parser do
     end
   end
 
-  # TCP routes: workloads with edge.tcp.<name>.* labels. External backends
+  # TCP and UDP routes: workloads with edge.tcp|udp.<name>.* labels. External backends
   # sit on the pseudo-network "file" with their port as target_port.
   defp tcp_workloads(routes, addresses, prefix, denied?) do
     routes
     |> Enum.with_index(10_000)
     |> Enum.flat_map(fn {r, i} ->
-      key = fn k -> prefix <> "tcp." <> r.name <> "." <> k end
+      kind = Atom.to_string(r.kind)
+      key = fn k -> "#{prefix}#{kind}.#{r.name}.#{k}" end
 
       base =
         Map.new(r.options, fn {k, v} -> {key.(k), v} end)
@@ -509,8 +556,8 @@ defmodule Envex.Providers.File.Parser do
         for c <- r.containers do
           %Workload{
             provider: :file,
-            id: "tcp:#{r.name}:#{c}",
-            name: "tcp.#{r.name}@#{c}",
+            id: "#{kind}:#{r.name}:#{c}",
+            name: "#{kind}.#{r.name}@#{c}",
             labels: base,
             created_at: at,
             group_hint: r.name,
@@ -523,8 +570,8 @@ defmodule Envex.Providers.File.Parser do
         for b <- r.backends, ip <- ips(b.host, addresses), not denied?(denied?, r, ip) do
           %Workload{
             provider: :file,
-            id: "tcp:#{r.name}@#{ip}:#{b.port}",
-            name: "tcp.#{r.name}@#{ip}:#{b.port}",
+            id: "#{kind}:#{r.name}@#{ip}:#{b.port}",
+            name: "#{kind}.#{r.name}@#{ip}:#{b.port}",
             labels:
               base
               |> Map.put(key.("network"), @network)

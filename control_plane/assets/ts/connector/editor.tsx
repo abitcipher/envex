@@ -491,6 +491,7 @@ function Editor({ doc, rev, store, allowed, api, docs }: Props) {
                 onCheckDomains={hosts => api.checkDomains(hosts)}
                 api={api}
                 tcpPorts={view.tcp_ports ?? []}
+                udpPorts={view.udp_ports ?? []}
                 wasmModules={view.wasm_modules ?? []}
                 servers={view.servers ?? []}
               />

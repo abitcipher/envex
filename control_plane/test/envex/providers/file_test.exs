@@ -224,6 +224,49 @@ defmodule Envex.Providers.FileTest do
       assert [%{address: "10.0.0.9", port: 6379}] = service(r, "tcp-cache").endpoints
     end
 
+    test "udp: routes to a DNS server elsewhere or to a container" do
+      yaml = """
+      udp:
+        dns:
+          port: 5353
+          backends: ["ns1.example.org:53"]
+          ipallow: 10.0.0.0/8
+          idle_timeout: 10s
+        game:
+          port: 27015
+          container: game
+        tls: {port: 5354, backends: ["https://x.example.org"]}
+        noport: {backends: ["1.2.3.4:53"]}
+        bad: {port: 6390, container: x, sni: x.test}
+      """
+
+      {routes, policies, diags} = Parser.parse([{"u.yaml", yaml}])
+
+      assert [
+               %{route: "bad", message: "bad: sni: not a udp option" <> _},
+               %{route: "noport", message: "noport: port: required" <> _},
+               %{route: "tls", message: "tls: backends: UDP backends are host:port" <> _}
+             ] = Enum.sort_by(diags, & &1.route)
+
+      game = %Envex.Workload{
+        provider: :docker,
+        id: "game-0123456789",
+        name: "game",
+        networks: %{"envex_edge" => "10.0.0.9"},
+        exposed_ports: [27015]
+      }
+
+      ws = Parser.workloads(routes, policies, %{"ns1.example.org" => ["198.51.100.53"]}) ++ [game]
+      {expanded, []} = Envex.Targets.expand(ws)
+      r = Compiler.compile(expanded)
+
+      udp = Map.new(r.snapshot.udp_routes, &{&1.name, &1})
+      assert %{port: 5353, ip_allow: ["10.0.0.0/8"], idle_timeout_ms: 10_000} = udp["udp-dns"]
+      assert %{port: 27015} = udp["udp-game"]
+      assert [%{address: "198.51.100.53", port: 53}] = service(r, "udp-dns").endpoints
+      assert [%{address: "10.0.0.9", port: 27015}] = service(r, "udp-game").endpoints
+    end
+
     test "invalid label values are the compiler's diagnostics, like for containers" do
       {r, []} =
         compile([

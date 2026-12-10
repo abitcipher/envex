@@ -101,6 +101,8 @@ defmodule Envex.Compiler do
         opts |> Keyword.put(:entrypoints, entrypoints) |> Keyword.put(:tls_hosts, tls_hosts)
       )
 
+    {udp_services, udp_routes, udp_diags} = Envex.Compiler.Udp.compile(workloads, opts)
+
     snapshot = %IR.Snapshot{
       generation: 0,
       entrypoints:
@@ -112,8 +114,9 @@ defmodule Envex.Compiler do
             protocol: entrypoint_protocol(&1[:protocol])
           }
         ),
-      services: Enum.reverse(services) ++ tcp_services,
+      services: Enum.reverse(services) ++ tcp_services ++ udp_services,
       tcp_routes: tcp_routes,
+      udp_routes: udp_routes,
       routes: Enum.sort_by(routes, & &1.name),
       certificates: certificates(tls_hosts, certs),
       remote: Keyword.get(opts, :remote),
@@ -126,7 +129,8 @@ defmodule Envex.Compiler do
     %{
       snapshot: snapshot,
       diagnostics:
-        diags ++ registry_diags ++ group_diags ++ conflict_diags ++ tls_diags ++ tcp_diags,
+        diags ++
+          registry_diags ++ group_diags ++ conflict_diags ++ tls_diags ++ tcp_diags ++ udp_diags,
       tls_hosts: tls_hosts,
       policies: policy_view(registry, groups),
       held: held

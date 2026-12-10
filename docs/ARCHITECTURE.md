@@ -319,7 +319,7 @@ testable before any Elixir exists.
 | **14** | **Kubernetes**: provider reading Ingresses, Services and EndpointSlices (14.1 ✅) · Ingress details: default backend, host-less rules, Prefix paths, TLS Secrets, status (14.2 ✅) · Helm chart, read-only RBAC, kind e2e (14.3 ✅) · console (14.4 ✅) · guide docs/KUBERNETES.md (14.5 ✅; the k3s live test was skipped, the kind e2e covers the chart) — PHASE 14 COMPLETE. See "Phase 14" below | An Ingress with `ingressClassName: envex` is routed to its pods with the same `edge.*` options as a container. |
 | **15** ✅ | **Gateway API**: header, query and method matches for every route (15.1 ✅) · HTTPRoutes of envex's Gateways, filters, weights, ReferenceGrants (15.2 ✅) · status writes and listener certificates (15.3 ✅) · Helm RBAC, GatewayClass, kind e2e (15.4 ✅) · console and docs (15.5 ✅) — PHASE 15 COMPLETE. See "Phase 15" below | An HTTPRoute attached to an envex Gateway is served with its matches and filters, and `kubectl describe` shows why one isn't. |
 | **16** ✅ | **Gateway API, part 2**: CRDs installed or removed while envex runs (16.1 ✅) · GRPCRoute (16.2 ✅) · TCPRoute (16.3 ✅) · header, query and method matches in the Connector (16.4 ✅) · chart, kind e2e, console and docs (16.5 ✅). See "Phase 16" below | A GRPCRoute or TCPRoute attached to an envex Gateway is served; CRDs installed later are picked up without a restart. |
-| **17** | **Edge protocols**: TLS passthrough by SNI (17.1 ✅) · TLSRoute (17.2 ✅) · UDP routes and UDPRoute (17.3) · request mirroring and RequestMirror (17.4) · chart, kind e2e and docs (17.5). See "Phase 17" below | An app holding its own certificate is reached on 443 next to envex's sites; UDP services and mirrored traffic work from labels, route files, the Connector and Kubernetes. |
+| **17** | **Edge protocols**: TLS passthrough by SNI (17.1 ✅) · TLSRoute (17.2 ✅) · UDP routes and UDPRoute (17.3 ✅) · request mirroring and RequestMirror (17.4) · chart, kind e2e and docs (17.5). See "Phase 17" below | An app holding its own certificate is reached on 443 next to envex's sites; UDP services and mirrored traffic work from labels, route files, the Connector and Kubernetes. |
 
 ---
 
@@ -456,8 +456,27 @@ clusters).
    `UnsupportedValue`. Status through `v1`; RBAC and chart 0.17.0; kind
    e2e checks the app's own certificate on 443 next to the HTTPS
    listener's.
-3. **UDP**: `UdpRoute` in the IR, Envoy's UDP proxy, labels, route files,
-   the Connector, `ENVEX_UDP_PORTS`, UDPRoute.
+3. ✅ **UDP**. `UdpRoute` in the IR (port, service, allow-list, public,
+   idle timeout, servers) → one listener per port (`udp-<port>`, a UDP
+   socket) with Envoy's `udp_proxy`: a session per client address and
+   port, ended after the idle timeout (60 s default). UDP has no network
+   filters, so the allow-list is the proxy's own routing: a match tree on
+   the source IP (`xds.type.matcher.v3.IPMatcher`, which envoy-types
+   doesn't generate: xds_server defines the message and adds its
+   descriptor to the pool it renders with) routes only the allowed ranges,
+   other datagrams match nothing and are dropped. UDP ports are separate
+   from TCP ones; 51820 (the tunnel) is taken; one route per port. Labels
+   `edge.udp.<name>.*` (the TCP parser with `:udp`: port, target_port,
+   ipallow, network, servers, weight, idle_timeout), route files `udp:`,
+   the Connector's UDP port block, `ENVEX_UDP_PORTS` (published as `/udp`
+   by `scripts/compose-tcp.sh`, `Envex.UdpPorts`), the Routes page's UDP
+   table. UDPRoute (`v1alpha2`, experimental) on `UDP` listeners
+   (1024-65535; hostname ignored) → UDP routes `ur-<ns>-<name>-<port>`,
+   backends on the Service's UDP port (a Service may have 53/TCP and
+   53/UDP); chart `udp.ports` (Service ports with `protocol: UDP`), RBAC.
+   VPS e2e: echo server behind envoy:15999/udp (the TCP check's port
+   number), allow-list drops; kind e2e: UDPRoute from a client pod to the
+   published port, then an allow-list that drops it.
 4. **Request mirroring**: `edge.mirror`, HTTPRoute `RequestMirror`, the
    Connector's Service block.
 5. **Chart, kind e2e and docs.**

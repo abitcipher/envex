@@ -59,7 +59,7 @@ spec:
       http: {paths: [{path: /, pathType: Prefix, backend: {service: {name: shop, port: {number: 80}}}}]}
 ```
 
-With the Gateway API CRDs installed, it also serves HTTPRoutes, GRPCRoutes, TCPRoutes and TLSRoutes attached to Gateways of the GatewayClass `envex` (matches, weights, filters, ReferenceGrants), and writes their status so `kubectl describe httproute` says why one isn't served.
+With the Gateway API CRDs installed, it also serves HTTPRoutes, GRPCRoutes, TCPRoutes, TLSRoutes and UDPRoutes attached to Gateways of the GatewayClass `envex` (matches, weights, filters, ReferenceGrants), and writes their status so `kubectl describe httproute` says why one isn't served.
 
 envex reads the cluster and writes only status. Two options need more
 access: `tls.secrets` (serve the certificates in TLS Secrets) and
@@ -151,9 +151,10 @@ basic auth, forward auth to Authelia/Authentik/oauth2-proxy, and envex sign-in (
 + Translates the console into 22 languages. 
 + Users with roles, single sign-on through OpenID Connect, and per-route group limits for app sign-in. 
 + Makes envex an ingress controller for Kubernetes: a Helm chart, Ingresses with `edge.*` annotations, read-only access ([docs/KUBERNETES.md](docs/KUBERNETES.md)). 
-+ Gateway API: HTTPRoutes with header, query and method matches, weighted backends, filters and status; GRPCRoutes, TCPRoutes and TLSRoutes; Gateway API CRDs installed while envex runs are picked up without a restart. 
++ Gateway API: HTTPRoutes with header, query and method matches, weighted backends, filters and status; GRPCRoutes, TCPRoutes, TLSRoutes and UDPRoutes; Gateway API CRDs installed while envex runs are picked up without a restart. 
 + Header, query parameter and method matches everywhere: labels (`edge.match.*`), route files, Kubernetes and the Connector's Path block. 
 + TLS passthrough by SNI: apps holding their own certificate are reached on 443 next to envex's HTTPS sites (`edge.tcp.<name>.sni`, route files, the Connector, TLSRoutes).
++ UDP routes: DNS, WireGuard, game servers (`edge.udp.<name>.*`, route files `udp:`, the Connector's UDP port block, `ENVEX_UDP_PORTS`, UDPRoutes); an allow-list drops other clients' datagrams.
 
 Live traffic: Envoy pushes its access logs and stats to envex (no polling). The console shows requests per second, 5xx share and p95 latency per route and service, a live request log (`/requests`), and busy or failing links on the topology; scripts read `/api/v1/traffic`.
 

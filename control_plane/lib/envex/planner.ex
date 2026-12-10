@@ -188,6 +188,7 @@ defmodule Envex.Planner do
         challenges: certs.challenges,
         acme: certs.acme,
         tcp_public: Envex.TcpPorts.configured(),
+        udp_public: Envex.UdpPorts.configured(),
         wasm_modules: Envex.WasmModules.list(),
         wasm_remote: Envex.Providers.Remote.wasm_modules(),
         local_server: Envex.Servers.local(),

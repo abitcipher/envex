@@ -18,6 +18,11 @@ defmodule Envex.Labels.Tcp do
   on that port share it by name.
 
   Route files and the Connector produce the same labels. Pure.
+
+  UDP routes use the same parser (`parse/3` with `:udp`):
+  `edge.udp.<name>.port`, `target_port`, `ipallow`, `network`, `servers`,
+  `weight` and `idle_timeout` (a session without datagrams ends; default
+  60s). UDP has no TLS, so no `backend.tls*` or `sni`.
   """
 
   alias Envex.Diagnostic
@@ -36,7 +41,8 @@ defmodule Envex.Labels.Tcp do
       backend_tls_servername: nil,
       backend_tls_insecure: false,
       servers: [],
-      sni: []
+      sni: [],
+      idle_timeout_ms: nil
     ]
   end
 
@@ -44,22 +50,31 @@ defmodule Envex.Labels.Tcp do
             weight sni)
   @name ~r/^[a-z0-9][a-z0-9-]{0,40}$/
 
+  @udp_keys ~w(port target_port ipallow network servers weight idle_timeout)
+
   def keys, do: @keys
+  def keys(:tcp), do: @keys
+  def keys(:udp), do: @udp_keys
 
-  @doc "Does this workload ask for any TCP route?"
-  def any?(labels, prefix),
-    do: Enum.any?(labels, fn {k, _} -> String.starts_with?(k, prefix <> "tcp.") end)
+  @doc "Does this workload ask for any TCP (or UDP) route?"
+  def any?(labels, prefix, kind \\ :tcp),
+    do: Enum.any?(labels, fn {k, _} -> String.starts_with?(k, "#{prefix}#{kind}.") end)
 
-  @doc "The workload's TCP routes, and problems with them."
-  @spec parse(%{String.t() => String.t()}, String.t()) :: {[Spec.t()], [Diagnostic.t()]}
-  def parse(labels, prefix \\ "edge.") do
+  @doc "The workload's TCP (or UDP) routes, and problems with them."
+  @spec parse(%{String.t() => String.t()}, String.t(), :tcp | :udp) ::
+          {[Spec.t()], [Diagnostic.t()]}
+  def parse(labels, prefix \\ "edge.", kind \\ :tcp) do
+    keys = keys(kind)
+
     {grouped, unknown} =
       Enum.reduce(labels, {%{}, []}, fn {key, value}, {acc, bad} ->
-        case String.split(key, prefix <> "tcp.", parts: 2) do
+        case String.split(key, "#{prefix}#{kind}.", parts: 2) do
           ["", rest] ->
             case String.split(rest, ".", parts: 2) do
-              [name, k] when k in @keys ->
-                {Map.update(acc, name, %{k => value}, &Map.put(&1, k, value)), bad}
+              [name, k] ->
+                if k in keys,
+                  do: {Map.update(acc, name, %{k => value}, &Map.put(&1, k, value)), bad},
+                  else: {acc, [key | bad]}
 
               _ ->
                 {acc, [key | bad]}
@@ -77,7 +92,7 @@ defmodule Envex.Labels.Tcp do
     {specs, diags} =
       grouped
       |> Enum.sort()
-      |> Enum.map(fn {name, kv} -> build(name, kv) end)
+      |> Enum.map(fn {name, kv} -> build(name, kv, kind) end)
       |> Enum.reduce({[], []}, fn
         {:ok, s}, {ok, ds} -> {[s | ok], ds}
         {:error, d}, {ok, ds} -> {ok, ds ++ d}
@@ -86,7 +101,42 @@ defmodule Envex.Labels.Tcp do
     {Enum.reverse(specs), unknown_diags ++ diags}
   end
 
-  defp build(name, kv) do
+  defp build(name, kv, :udp) do
+    ctx = [route: "udp." <> name]
+
+    results = [
+      check(Regex.match?(@name, name), "udp route names are lowercase letters, digits and -"),
+      req_port(kv["port"], "port"),
+      opt_port(kv["target_port"], "target_port"),
+      ipallow(kv["ipallow"]),
+      if(kv["servers"], do: Envex.Labels.server_names(kv["servers"]), else: {:ok, []}),
+      weight(kv["weight"]),
+      idle_timeout(kv["idle_timeout"])
+    ]
+
+    case for({:error, msg} <- results, do: msg) do
+      [] ->
+        [_, {:ok, port}, {:ok, target}, {:ok, cidrs}, {:ok, servers}, {:ok, weight}, {:ok, idle}] =
+          results
+
+        {:ok,
+         %Spec{
+           name: name,
+           port: port,
+           target_port: target,
+           network: kv["network"] && String.trim(kv["network"]),
+           ip_allow: cidrs,
+           servers: servers,
+           weight: weight,
+           idle_timeout_ms: idle
+         }}
+
+      msgs ->
+        {:error, for(m <- msgs, do: Diagnostic.error(:invalid_label, "udp.#{name}: #{m}", ctx))}
+    end
+  end
+
+  defp build(name, kv, :tcp) do
     ctx = [route: "tcp." <> name]
 
     results = [
@@ -149,6 +199,15 @@ defmodule Envex.Labels.Tcp do
 
       msgs ->
         {:error, for(m <- msgs, do: Diagnostic.error(:invalid_label, "tcp.#{name}: #{m}", ctx))}
+    end
+  end
+
+  defp idle_timeout(nil), do: {:ok, nil}
+
+  defp idle_timeout(v) do
+    case Envex.Labels.duration_ms(v) do
+      {:ok, ms} -> {:ok, ms}
+      {:error, msg} -> {:error, "idle_timeout: #{msg}"}
     end
   end
 

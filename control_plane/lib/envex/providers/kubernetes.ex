@@ -50,6 +50,8 @@ defmodule Envex.Providers.Kubernetes do
     tcproutes: {"/apis/gateway.networking.k8s.io/v1alpha2/tcproutes", []},
     # Standard channel from Gateway API v1.5.
     tlsroutes: {"/apis/gateway.networking.k8s.io/v1/tlsroutes", []},
+    # Experimental channel only.
+    udproutes: {"/apis/gateway.networking.k8s.io/v1alpha2/udproutes", []},
     referencegrants: {"/apis/gateway.networking.k8s.io/v1beta1/referencegrants", []},
     # For allowedRoutes namespace selectors.
     namespaces: {"/api/v1/namespaces", []}
@@ -76,7 +78,7 @@ defmodule Envex.Providers.Kubernetes do
   For the console: `%{enabled, state (:connecting | :synced | :error), message,
   server, class, counts, secrets, status_addresses, gateway_api (wanted),
   gateway (installed and readable), controller, gateways, httproutes,
-  grpcroutes, tcproutes, tlsroutes}`.
+  grpcroutes, tcproutes, tlsroutes, udproutes}`.
   """
   def status do
     config = Application.get_env(:envex, __MODULE__, [])
@@ -459,6 +461,11 @@ defmodule Envex.Providers.Kubernetes do
       tlsroutes:
         if(analysis,
           do: Enum.count(analysis.tlsroutes, fn {_, v} -> v.parents != [] end),
+          else: 0
+        ),
+      udproutes:
+        if(analysis,
+          do: Enum.count(Map.get(analysis, :udproutes, %{}), fn {_, v} -> v.parents != [] end),
           else: 0
         )
     })

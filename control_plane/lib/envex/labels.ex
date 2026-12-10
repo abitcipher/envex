@@ -128,13 +128,14 @@ defmodule Envex.Labels do
 
       no_routes =
         if grouped == %{} and policies == %{} and not Envex.Labels.Tcp.any?(labels, prefix) and
+             not Envex.Labels.Tcp.any?(labels, prefix, :udp) and
              not Enum.any?(labels, fn {k, _} ->
                String.starts_with?(k, prefix <> "middleware.")
              end),
            do: [
              Diagnostic.error(
                :no_routes,
-               "#{prefix}enable=true but no #{prefix}host, #{prefix}routes.<name>.host or #{prefix}tcp.<name>.port"
+               "#{prefix}enable=true but no #{prefix}host, #{prefix}routes.<name>.host, #{prefix}tcp.<name>.port or #{prefix}udp.<name>.port"
              )
            ],
            else: []

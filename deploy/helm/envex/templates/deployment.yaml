@@ -54,6 +54,9 @@ spec:
             {{- with .Values.tcp.ports }}
             - {name: ENVEX_TCP_PORTS, value: {{ join "," . | quote }}}
             {{- end }}
+            {{- with .Values.udp.ports }}
+            - {name: ENVEX_UDP_PORTS, value: {{ join "," . | quote }}}
+            {{- end }}
             - {name: ENVEX_ACME_DIRECTORY, value: {{ .Values.tls.acmeDirectory | quote }}}
             - {name: ENVEX_ACME_EMAIL, value: {{ .Values.tls.acmeEmail | quote }}}
             - {name: ENVEX_CONSOLE_PUBLIC, value: {{ .Values.console.public | quote }}}

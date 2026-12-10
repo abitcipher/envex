@@ -283,8 +283,9 @@ defmodule Envex.Connector do
     {List.flatten(ws), problems ++ denied, %{state | addresses: addresses}}
   end
 
-  # A TCP route: the same workloads a route file's tcp: entry makes.
-  defp route_workloads(%{kind: :tcp} = r, _i, addresses, denied?, prefix) do
+  # A TCP or UDP route: the same workloads a route file's tcp:/udp: entry makes.
+  defp route_workloads(%{kind: kind} = r, _i, addresses, denied?, prefix)
+       when kind in [:tcp, :udp] do
     containers = for {:container, ref, _} <- r.targets, do: ref
     backends = for {:backend, b} <- r.targets, do: b
 
@@ -295,7 +296,7 @@ defmodule Envex.Connector do
         options: r.options,
         backends: backends,
         containers: containers,
-        kind: :tcp
+        kind: kind
       }
     ]
     |> Parser.workloads([], addresses, prefix, denied?)

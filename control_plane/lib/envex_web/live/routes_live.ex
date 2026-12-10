@@ -61,6 +61,7 @@ defmodule EnvexWeb.RoutesLive do
     socket
     |> assign(total: length(all), shown: length(shown), rows: shown)
     |> assign(tcp: Console.tcp_routes(socket.assigns.console))
+    |> assign(udp: Console.udp_routes(socket.assigns.console))
     |> assign(held: Map.get(socket.assigns.console.plan, :held, []))
     |> stream(:routes, with_traffic(shown, socket.assigns.traffic), reset: true)
   end
@@ -451,6 +452,72 @@ defmodule EnvexWeb.RoutesLive do
           </table>
         </div>
       </.panel>
+
+      <.panel
+        :if={@udp != []}
+        id="udp-routes"
+        title={gettext("UDP routes")}
+        subtitle={
+          gettext(
+            "UDP ports Envoy forwards (DNS, WireGuard, game servers and the like); each client gets its own session, which ends after the idle timeout. Internal ones are reached from containers as envoy:<port>; public ones are published on this server (ENVEX_UDP_PORTS) and drop datagrams from clients that aren't allowed."
+          )
+        }
+        class="mt-4"
+      >
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="text-start text-xs text-base-content/60">
+              <tr>
+                <th class="py-1 pe-3 font-medium">{gettext("Port")}</th>
+                <th class="py-1 pe-3 font-medium">{gettext("Route")}</th>
+                <th class="py-1 pe-3 font-medium">{gettext("Reach")}</th>
+                <th class="py-1 pe-3 font-medium">{gettext("Allowed clients")}</th>
+                <th class="py-1 font-medium">{gettext("Goes to")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr :for={u <- @udp} id={u.id} class="border-t border-base-300 align-top">
+                <td class="py-1.5 pe-3 font-mono tabular-nums">
+                  {u.port}<span class="text-base-content/60">/udp</span>
+                  <span
+                    :if={u.idle_timeout_ms > 0}
+                    class="block font-sans text-xs text-base-content/60"
+                  >
+                    {gettext("idle %{s}s", s: div(u.idle_timeout_ms, 1000))}
+                  </span>
+                </td>
+                <td class="py-1.5 pe-3 font-mono text-[13px]">
+                  {u.name}
+                  <.pill :if={u.kubernetes} id={"k8s-" <> u.id} title={kubernetes_title(u.kubernetes)}>
+                    <.icon name="hero-cube-mini" class="size-3" /> {u.kubernetes}
+                  </.pill>
+                </td>
+                <td class="py-1.5 pe-3">
+                  <.pill :if={u.public} tone={:warning}>{gettext("public")}</.pill>
+                  <.pill :if={!u.public}>{gettext("internal")}</.pill>
+                </td>
+                <td class="py-1.5 pe-3 font-mono text-[13px]">
+                  {cond do
+                    u.ip_allow != [] -> Enum.join(u.ip_allow, ", ")
+                    u.kubernetes -> gettext("anyone in the cluster")
+                    true -> gettext("anyone on envex_edge")
+                  end}
+                </td>
+                <td class="py-1.5 font-mono text-[13px]">
+                  <.status
+                    status={if u.serving == 0, do: :error, else: :ok}
+                    label={
+                      if u.endpoints == [],
+                        do: gettext("no endpoint"),
+                        else: Enum.join(u.endpoints, ", ")
+                    }
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </.panel>
     </Layouts.app>
     """
   end
@@ -464,6 +531,9 @@ defmodule EnvexWeb.RoutesLive do
 
   defp kubernetes_title("TLSRoute " <> name),
     do: gettext("From the Kubernetes TLSRoute %{name}; change it in the cluster", name: name)
+
+  defp kubernetes_title("UDPRoute " <> name),
+    do: gettext("From the Kubernetes UDPRoute %{name}; change it in the cluster", name: name)
 
   defp kubernetes_title("TCPRoute " <> name),
     do: gettext("From the Kubernetes TCPRoute %{name}; change it in the cluster", name: name)

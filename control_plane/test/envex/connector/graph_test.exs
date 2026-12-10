@@ -283,4 +283,29 @@ defmodule Envex.Connector.GraphTest do
 
     assert [{"t", "enter the port Envoy listens on, or names to pass through"}] = problems(ds)
   end
+
+  test "a UDP block forwards its port; the idle timeout is checked" do
+    nodes = [
+      n("u", "udp", %{"port" => "5353", "ipallow" => ["10.0.0.0/8"], "idle_timeout" => "30s"}),
+      n("c", "container", %{"container" => "dns", "port" => 53})
+    ]
+
+    {[r], []} = Graph.compile(doc(nodes, [e("u", "c")]))
+    assert r.kind == :udp
+
+    assert r.options == %{
+             "port" => "5353",
+             "ipallow" => "10.0.0.0/8",
+             "idle_timeout" => "30s",
+             "target_port" => "53"
+           }
+
+    bad = [n("u", "udp", %{"port" => "", "sni" => ["x.test"]}) | tl(nodes)]
+    {_, ds} = Graph.compile(doc(bad, [e("u", "c")]))
+    assert [{"u", "enter the UDP port Envoy listens on"}] = problems(ds)
+
+    slow = [n("u", "udp", %{"port" => "5353", "idle_timeout" => "soon"}) | tl(nodes)]
+    {_, ds} = Graph.compile(doc(slow, [e("u", "c")]))
+    assert [{"u", "idle timeout: use e.g. 30s, 2m"}] = problems(ds)
+  end
 end

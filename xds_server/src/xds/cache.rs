@@ -189,6 +189,7 @@ pub fn server_names(ir: &ir::Snapshot) -> std::collections::BTreeSet<String> {
         .iter()
         .flat_map(|r| r.servers.iter())
         .chain(ir.tcp_routes.iter().flat_map(|r| r.servers.iter()))
+        .chain(ir.udp_routes.iter().flat_map(|r| r.servers.iter()))
         .cloned()
         .collect()
 }

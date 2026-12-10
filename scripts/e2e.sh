@@ -16,7 +16,7 @@ wait_for() {
   until [[ $(code "$1" "${4:-/}") == "$2" ]]; do (( $(date +%s) < deadline )) || return 1; sleep 0.02; done
   echo $(( ($(date +%s%N) - t0) / 1000000 ))
 }
-cleanup() { docker rm -f envex-e2e-probe envex-e2e-held envex-e2e-policy envex-e2e-auth envex-e2e-fa envex-e2e-si envex-e2e-si-ops envex-e2e-tls-insecure envex-e2e-tls-verify envex-e2e-pt envex-e2e-cx envex-e2e-act envex-e2e-rw envex-e2e-redir envex-e2e-tf envex-e2e-tcp envex-e2e-tcp-pub envex-e2e-mw envex-e2e-wasm envex-e2e-wasm-after envex-e2e-srv envex-e2e-srv2 envex-e2e-envoy2 >/dev/null 2>&1 || true; docker network rm envex-e2e-app >/dev/null 2>&1 || true; rm -f deploy/routes/e2e-file.yaml deploy/routes/e2e-broken.yaml deploy/routes/e2e-internal.yaml; if [[ -n ${cx_added:-} ]]; then cx_rpc "$cx_del" >/dev/null || true; fi; if [[ -n ${si_user:-} ]]; then rpc "$si_user_del" >/dev/null || true; fi; }
+cleanup() { docker rm -f envex-e2e-probe envex-e2e-held envex-e2e-policy envex-e2e-auth envex-e2e-fa envex-e2e-si envex-e2e-si-ops envex-e2e-tls-insecure envex-e2e-tls-verify envex-e2e-pt envex-e2e-cx envex-e2e-act envex-e2e-rw envex-e2e-redir envex-e2e-tf envex-e2e-tcp envex-e2e-tcp-pub envex-e2e-udp envex-e2e-udp-pub envex-e2e-mw envex-e2e-wasm envex-e2e-wasm-after envex-e2e-srv envex-e2e-srv2 envex-e2e-envoy2 >/dev/null 2>&1 || true; docker network rm envex-e2e-app >/dev/null 2>&1 || true; rm -f deploy/routes/e2e-file.yaml deploy/routes/e2e-broken.yaml deploy/routes/e2e-internal.yaml; if [[ -n ${cx_added:-} ]]; then cx_rpc "$cx_del" >/dev/null || true; fi; if [[ -n ${si_user:-} ]]; then rpc "$si_user_del" >/dev/null || true; fi; }
 trap cleanup EXIT
 
 "${DEMO[@]}" up -d --scale whoami=2 >/dev/null 2>&1
@@ -351,6 +351,51 @@ if [[ -n $tcp_pub ]]; then
 fi
 docker rm -f envex-e2e-tcp >/dev/null
 ok "tcp: internal port forwarded (envoy:15999), allow-list closes it for others; $pub_note"
+
+# UDP routes: Envoy forwards datagrams (here to a tiny echo server). The
+# same port numbers as the TCP routes above: UDP ports are separate.
+# Internal: reached from a container as envoy:<port>/udp; an allow-list
+# drops other clients' datagrams. Published (ENVEX_UDP_PORTS, if set):
+# reachable from the host, and refused without an allow-list.
+udp_echo='import socket
+s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);s.bind(("0.0.0.0",5353))
+while True:
+  d,a=s.recvfrom(2048);s.sendto(b"echo:"+d,a)'
+udp_client='import socket,sys
+s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);s.settimeout(1)
+for i in range(3):
+  s.sendto(b"ping",(sys.argv[1],int(sys.argv[2])))
+  try: print(s.recv(2048).decode()); break
+  except OSError: pass
+else: print("no reply")'
+udp_probe() { docker run --rm --network envex_edge python:3-alpine python -c "$udp_client" envoy "$1" 2>/dev/null || true; }
+docker run -d --name envex-e2e-udp --network envex_edge -l edge.enable=true \
+  -l edge.udp.echo.port=15999 -l edge.udp.echo.target_port=5353 \
+  -l edge.udp.shut.port=15998 -l edge.udp.shut.target_port=5353 -l edge.udp.shut.ipallow=192.0.2.0/24 \
+  python:3-alpine python -u -c "$udp_echo" >/dev/null
+for _ in $(seq 1 20); do [[ $(udp_probe 15999) == echo:ping ]] && break; sleep 0.5; done
+[[ $(udp_probe 15999) == echo:ping ]] || fail "udp: internal port not forwarded"
+[[ $(udp_probe 15998) == echo:ping ]] && fail "udp: allow-list let another client through"
+udp_pub=$("${DC[@]}" exec -T control_plane bin/envex rpc 'IO.puts("ports:" <> Enum.map_join(Envex.UdpPorts.configured(), ",", fn {lo, _} -> lo end))' 2>/dev/null | sed -n 's/^ports://p')
+udp_note="no published UDP port here (ENVEX_UDP_PORTS unset), public part skipped"
+if [[ -n $udp_pub ]] && command -v python3 >/dev/null; then
+  uport=${udp_pub%%,*}
+  host_probe() { python3 -c "$udp_client" 127.0.0.1 "$uport" 2>/dev/null || true; }
+  docker run -d --name envex-e2e-udp-pub --network envex_edge -l edge.enable=true -l "edge.udp.pub.port=$uport" \
+    -l edge.udp.pub.target_port=5353 python:3-alpine python -u -c "$udp_echo" >/dev/null
+  sleep 2
+  [[ $(host_probe) == echo:ping ]] && fail "udp: a published port without an allow-list was opened"
+  docker rm -f envex-e2e-udp-pub >/dev/null
+  docker run -d --name envex-e2e-udp-pub --network envex_edge -l edge.enable=true -l "edge.udp.pub.port=$uport" \
+    -l edge.udp.pub.target_port=5353 -l edge.udp.pub.ipallow=172.16.0.0/12,10.0.0.0/8,192.168.0.0/16 \
+    python:3-alpine python -u -c "$udp_echo" >/dev/null
+  for _ in $(seq 1 20); do [[ $(host_probe) == echo:ping ]] && break; sleep 0.5; done
+  [[ $(host_probe) == echo:ping ]] || fail "udp: published port not reachable from the host"
+  docker rm -f envex-e2e-udp-pub >/dev/null
+  udp_note="published UDP port $uport: refused without an allow-list, reachable with one"
+fi
+docker rm -f envex-e2e-udp >/dev/null
+ok "udp: internal port forwarded (envoy:15999/udp), allow-list drops others; $udp_note"
 
 # Lua middleware: a header added on the way in and out; an error answers 503
 # (fail-closed); a syntax error holds back only its own route.

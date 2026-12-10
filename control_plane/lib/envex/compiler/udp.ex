@@ -1,0 +1,164 @@
+defmodule Envex.Compiler.Udp do
+  @moduledoc """
+  UDP routes (`edge.udp.<name>.*`, parsed by `Envex.Labels.Tcp`) → IR
+  services and `UdpRoute`s. Pure.
+
+  Like TCP routes: replicas share one service and the oldest replica's
+  settings win. One route per UDP port (UDP ports are separate from TCP
+  ones). A route is held back when its port is taken (another UDP route,
+  or the WireGuard tunnel's) or when it is published (`ENVEX_UDP_PORTS`)
+  without an IP allow-list.
+  """
+
+  alias Envex.{Diagnostic, Workload}
+  alias Envex.Control.V1alpha1, as: IR
+  alias Envex.Labels.Tcp
+
+  @spec compile([Workload.t()], keyword()) ::
+          {[IR.Service.t()], [IR.UdpRoute.t()], [Diagnostic.t()]}
+  def compile(workloads, opts) do
+    prefix = Keyword.get(opts, :label_prefix, "edge.")
+    network = Keyword.get(opts, :edge_network, "envex_edge")
+    published = Keyword.get(opts, :udp_public, [])
+
+    {cands, diags} =
+      workloads
+      |> Enum.filter(&enabled?(&1, prefix))
+      |> Enum.sort_by(&{DateTime.to_unix(&1.created_at, :microsecond), &1.id})
+      |> Enum.flat_map_reduce([], fn w, ds ->
+        {specs, spec_diags} = Tcp.parse(w.labels, prefix, :udp)
+        spec_diags = Enum.map(spec_diags, &%{&1 | workload: w.name})
+
+        {cs, cds} =
+          Enum.reduce(specs, {[], []}, fn spec, {cs, cds} ->
+            case candidate(w, spec, network) do
+              {:ok, c} -> {[c | cs], cds}
+              {:error, d} -> {cs, [d | cds]}
+            end
+          end)
+
+        {Enum.reverse(cs), ds ++ spec_diags ++ Enum.reverse(cds)}
+      end)
+
+    {services, routes, group_diags, _used} =
+      cands
+      |> Enum.group_by(& &1.service)
+      |> Enum.sort_by(fn {_, [first | _]} -> first.order end)
+      |> Enum.reduce({[], [], [], MapSet.new(Envex.UdpPorts.reserved())}, fn
+        {name, [leader | _] = group}, {ss, rs, ds, used} ->
+          spec = leader.spec
+          ctx = [workload: leader.workload.name, route: "udp." <> spec.name]
+          public = Envex.UdpPorts.member?(published, spec.port)
+
+          problem =
+            cond do
+              MapSet.member?(used, spec.port) ->
+                "UDP port #{spec.port} is already in use (the tunnel or another UDP route); route held back"
+
+              public and spec.ip_allow == [] ->
+                "UDP port #{spec.port} is published (ENVEX_UDP_PORTS): set udp.#{spec.name}.ipallow; route held back"
+
+              true ->
+                nil
+            end
+
+          if problem do
+            {ss, rs, ds ++ [Diagnostic.error(:udp_route_held, problem, ctx)], used}
+          else
+            route = %IR.UdpRoute{
+              name: name,
+              port: spec.port,
+              service: name,
+              ip_allow: spec.ip_allow,
+              public: public,
+              idle_timeout_ms: spec.idle_timeout_ms || 0,
+              servers:
+                if(leader.workload.server, do: [leader.workload.server], else: spec.servers),
+              origin: %IR.Origin{provider: to_string(leader.workload.provider), ref: name}
+            }
+
+            {[service(name, group, leader) | ss], [route | rs], ds, MapSet.put(used, spec.port)}
+          end
+      end)
+
+    {Enum.reverse(services), Enum.sort_by(routes, & &1.port), diags ++ group_diags}
+  end
+
+  defp enabled?(%Workload{labels: labels}, prefix),
+    do: String.downcase(labels[prefix <> "enable"] || "") in ~w(true 1 yes on)
+
+  defp candidate(w, spec, default_network) do
+    ctx = [workload: w.name, route: "udp." <> spec.name]
+    net = spec.network || default_network
+
+    with {:ok, address} <- address(w, net, ctx),
+         {:ok, port} <- port(w, spec, ctx) do
+      {:ok,
+       %{
+         service: service_name(w, spec),
+         spec: spec,
+         workload: w,
+         address: address,
+         port: port,
+         order: {DateTime.to_unix(w.created_at, :microsecond), w.id}
+       }}
+    end
+  end
+
+  # A route file's or the Connector's UDP route is named after itself.
+  defp service_name(%Workload{server: s} = w, spec) when is_binary(s),
+    do: "#{s}--" <> service_name(%{w | server: nil}, spec)
+
+  defp service_name(%Workload{group_hint: name}, %{name: name}), do: "udp-" <> name
+  defp service_name(w, spec), do: "#{w.group_hint || w.name}-udp-#{spec.name}"
+
+  defp address(w, net, ctx) do
+    case Map.fetch(w.networks, net) do
+      {:ok, ip} ->
+        {:ok, ip}
+
+      :error ->
+        {:error,
+         Diagnostic.error(
+           :unreachable,
+           "not attached to network #{inspect(net)}, so Envoy cannot reach it",
+           ctx
+         )}
+    end
+  end
+
+  defp port(_w, %{target_port: p}, _ctx) when is_integer(p), do: {:ok, p}
+  defp port(_w, %{port: p}, _ctx), do: {:ok, p}
+
+  defp service(name, group, leader) do
+    %IR.Service{
+      name: name,
+      protocol: :UPSTREAM_PROTOCOL_HTTP1,
+      lb_policy: :LB_POLICY_ROUND_ROBIN,
+      endpoints:
+        group
+        |> Enum.uniq_by(&{&1.address, &1.port})
+        |> Enum.reject(&(&1.workload.health == :unhealthy))
+        |> Enum.map(fn c ->
+          %IR.Endpoint{
+            address: c.address,
+            port: c.port,
+            weight: c.spec.weight,
+            health:
+              if(c.workload.state == :draining,
+                do: :ENDPOINT_HEALTH_DRAINING,
+                else: :ENDPOINT_HEALTH_HEALTHY
+              ),
+            server: c.workload.server || "",
+            origin: %IR.Origin{
+              provider: to_string(c.workload.provider),
+              ref: Workload.short_id(c.workload),
+              attributes: %{"name" => c.workload.name}
+            }
+          }
+        end)
+        |> Enum.sort_by(&{&1.address, &1.port}),
+      origin: %IR.Origin{provider: to_string(leader.workload.provider), ref: name}
+    }
+  end
+end

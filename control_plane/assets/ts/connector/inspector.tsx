@@ -25,6 +25,7 @@ interface Props {
   onCheckDomains(hosts: string[]): void
   api: Api
   tcpPorts: string[]
+  udpPorts?: string[]
   wasmModules: string[]
   servers: string[]
 }
@@ -153,7 +154,7 @@ function withCode(text: string, key: string, code: string) {
 
 const list = (s: string) => s.split(/[\s,]+/).map(x => x.trim()).filter(Boolean)
 
-export function Inspector({ id, type, data: d, status, containers, dockerActions, onChange, onDelete, onConnect, onCheckDomains, api, tcpPorts, wasmModules, servers }: Props) {
+export function Inspector({ id, type, data: d, status, containers, dockerActions, onChange, onDelete, onConnect, onCheckDomains, api, tcpPorts, udpPorts = [], wasmModules, servers }: Props) {
   const spec = SPEC[type]
   const problems = status?.problems ?? []
   const c = status?.container
@@ -419,6 +420,29 @@ export function Inspector({ id, type, data: d, status, containers, dockerActions
               : status.tcp.public
               ? (d.ipallow ?? []).length ? t("Public: published on this server, limited to the allowed clients.") : t("Public port: add allowed clients, or the route stays off.")
               : t("Internal: reachable from containers on envex_edge as envoy:%{port}.", { port: d.port || "<port>" })}
+          </p>
+        )}
+      </>)}
+
+      {type === "udp" && (<>
+        <Field label={t("Port")} hint={t("Envoy listens on this UDP port and forwards datagrams to what this block is wired to. Other containers reach it as envoy:<port> on envex_edge; from outside only if it is one of this server's published UDP ports (ENVEX_UDP_PORTS): %{ports}.", { ports: udpPorts.length ? udpPorts.join(", ") : t("none set") })}>
+          {fid => <input id={fid} inputMode="numeric" className={input} value={d.port ?? ""} placeholder="5353"
+            onChange={e => onChange({ port: e.target.value })} />}
+        </Field>
+        <Field label={t("Idle timeout")} hint={t("A client's session ends after this long without datagrams (default 60s). Raise it for long, quiet sessions such as VPN tunnels.")}>
+          {fid => <input id={fid} className={input} value={d.idle_timeout ?? ""} placeholder="60s"
+            onChange={e => onChange({ idle_timeout: e.target.value })} />}
+        </Field>
+        <ServersField value={d.servers} servers={servers} onChange={v => onChange({ servers: v })} />
+        <Field label={t("Allowed clients")} hint={t("Addresses or networks whose datagrams are forwarded (10.0.0.0/8, 203.0.113.7/32), comma-separated; others are dropped. Required on a published port.")}>
+          {fid => <input id={fid} className={input + " font-mono"} value={(d.ipallow ?? []).join(", ")} placeholder="10.0.0.0/8"
+            onChange={e => onChange({ ipallow: list(e.target.value) })} />}
+        </Field>
+        {status?.udp && (
+          <p className={cn("rounded-field p-2 text-xs", status.udp.public ? "bg-warning/10" : "bg-base-200")}>
+            {status.udp.public
+              ? (d.ipallow ?? []).length ? t("Public: published on this server, limited to the allowed clients.") : t("Public port: add allowed clients, or the route stays off.")
+              : t("Internal: reachable from containers on envex_edge as envoy:%{port} (UDP).", { port: d.port || "<port>" })}
           </p>
         )}
       </>)}

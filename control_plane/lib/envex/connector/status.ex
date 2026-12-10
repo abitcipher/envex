@@ -108,6 +108,19 @@ defmodule Envex.Connector.Status do
          %{public: port != nil and Envex.TcpPorts.member?(published, port), https: https}}
       end
 
+    udp_published = Keyword.get(extra, :udp_public, [])
+
+    udp_state =
+      for %{"id" => id, "type" => "udp", "data" => d} <- nodes_of(doc), into: %{} do
+        port =
+          case Integer.parse(to_string(d["port"] || "")) do
+            {p, _} -> p
+            :error -> nil
+          end
+
+        {to_string(id), %{public: port != nil and Envex.UdpPorts.member?(udp_published, port)}}
+      end
+
     ids = for n <- nodes_of(doc), do: to_string(n["id"])
 
     Map.new(ids, fn id ->
@@ -116,7 +129,8 @@ defmodule Envex.Connector.Status do
          problems: Map.get(by_block, id, []),
          container: container_state[id],
          domain: domain_state[id],
-         tcp: tcp_state[id]
+         tcp: tcp_state[id],
+         udp: udp_state[id]
        }}
     end)
   end

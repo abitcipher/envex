@@ -47,7 +47,9 @@ defmodule Envex.Providers.Kubernetes.Mapper do
     slices = Enum.group_by(objects.slices, &slice_service/1)
     {routes, diags} = all_routes(objects, opts)
     {redirects, routes} = Enum.split_with(routes, &is_nil(&1.service))
-    {tcp, routes} = routes |> weigh(services, slices) |> Enum.split_with(&(&1[:kind] == :tcp))
+
+    {tcp, routes} =
+      routes |> weigh(services, slices) |> Enum.split_with(&(&1[:kind] in [:tcp, :udp]))
 
     {ws, ds} =
       routes
@@ -92,9 +94,10 @@ defmodule Envex.Providers.Kubernetes.Mapper do
   def ingresses(objects, opts) do
     {routes, _} = all_routes(objects, opts)
 
-    # TCP routes by their IR name (Compiler.Tcp: "tcp-<route>").
+    # TCP and UDP routes by their IR name (Compiler.Tcp: "tcp-<route>").
     Map.new(routes, fn
       %{kind: :tcp} = r -> {{:tcp, "tcp-" <> r.name}, r.origin}
+      %{kind: :udp} = r -> {{:udp, "udp-" <> r.name}, r.origin}
       r -> {{r.source, r.name}, r.origin}
     end)
   end
@@ -328,10 +331,13 @@ defmodule Envex.Providers.Kubernetes.Mapper do
   defp weigh(routes, services, slices) do
     ready =
       routes
-      |> Enum.flat_map(&Map.keys(&1.weights || %{}))
+      |> Enum.flat_map(fn r ->
+        protocol = if r[:kind] == :udp, do: "UDP", else: "TCP"
+        for k <- Map.keys(r.weights || %{}), do: {k, protocol}
+      end)
       |> Enum.uniq()
-      |> Map.new(fn {ns, svc, port_ref} = k ->
-        {k, ready_count(ns, svc, port_ref, services, slices)}
+      |> Map.new(fn {{ns, svc, port_ref} = k, protocol} ->
+        {k, ready_count(ns, svc, port_ref, services, slices, protocol)}
       end)
 
     Enum.map(routes, fn
@@ -353,10 +359,13 @@ defmodule Envex.Providers.Kubernetes.Mapper do
     end)
   end
 
-  defp ready_count(ns, svc, port_ref, services, slices) do
+  defp ready_count(ns, svc, port_ref, services, slices, protocol) do
     with %{} = service <- services[{ns, svc}],
-         {:ok, port} <- service_port(service, port_ref, []) do
-      slices |> Map.get({ns, svc}, []) |> addresses(port["name"] || "") |> Enum.count(& &1.ready)
+         {:ok, port} <- service_port(service, port_ref, [], protocol) do
+      slices
+      |> Map.get({ns, svc}, [])
+      |> addresses(port["name"] || "", protocol)
+      |> Enum.count(& &1.ready)
     else
       _ -> 0
     end
@@ -455,16 +464,18 @@ defmodule Envex.Providers.Kubernetes.Mapper do
   defp tcp_backend(r, services, slices, prefix) do
     ns = r.namespace
     svc = r.service
-    ctx = [workload: "service #{ns}/#{svc}", route: "tcp." <> r.name]
+    kind = Atom.to_string(r.kind)
+    ctx = [workload: "service #{ns}/#{svc}", route: "#{kind}.#{r.name}"]
 
     with {:ok, service} <- fetch_service(services, ns, svc, ctx),
-         {:ok, port} <- service_port(service, r.port_ref, ctx) do
-      addresses = addresses(Map.get(slices, {ns, svc}, []), port["name"] || "")
+         protocol = if(r.kind == :udp, do: "UDP", else: "TCP"),
+         {:ok, port} <- service_port(service, r.port_ref, ctx, protocol) do
+      addresses = addresses(Map.get(slices, {ns, svc}, []), port["name"] || "", protocol)
 
       labels =
         for {k, v} <- r.options,
             into: %{(prefix <> "enable") => "true"},
-            do: {"#{prefix}tcp.#{r.name}.#{k}", v}
+            do: {"#{prefix}#{kind}.#{r.name}.#{k}", v}
 
       empty =
         if addresses == [],
@@ -481,12 +492,12 @@ defmodule Envex.Providers.Kubernetes.Mapper do
         for a <- addresses do
           %Workload{
             provider: :kubernetes,
-            id: "tcp:#{r.name}:#{ns}/#{svc}@#{a.ip}:#{a.port}",
+            id: "#{kind}:#{r.name}:#{ns}/#{svc}@#{a.ip}:#{a.port}",
             name: a.pod || "#{svc}@#{a.ip}",
             labels:
               Map.merge(labels, %{
-                "#{prefix}tcp.#{r.name}.target_port" => Integer.to_string(a.port),
-                "#{prefix}tcp.#{r.name}.network" => @network
+                "#{prefix}#{kind}.#{r.name}.target_port" => Integer.to_string(a.port),
+                "#{prefix}#{kind}.#{r.name}.network" => @network
               }),
             networks: %{@network => a.ip},
             exposed_ports: [a.port],
@@ -525,12 +536,16 @@ defmodule Envex.Providers.Kubernetes.Mapper do
     end
   end
 
-  defp service_port(service, port_ref, ctx) do
+  # A Service may have the same port number twice, TCP and UDP (DNS).
+  defp service_port(service, port_ref, ctx, protocol \\ "TCP") do
     ports = get_in(service, ["spec", "ports"]) || []
+    proto = &((&1["protocol"] || "TCP") == protocol)
 
     found =
       if is_integer(port_ref),
-        do: Enum.find(ports, &(&1["port"] == port_ref)),
+        do:
+          Enum.find(ports, &(&1["port"] == port_ref and proto.(&1))) ||
+            Enum.find(ports, &(&1["port"] == port_ref)),
         else: Enum.find(ports, &(&1["name"] == port_ref))
 
     case found do
@@ -539,11 +554,15 @@ defmodule Envex.Providers.Kubernetes.Mapper do
          Diagnostic.error(:k8s_invalid, "the service has no port #{port_text(port_ref)}", ctx)}
 
       p ->
-        if (p["protocol"] || "TCP") == "TCP",
+        if (p["protocol"] || "TCP") == protocol,
           do: {:ok, p},
           else:
             {:error,
-             Diagnostic.error(:k8s_invalid, "port #{port_text(port_ref)} is not TCP", ctx)}
+             Diagnostic.error(
+               :k8s_invalid,
+               "port #{port_text(port_ref)} is not #{protocol}",
+               ctx
+             )}
     end
   end
 
@@ -551,11 +570,14 @@ defmodule Envex.Providers.Kubernetes.Mapper do
 
   # Addresses of the slices' endpoints for the service port named `name`
   # (EndpointSlice ports carry the Service port's name; "" if unnamed).
-  defp addresses(slices, name) do
+  defp addresses(slices, name, protocol \\ "TCP") do
     for s <- slices,
-        port = Enum.find(s["ports"] || [], &((&1["name"] || "") == name)),
+        port =
+          Enum.find(
+            s["ports"] || [],
+            &((&1["name"] || "") == name and (&1["protocol"] || "TCP") == protocol)
+          ),
         is_integer(port["port"]),
-        (port["protocol"] || "TCP") == "TCP",
         s["addressType"] in ["IPv4", nil],
         e <- s["endpoints"] || [],
         c = e["conditions"] || %{},

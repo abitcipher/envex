@@ -12,6 +12,7 @@ pub mod policy;
 mod route;
 pub mod tcp;
 pub mod tunnel;
+pub mod udp;
 pub mod wasm;
 pub use route::IDEMPOTENT_SUFFIX;
 mod tls;
@@ -95,6 +96,9 @@ pub fn translate(snapshot: &ir::Snapshot) -> Result<Resources, ValidationErrors>
             .iter()
             .map(|(port, routes)| tcp::listener(*port, routes)),
     );
+    // UDP routes: a listener each (one route per UDP port).
+    res.listeners
+        .extend(snapshot.udp_routes.iter().map(udp::listener));
     // Other servers' requests for backends here.
     if let Some(view) = &snapshot.tunnel_view {
         res.listeners.push(tunnel::listener(view));
@@ -135,6 +139,6 @@ pub(crate) fn millis(ms: u32) -> Duration {
     })
 }
 
-fn or_default(value: u32, default: u32) -> u32 {
+pub(crate) fn or_default(value: u32, default: u32) -> u32 {
     if value == 0 { default } else { value }
 }

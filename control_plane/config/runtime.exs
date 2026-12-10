@@ -85,6 +85,7 @@ if config_env() != :test do
 
   # Host ports published for TCP routes (Envex.TcpPorts).
   config :envex, Envex.TcpPorts, ports: env_or_nil.("ENVEX_TCP_PORTS")
+  config :envex, Envex.UdpPorts, ports: env_or_nil.("ENVEX_UDP_PORTS")
 
   # Routes drawn in the Connector (draft and applied versions).
   config :envex, Envex.Connector,

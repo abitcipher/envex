@@ -271,6 +271,31 @@ defmodule Envex.Console do
     end
   end
 
+  @doc "UDP routes: port, where it goes, public or internal, who may send."
+  def udp_routes(state) do
+    s = snapshot(state)
+    services = Map.new(s.services, &{&1.name, &1})
+
+    for u <- Enum.sort_by(s.udp_routes, & &1.port) do
+      eps = (services[u.service] && services[u.service].endpoints) || []
+
+      %{
+        id: "udp-" <> dom_id(u.name),
+        name: u.name,
+        port: u.port,
+        public: u.public,
+        ip_allow: u.ip_allow,
+        idle_timeout_ms: u.idle_timeout_ms,
+        # "UDPRoute ns/name" for a UDPRoute's.
+        kubernetes:
+          u.origin && u.origin.provider == "kubernetes" &&
+            Envex.Providers.Kubernetes.ingress_of(:udp, u.name),
+        endpoints: Enum.map(eps, &"#{&1.address}:#{&1.port}"),
+        serving: Enum.count(eps, &(&1.health == :ENDPOINT_HEALTH_HEALTHY))
+      }
+    end
+  end
+
   @doc "Where a redirect route sends people, as text (`308 → https://example.com`)."
   def redirect_label(%IR.Redirect{} = to) do
     port = if to.port > 0, do: ":#{to.port}", else: ""

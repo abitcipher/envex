@@ -53,6 +53,7 @@ message Snapshot {
   // Set by xds_server in a server's own view only (never by the control
   // plane): the tunnel listener this server's Envoy opens.
   TunnelView tunnel_view = 11;
+  repeated UdpRoute udp_routes = 12;
 }
 
 message Tunnel {
@@ -116,6 +117,23 @@ message TcpRoute {
   Origin origin = 6;
   repeated string servers = 7; // empty = all servers
   repeated string sni_hosts = 8; // TLS passthrough by SNI; empty = every connection
+}
+
+// Envoy listens on UDP `port` and forwards datagrams to `service` (Envoy's
+// udp_proxy: one upstream "session" per client address and port). Reachable
+// from containers on the edge network as envoy:<port>; from outside only if
+// the host publishes the port (`public`, ENVEX_UDP_PORTS), which needs an
+// allow-list. Datagrams from other clients are dropped. UDP ports are
+// separate from TCP ones; 51820 is the tunnel's.
+message UdpRoute {
+  string name = 1; // stable, unique
+  uint32 port = 2;
+  string service = 3; // Service.name
+  repeated string ip_allow = 4; // CIDRs; empty = every client
+  bool public = 5;
+  Origin origin = 6;
+  repeated string servers = 7; // empty = all servers
+  uint32 idle_timeout_ms = 8; // a session without datagrams ends; 0 = 60 s
 }
 
 enum EntrypointProtocol {

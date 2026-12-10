@@ -35,7 +35,8 @@ defmodule Envex.Providers.Kubernetes.GatewayStatus do
       xroutes(objects, :httproutes, analysis.routes, controller, now) ++
       xroutes(objects, :grpcroutes, Map.get(analysis, :grpcroutes, %{}), controller, now) ++
       xroutes(objects, :tcproutes, Map.get(analysis, :tcproutes, %{}), controller, now) ++
-      xroutes(objects, :tlsroutes, Map.get(analysis, :tlsroutes, %{}), controller, now)
+      xroutes(objects, :tlsroutes, Map.get(analysis, :tlsroutes, %{}), controller, now) ++
+      xroutes(objects, :udproutes, Map.get(analysis, :udproutes, %{}), controller, now)
   end
 
   # ── GatewayClasses ─────────────────────────────────────────────────────────
@@ -172,8 +173,9 @@ defmodule Envex.Providers.Kubernetes.GatewayStatus do
 
   # ── helpers ────────────────────────────────────────────────────────────────
 
-  # TCPRoute is only in the experimental channel, as v1alpha2.
+  # TCPRoute and UDPRoute are only in the experimental channel, as v1alpha2.
   defp api(:tcproutes), do: "/apis/#{@group}/v1alpha2"
+  defp api(:udproutes), do: "/apis/#{@group}/v1alpha2"
   defp api(_), do: @api
 
   defp verdict(type, :ok, reason), do: {type, true, reason, ""}

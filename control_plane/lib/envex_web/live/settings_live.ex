@@ -340,19 +340,20 @@ defmodule EnvexWeb.SettingsLive do
           id="kubernetes-gateway-help"
           text={
             gettext(
-              "Gateway API: HTTPRoutes, GRPCRoutes, TCPRoutes and TLSRoutes attached to Gateways whose GatewayClass names the controller %{controller}. envex writes their status (kubectl describe httproute shows why one isn't served).",
+              "Gateway API: HTTPRoutes, GRPCRoutes, TCPRoutes, TLSRoutes and UDPRoutes attached to Gateways whose GatewayClass names the controller %{controller}. envex writes their status (kubectl describe httproute shows why one isn't served).",
               controller: @status.controller
             )
           }
         />
         <%= if @status.gateway do %>
           {gettext(
-            "%{gateways} Gateways use envex; %{httproutes} HTTPRoutes, %{grpcroutes} GRPCRoutes, %{tcproutes} TCPRoutes and %{tlsroutes} TLSRoutes attach to them.",
+            "%{gateways} Gateways use envex; %{httproutes} HTTPRoutes, %{grpcroutes} GRPCRoutes, %{tcproutes} TCPRoutes, %{tlsroutes} TLSRoutes and %{udproutes} UDPRoutes attach to them.",
             gateways: Map.get(@status, :gateways, 0),
             httproutes: Map.get(@status, :httproutes, 0),
             grpcroutes: Map.get(@status, :grpcroutes, 0),
             tcproutes: Map.get(@status, :tcproutes, 0),
-            tlsroutes: Map.get(@status, :tlsroutes, 0)
+            tlsroutes: Map.get(@status, :tlsroutes, 0),
+            udproutes: Map.get(@status, :udproutes, 0)
           )}
         <% else %>
           {gettext(

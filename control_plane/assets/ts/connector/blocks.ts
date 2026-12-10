@@ -2,7 +2,7 @@
 // one-line summary for the canvas. Wiring rules come from the server
 // (Envex.Connector.Graph.allowed_next/0), so they can't drift apart.
 
-import { Box, Cable, Code2, CornerUpRight, ExternalLink, Globe, KeyRound, Route, Server, Shield, Wand2, type LucideIcon } from "lucide-react"
+import { Box, Cable, Code2, CornerUpRight, ExternalLink, Globe, KeyRound, Radio, Route, Server, Shield, Wand2, type LucideIcon } from "lucide-react"
 import type { BlockType } from "./types"
 import { t } from "../i18n"
 
@@ -22,6 +22,8 @@ export const BLOCKS: BlockSpec[] = [
   { type: "domain", label: t("Domain"), hint: t("A host name pointed at this server"), icon: Globe, tone: "primary",
     hasIn: false, hasOut: true, defaults: { hosts: "", tls: true, redirect: true } },
   { type: "tcp", label: t("TCP port"), hint: t("Forward a port to a database or other TCP service (on this host or another server)"), icon: Cable, tone: "info",
+    hasIn: false, hasOut: true, defaults: { port: "", ipallow: [] } },
+  { type: "udp", label: t("UDP port"), hint: t("Forward a UDP port to DNS, WireGuard, a game server or another UDP service"), icon: Radio, tone: "info",
     hasIn: false, hasOut: true, defaults: { port: "", ipallow: [] } },
   { type: "path", label: t("Path"), hint: t("A path on a domain (/api, /app…)"), icon: Route, tone: "secondary",
     hasIn: true, hasOut: true, defaults: { match: "prefix", value: "/", strip_prefix: false } },
@@ -114,6 +116,10 @@ export function summary(type: BlockType, d: Record<string, any>): string {
       return where + (sni.length ? " · 🔒 " + sni.join(", ") : "") +
         ((d.ipallow ?? []).length ? " · " + t("allowed: %{n}", { n: (d.ipallow ?? []).length }) : "")
     }
+    case "udp":
+      if (!d.port) return t("enter a port")
+      return t("UDP port %{port}", { port: d.port }) +
+        ((d.ipallow ?? []).length ? " · " + t("allowed: %{n}", { n: (d.ipallow ?? []).length }) : "")
     case "redirect":
       return d.url ? `${d.code ?? "308"} → ${d.url}` : t("enter where to send visitors")
   }

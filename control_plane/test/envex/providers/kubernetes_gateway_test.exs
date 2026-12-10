@@ -291,6 +291,80 @@ defmodule Envex.Providers.Kubernetes.GatewayTest do
     assert Enum.any?(cd, &(&1.message =~ "set tcp.tr-shop-db-15432.ipallow"))
   end
 
+  test "a UDPRoute forwards its UDP listener's port to the service's UDP port" do
+    gw =
+      gateway([
+        listener("dns", "UDP", 5353, from: %{"from" => "All"}),
+        listener("wg", "UDP", 51820, from: %{"from" => "All"}),
+        listener("named", "UDP", 5354, from: %{"from" => "All"}, hostname: "x.example.com")
+      ])
+
+    # DNS on 53 over both TCP and UDP: the UDPRoute picks the UDP port.
+    dns_svc = %{
+      "metadata" => %{"namespace" => "shop", "name" => "dns"},
+      "spec" => %{
+        "ports" => [
+          %{"name" => "dns-tcp", "port" => 53, "protocol" => "TCP"},
+          %{"name" => "dns", "port" => 53, "protocol" => "UDP"}
+        ]
+      }
+    }
+
+    dns_slice = %{
+      "metadata" => %{
+        "namespace" => "shop",
+        "name" => "dns-x",
+        "labels" => %{"kubernetes.io/service-name" => "dns"}
+      },
+      "addressType" => "IPv4",
+      "ports" => [
+        %{"name" => "dns-tcp", "port" => 1053, "protocol" => "TCP"},
+        %{"name" => "dns", "port" => 1053, "protocol" => "UDP"}
+      ],
+      "endpoints" => [%{"addresses" => ["10.1.0.53"], "conditions" => %{"ready" => true}}]
+    }
+
+    ur = %{
+      "metadata" =>
+        meta("shop", "dns", %{
+          "annotations" => %{
+            "edge.ipallow" => "10.0.0.0/8",
+            "edge.idle_timeout" => "20s",
+            "edge.backend.tls" => "true"
+          }
+        }),
+      "spec" => %{
+        "parentRefs" => [%{"name" => "edge", "namespace" => "infra", "sectionName" => "dns"}],
+        "rules" => [%{"backendRefs" => [backend("dns", 53)]}]
+      }
+    }
+
+    objs =
+      objects([], gateways: [gw], udproutes: [ur])
+      |> Map.update!(:services, &[dns_svc | &1])
+      |> Map.update!(:slices, &[dns_slice | &1])
+
+    a = Gateway.analyze(objs)
+    [dns, wg, named] = a.gateways[{"infra", "edge"}]
+    assert dns.kinds == ["UDPRoute"] and dns.attached == 1
+    assert {"PortUnavailable", _} = wg.accepted
+    assert named.hostname == nil
+    assert [%{accepted: :ok}] = a.udproutes[{"shop", "dns"}].parents
+
+    {ws, diags} = Mapper.workloads(objs)
+    assert Enum.any?(diags, &(&1.message =~ "edge.backend.tls is not a UDPRoute option"))
+
+    %{snapshot: snap} = Compiler.compile(ws, edge_network: "k8s", udp_public: [{5353, 5353}])
+
+    assert [route] = snap.udp_routes
+    assert route.name == "udp-ur-shop-dns-5353"
+    assert route.port == 5353 and route.public and route.idle_timeout_ms == 20_000
+    assert snap.tcp_routes == []
+    [svc] = Enum.filter(snap.services, &(&1.name == route.service))
+    assert Enum.map(svc.endpoints, &{&1.address, &1.port}) == [{"10.1.0.53", 1053}]
+    assert Mapper.ingresses(objs)[{:udp, route.name}] == "UDPRoute shop/dns"
+  end
+
   test "a TLSRoute passes its hostnames through on a Passthrough TLS listener" do
     passthrough = &Map.put(&1, "tls", %{"mode" => "Passthrough"})
 
@@ -459,7 +533,7 @@ defmodule Envex.Providers.Kubernetes.GatewayTest do
         listener("http", "HTTP", 80, from: %{"from" => "All"}),
         listener("https", "HTTPS", 443, from: %{"from" => "All"}),
         listener("odd", "HTTP", 8081),
-        listener("udp", "UDP", 5432)
+        listener("sctp", "SCTP", 5432)
       ])
 
     {ws, diags} =

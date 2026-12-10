@@ -82,6 +82,12 @@ defmodule Envex.Control.V1alpha1.Snapshot do
   field(:local_server, 9, type: :string, json_name: "localServer")
   field(:tunnel, 10, type: Envex.Control.V1alpha1.Tunnel)
   field(:tunnel_view, 11, type: Envex.Control.V1alpha1.TunnelView, json_name: "tunnelView")
+
+  field(:udp_routes, 12,
+    repeated: true,
+    type: Envex.Control.V1alpha1.UdpRoute,
+    json_name: "udpRoutes"
+  )
 end
 
 defmodule Envex.Control.V1alpha1.Tunnel do
@@ -175,6 +181,24 @@ defmodule Envex.Control.V1alpha1.TcpRoute do
   field(:origin, 6, type: Envex.Control.V1alpha1.Origin)
   field(:servers, 7, repeated: true, type: :string)
   field(:sni_hosts, 8, repeated: true, type: :string, json_name: "sniHosts")
+end
+
+defmodule Envex.Control.V1alpha1.UdpRoute do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "envex.control.v1alpha1.UdpRoute",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field(:name, 1, type: :string)
+  field(:port, 2, type: :uint32)
+  field(:service, 3, type: :string)
+  field(:ip_allow, 4, repeated: true, type: :string, json_name: "ipAllow")
+  field(:public, 5, type: :bool)
+  field(:origin, 6, type: Envex.Control.V1alpha1.Origin)
+  field(:servers, 7, repeated: true, type: :string)
+  field(:idle_timeout_ms, 8, type: :uint32, json_name: "idleTimeoutMs")
 end
 
 defmodule Envex.Control.V1alpha1.Entrypoint do

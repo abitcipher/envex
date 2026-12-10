@@ -147,6 +147,9 @@ pub fn for_server(ir: &ir::Snapshot, server: Option<&str>) -> ir::Snapshot {
     out.tcp_routes.retain(|r| {
         r.servers.is_empty() || server.is_some_and(|s| r.servers.iter().any(|x| x == s))
     });
+    out.udp_routes.retain(|r| {
+        r.servers.is_empty() || server.is_some_and(|s| r.servers.iter().any(|x| x == s))
+    });
     if server.is_none() {
         strip_contents(&mut out);
     }
@@ -229,7 +232,13 @@ fn split_by_host(
     peers: &BTreeMap<String, String>,
     port: u32,
 ) -> BTreeSet<String> {
-    let tcp: BTreeSet<&str> = ir.tcp_routes.iter().map(|r| r.service.as_str()).collect();
+    // TCP and UDP services never go through the (HTTP) tunnel.
+    let tcp: BTreeSet<&str> = ir
+        .tcp_routes
+        .iter()
+        .map(|r| r.service.as_str())
+        .chain(ir.udp_routes.iter().map(|r| r.service.as_str()))
+        .collect();
     let mut tunnelled = BTreeSet::new();
     for svc in services {
         let mut here = Vec::new();

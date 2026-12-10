@@ -490,6 +490,46 @@ labels:
 - The app sees Envoy's address, not the client's, and envex has no access
   log of these connections (it never sees the requests).
 
+## UDP routes: DNS, WireGuard, game servers
+
+Envoy forwards UDP datagrams the same way, for DNS, a WireGuard or other
+VPN endpoint, a game server, syslog or metrics (StatsD):
+
+```yaml
+labels:
+  edge.enable: "true"
+  edge.udp.dns.port: "5353"              # Envoy listens here (UDP)
+  edge.udp.dns.target_port: "53"         # the container's port (default: the same as port)
+  edge.udp.dns.ipallow: "10.0.0.0/8"     # whose datagrams are forwarded
+  edge.udp.dns.idle_timeout: "30s"       # a client's session ends after this long without datagrams (default 60s)
+```
+
+```yaml
+udp:                                     # route files
+  dns:
+    port: 5353
+    backends: ["ns1.example.com:53"]     # host:port (no https://)
+    idle_timeout: 10s
+```
+
+In the Connector: a **UDP port** block wired to a container or an External
+block. Other keys: `network`, `servers`, `weight`.
+
+- **Sessions.** Each client address and port gets its own upstream
+  session (and so its own backend, when there are replicas), which ends
+  after `idle_timeout` without datagrams. Raise it for long, quiet sessions
+  such as VPN tunnels.
+- **Internal by default**, like TCP: containers on `envex_edge` send to
+  `envoy:<port>` (UDP). **Public only on published ports:**
+  `ENVEX_UDP_PORTS` (in `.env`, `5353,27015-27020`) lists the UDP host ports
+  Envoy publishes, and a UDP route on one of them **must** have `ipallow`.
+- **Allow-list:** datagrams from other clients are dropped (UDP has no
+  connection to refuse).
+- UDP ports are separate from TCP ones: `edge.tcp.dns.port: "5353"` and
+  `edge.udp.dns.port: "5353"` can both be set. One UDP route per port;
+  51820 is the WireGuard tunnel's. The Routes page lists UDP routes.
+- The app sees Envoy's address, not the client's.
+
 ## Resolution rules (deterministic)
 
 1. **Replicas**: containers with the same `edge.service` become one cluster with N endpoints. If replicas disagree on route labels, the oldest container's labels win, and a diagnostic is raised.

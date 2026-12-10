@@ -39,14 +39,15 @@ if [ -z "${NO_BUILD:-}" ]; then
   docker build -q -f xds_server/Dockerfile -t envex/xds_server:dev . >/dev/null
 fi
 docker pull -q envoyproxy/envoy:v1.40-latest >/dev/null
-for img in envex/control_plane:dev envex/xds_server:dev envoyproxy/envoy:v1.40-latest; do
+docker pull -q python:3-alpine >/dev/null  # UDP echo server and client
+for img in envex/control_plane:dev envex/xds_server:dev envoyproxy/envoy:v1.40-latest python:3-alpine; do
   kind load docker-image --name "$CLUSTER" "$img" >/dev/null
 done
 ok "images loaded into kind"
 
 helm upgrade --install envex deploy/helm/envex --kubeconfig "$KCFG" -n "$NS" --create-namespace \
   --set service.type=ClusterIP --set tls.secrets=true --set 'ingressAddress={203.0.113.10}' \
-  --set 'tcp.ports={15432}' \
+  --set 'tcp.ports={15432}' --set 'udp.ports={5353}' \
   --wait --timeout 180s >/dev/null
 # Restart so a rebuilt :dev image is used even when the chart didn't change.
 k -n "$NS" rollout restart deploy/envex >/dev/null
@@ -104,10 +105,10 @@ ok "Ingress status shows the address (ingressAddress)"
 # ── Gateway API ──
 # Installed while envex runs: it finds the CRDs within 30 s, no restart.
 pod=$(k -n "$NS" get pod -l app.kubernetes.io/name=envex -o jsonpath='{.items[0].metadata.uid}')
-# The experimental channel: it has TCPRoute (v1alpha2); TLSRoute is v1.
+# The experimental channel: it has TCPRoute and UDPRoute (v1alpha2); TLSRoute is v1.
 k apply --server-side -f "https://github.com/kubernetes-sigs/gateway-api/releases/download/$GATEWAY_API/experimental-install.yaml" >/dev/null
 k wait --for=condition=Established crd/gateways.gateway.networking.k8s.io crd/httproutes.gateway.networking.k8s.io \
-  crd/tcproutes.gateway.networking.k8s.io --timeout=60s >/dev/null
+  crd/tcproutes.gateway.networking.k8s.io crd/udproutes.gateway.networking.k8s.io --timeout=60s >/dev/null
 # The chart's GatewayClass needs the CRDs at install or upgrade time.
 helm upgrade envex deploy/helm/envex --kubeconfig "$KCFG" -n "$NS" --reuse-values --wait --timeout 180s >/dev/null
 k get gatewayclass envex >/dev/null 2>&1 || die "helm upgrade didn't create the GatewayClass"
@@ -340,6 +341,80 @@ wait_for "TLS passthrough: the HTTPS listener's own site lost its certificate" h
 [ "$(k -n "$NS" get gateway edge -o jsonpath='{.status.listeners[?(@.name=="tls")].supportedKinds[0].kind}')" = TLSRoute ] ||
   die "TLS listener: supportedKinds isn't TLSRoute"
 ok "TLSRoute → 443 passthrough → the app's own certificate, next to the HTTPS listener's; status Accepted"
+
+# UDPRoute on a UDP listener, its port published (udp.ports): needs
+# edge.ipallow. kubectl port-forward has no UDP: a client pod sends to the
+# edge Service. kind's pods are in 10.244.0.0/16.
+k -n "$NS" patch gateway edge --type=json \
+  -p '[{"op":"add","path":"/spec/listeners/-","value":{"name":"dns","protocol":"UDP","port":5353,"allowedRoutes":{"namespaces":{"from":"All"}}}}]' >/dev/null
+k apply -f - >/dev/null <<'EOF'
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: udp-echo, namespace: default}
+spec:
+  selector: {matchLabels: {app: udp-echo}}
+  template:
+    metadata: {labels: {app: udp-echo}}
+    spec:
+      containers:
+        - name: echo
+          image: python:3-alpine
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - -u
+            - -c
+            - |
+              import socket
+              s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);s.bind(("0.0.0.0",5300))
+              while True:
+                d,a=s.recvfrom(2048);s.sendto(b"echo:"+d,a)
+          ports: [{containerPort: 5300, protocol: UDP}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: udp-echo, namespace: default}
+spec:
+  selector: {app: udp-echo}
+  ports: [{name: dns, port: 53, targetPort: 5300, protocol: UDP}]
+EOF
+udp_route() {
+  k apply -f - >/dev/null <<EOF
+apiVersion: gateway.networking.k8s.io/v1alpha2
+kind: UDPRoute
+metadata:
+  name: dns
+  namespace: default
+  annotations: {edge.ipallow: "$1", edge.idle_timeout: 10s}
+spec:
+  parentRefs: [{name: edge, namespace: $NS, sectionName: dns}]
+  rules: [{backendRefs: [{name: udp-echo, port: 53}]}]
+EOF
+}
+udp_route 10.244.0.0/16
+edge_ip=$(k -n "$NS" get svc envex-edge -o jsonpath='{.spec.clusterIP}')
+udp_reply() {
+  k run "udpc-$RANDOM" -i --rm --restart=Never --quiet --image=python:3-alpine --image-pull-policy=IfNotPresent -- \
+    python -c 'import socket,sys
+s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM);s.settimeout(1)
+for i in range(3):
+  s.sendto(b"ping",(sys.argv[1],5353))
+  try: print(s.recv(2048).decode()); break
+  except OSError: pass
+else: print("no reply")' "$edge_ip" 2>/dev/null || true
+}
+udp_ok() { udp_reply | grep -q '^echo:ping'; }
+wait_for "UDPRoute never forwarded UDP port 5353" udp_ok
+[ "$(k -n "$NS" get svc envex-edge -o jsonpath='{.spec.ports[?(@.name=="udp-5353")].protocol}')" = UDP ] ||
+  die "udp.ports: the edge Service doesn't publish 5353/UDP"
+[ "$(cond udproute dns '.status.parents[0].conditions' Accepted)" = True/Accepted ] || die "UDPRoute not Accepted"
+[ "$(k -n "$NS" get gateway edge -o jsonpath='{.status.listeners[?(@.name=="dns")].supportedKinds[0].kind}')" = UDPRoute ] ||
+  die "UDP listener: supportedKinds isn't UDPRoute"
+# An allow-list without the pods' network: their datagrams are dropped.
+udp_route 192.0.2.0/24
+udp_closed() { ! udp_ok; }
+wait_for "UDPRoute's allow-list let another client through" udp_closed
+ok "UDPRoute → Envoy UDP port 5353 → pod (published, edge.ipallow drops others); status Accepted"
 
 sa=system:serviceaccount:$NS:envex
 for verb in "create ingresses" "delete pods" "patch services" "create secrets"; do

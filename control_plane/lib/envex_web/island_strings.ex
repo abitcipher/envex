@@ -14,6 +14,9 @@ defmodule EnvexWeb.IslandStrings do
         gettext(
           "Forward a port to a database or other TCP service (on this host or another server)"
         ),
+      "UDP port" => gettext("UDP port"),
+      "Forward a UDP port to DNS, WireGuard, a game server or another UDP service" =>
+        gettext("Forward a UDP port to DNS, WireGuard, a game server or another UDP service"),
       "Path" => gettext("Path"),
       "A path on a domain (/api, /app…)" => gettext("A path on a domain (/api, /app…)"),
       "Policy" => gettext("Policy"),
@@ -65,6 +68,7 @@ defmodule EnvexWeb.IslandStrings do
       "HTTPS port" => gettext("HTTPS port"),
       "enter a port" => gettext("enter a port"),
       "allowed: %{n}" => gettext("allowed: %{n}", n: "%{n}"),
+      "UDP port %{port}" => gettext("UDP port %{port}", port: "%{port}"),
       "enter where to send visitors" => gettext("enter where to send visitors"),
       "Start" => gettext("Start"),
       "Stop" => gettext("Stop"),
@@ -365,6 +369,24 @@ defmodule EnvexWeb.IslandStrings do
         gettext("Public port: add allowed clients, or the route stays off."),
       "Internal: reachable from containers on envex_edge as envoy:%{port}." =>
         gettext("Internal: reachable from containers on envex_edge as envoy:%{port}.",
+          port: "%{port}"
+        ),
+      "Envoy listens on this UDP port and forwards datagrams to what this block is wired to. Other containers reach it as envoy:<port> on envex_edge; from outside only if it is one of this server's published UDP ports (ENVEX_UDP_PORTS): %{ports}." =>
+        gettext(
+          "Envoy listens on this UDP port and forwards datagrams to what this block is wired to. Other containers reach it as envoy:<port> on envex_edge; from outside only if it is one of this server's published UDP ports (ENVEX_UDP_PORTS): %{ports}.",
+          ports: "%{ports}"
+        ),
+      "Idle timeout" => gettext("Idle timeout"),
+      "A client's session ends after this long without datagrams (default 60s). Raise it for long, quiet sessions such as VPN tunnels." =>
+        gettext(
+          "A client's session ends after this long without datagrams (default 60s). Raise it for long, quiet sessions such as VPN tunnels."
+        ),
+      "Addresses or networks whose datagrams are forwarded (10.0.0.0/8, 203.0.113.7/32), comma-separated; others are dropped. Required on a published port." =>
+        gettext(
+          "Addresses or networks whose datagrams are forwarded (10.0.0.0/8, 203.0.113.7/32), comma-separated; others are dropped. Required on a published port."
+        ),
+      "Internal: reachable from containers on envex_edge as envoy:%{port} (UDP)." =>
+        gettext("Internal: reachable from containers on envex_edge as envoy:%{port} (UDP).",
           port: "%{port}"
         ),
       "Send visitors to" => gettext("Send visitors to"),

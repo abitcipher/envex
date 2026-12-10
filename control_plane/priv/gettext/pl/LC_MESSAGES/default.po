@@ -4062,11 +4062,6 @@ msgstr ""
 msgid "anyone"
 msgstr ""
 
-#: lib/envex_web/live/settings_live.ex
-#, elixir-autogen, elixir-format
-msgid "%{gateways} Gateways use envex; %{httproutes} HTTPRoutes, %{grpcroutes} GRPCRoutes, %{tcproutes} TCPRoutes and %{tlsroutes} TLSRoutes attach to them."
-msgstr ""
-
 #: lib/envex_web/live/routes_live.ex
 #, elixir-autogen, elixir-format
 msgid "From the Kubernetes TLSRoute %{name}; change it in the cluster"
@@ -4074,5 +4069,70 @@ msgstr ""
 
 #: lib/envex_web/live/settings_live.ex
 #, elixir-autogen, elixir-format
-msgid "Gateway API: HTTPRoutes, GRPCRoutes, TCPRoutes and TLSRoutes attached to Gateways whose GatewayClass names the controller %{controller}. envex writes their status (kubectl describe httproute shows why one isn't served)."
+msgid "%{gateways} Gateways use envex; %{httproutes} HTTPRoutes, %{grpcroutes} GRPCRoutes, %{tcproutes} TCPRoutes, %{tlsroutes} TLSRoutes and %{udproutes} UDPRoutes attach to them."
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "A client's session ends after this long without datagrams (default 60s). Raise it for long, quiet sessions such as VPN tunnels."
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Addresses or networks whose datagrams are forwarded (10.0.0.0/8, 203.0.113.7/32), comma-separated; others are dropped. Required on a published port."
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Envoy listens on this UDP port and forwards datagrams to what this block is wired to. Other containers reach it as envoy:<port> on envex_edge; from outside only if it is one of this server's published UDP ports (ENVEX_UDP_PORTS): %{ports}."
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Forward a UDP port to DNS, WireGuard, a game server or another UDP service"
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "From the Kubernetes UDPRoute %{name}; change it in the cluster"
+msgstr ""
+
+#: lib/envex_web/live/settings_live.ex
+#, elixir-autogen, elixir-format
+msgid "Gateway API: HTTPRoutes, GRPCRoutes, TCPRoutes, TLSRoutes and UDPRoutes attached to Gateways whose GatewayClass names the controller %{controller}. envex writes their status (kubectl describe httproute shows why one isn't served)."
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Idle timeout"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Internal: reachable from containers on envex_edge as envoy:%{port} (UDP)."
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "UDP port"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "UDP port %{port}"
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "UDP ports Envoy forwards (DNS, WireGuard, game servers and the like); each client gets its own session, which ends after the idle timeout. Internal ones are reached from containers as envoy:<port>; public ones are published on this server (ENVEX_UDP_PORTS) and drop datagrams from clients that aren't allowed."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "UDP routes"
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "idle %{s}s"
 msgstr ""

@@ -5,7 +5,7 @@
 
 import type { Edge, Node } from "@xyflow/react"
 
-const COLUMN: Record<string, number> = { tcp: 0, domain: 0, path: 1, policy: 2, auth: 2, transform: 2, middleware: 2, service: 3, container: 4, external: 4, redirect: 4 }
+const COLUMN: Record<string, number> = { tcp: 0, udp: 0, domain: 0, path: 1, policy: 2, auth: 2, transform: 2, middleware: 2, service: 3, container: 4, external: 4, redirect: 4 }
 const COL_W = 290
 const GAP = 28
 

@@ -43,7 +43,7 @@ defmodule Envex.Connector.Graph do
 
   @chain ~w(policy auth transform middleware)
   @endpoints ~w(container external)
-  @types ~w(domain path service redirect tcp) ++ @chain ++ @endpoints
+  @types ~w(domain path service redirect tcp udp) ++ @chain ++ @endpoints
   # Where each block may connect to.
   @next %{
     "domain" => ~w(path service redirect) ++ @chain ++ @endpoints,
@@ -55,6 +55,7 @@ defmodule Envex.Connector.Graph do
     "service" => @endpoints,
     "redirect" => [],
     "tcp" => @endpoints,
+    "udp" => @endpoints,
     "container" => [],
     "external" => []
   }
@@ -105,9 +106,9 @@ defmodule Envex.Connector.Graph do
 
     {tcp, tcp_diags} =
       nodes
-      |> Enum.filter(fn {_, n} -> n["type"] == "tcp" end)
+      |> Enum.filter(fn {_, n} -> n["type"] in ["tcp", "udp"] end)
       |> Enum.sort()
-      |> Enum.map(fn {id, _} -> tcp_route(id, nodes, out) end)
+      |> Enum.map(fn {id, n} -> tcp_route(id, nodes, out, String.to_existing_atom(n["type"])) end)
       |> Enum.split_with(&match?({:ok, _}, &1))
 
     {routes ++ Enum.map(tcp, &elem(&1, 1)),
@@ -408,7 +409,8 @@ defmodule Envex.Connector.Graph do
   # A TCP port block → the containers / external servers it is wired to.
   # Options are edge.tcp.<name>.* keys (Envex.Labels.Tcp); the container
   # block's port is the target port.
-  defp tcp_route(id, nodes, out) do
+  # A UDP port block is the same, with edge.udp.<name>.* keys.
+  defp tcp_route(id, nodes, out, kind) do
     d = data(nodes[id])
     ends = out |> Map.get(id, []) |> Enum.filter(&(nodes[&1]["type"] in @endpoints))
 
@@ -423,7 +425,8 @@ defmodule Envex.Connector.Graph do
         %{}
         |> put("port", str(d["port"]))
         |> put("ipallow", join(d["ipallow"]))
-        |> put("sni", servers(d["sni"]))
+        |> put("sni", if(kind == :tcp, do: servers(d["sni"])))
+        |> put("idle_timeout", if(kind == :udp, do: str(d["idle_timeout"])))
         |> put("servers", servers(d["servers"]))
         |> put("target_port", target_port && Integer.to_string(target_port))
 
@@ -433,7 +436,7 @@ defmodule Envex.Connector.Graph do
          options: options,
          targets: targets,
          nodes: [id | ends],
-         kind: :tcp
+         kind: kind
        }}
     else
       :none -> {:error, [problem(id, "connect this port to a container or an external server")]}
@@ -523,6 +526,19 @@ defmodule Envex.Connector.Graph do
           int(d["port"]) in 1..65_535 -> []
           str(d["port"]) == nil and servers(d["sni"]) != nil -> []
           true -> [problem(id, "enter the port Envoy listens on, or names to pass through")]
+        end
+
+      "udp" ->
+        cond do
+          int(d["port"]) not in 1..65_535 ->
+            [problem(id, "enter the UDP port Envoy listens on")]
+
+          str(d["idle_timeout"]) != nil and
+              match?({:error, _}, Envex.Labels.duration_ms(str(d["idle_timeout"]))) ->
+            [problem(id, "idle timeout: use e.g. 30s, 2m")]
+
+          true ->
+            []
         end
 
       "middleware" ->

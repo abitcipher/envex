@@ -642,6 +642,65 @@ defmodule Envex.CompilerPolicyTest do
       assert msgs["bad"] =~ "port must be a port"
     end
 
+    test "udp: one route per UDP port, separate from TCP ports; published ones need an allow-list" do
+      opts = [udp_public: [{5353, 5353}, {27015, 27020}]]
+
+      ws = [
+        w(
+          "dns",
+          %{
+            "edge.udp.dns.port" => "5353",
+            "edge.udp.dns.target_port" => "53",
+            "edge.udp.dns.ipallow" => "203.0.113.0/24",
+            "edge.udp.dns.idle_timeout" => "30s",
+            # The same number over TCP is another route.
+            "edge.tcp.dns.port" => "5353",
+            "edge.tcp.dns.target_port" => "53"
+          },
+          ip: "10.0.0.2"
+        ),
+        w("game", %{"edge.udp.g.port" => "27015"}, ip: "10.0.0.3"),
+        w("wg", %{"edge.udp.wg.port" => "51820", "edge.udp.wg.target_port" => "51820"},
+          ip: "10.0.0.4"
+        ),
+        w("clash", %{"edge.udp.c.port" => "5353", "edge.udp.c.ipallow" => "10.0.0.0/8"},
+          ip: "10.0.0.5",
+          at: ~U[2026-02-01 00:00:00Z]
+        ),
+        w("syslog", %{"edge.udp.log.port" => "5514", "edge.udp.log.target_port" => "514"},
+          ip: "10.0.0.6"
+        ),
+        w("bad", %{"edge.udp.b.port" => "5515", "edge.udp.b.sni" => "x.test"}, ip: "10.0.0.7")
+      ]
+
+      r = Compiler.compile(ws, opts)
+      udp = Map.new(r.snapshot.udp_routes, &{&1.name, &1})
+
+      assert %{port: 5353, public: true, ip_allow: ["203.0.113.0/24"], idle_timeout_ms: 30_000} =
+               udp["dns-udp-dns"]
+
+      assert %{port: 5514, public: false, idle_timeout_ms: 0} = udp["syslog-udp-log"]
+      # An unknown key is only a warning.
+      assert %{port: 5515} = udp["bad-udp-b"]
+      assert map_size(udp) == 3
+      assert [%{port: 5353}] = r.snapshot.tcp_routes
+
+      assert [%{address: "10.0.0.2", port: 53}] =
+               Enum.find(r.snapshot.services, &(&1.name == "dns-udp-dns")).endpoints
+
+      msgs = Map.new(r.diagnostics, &{&1.workload, &1.message})
+      assert msgs["game"] =~ "is published (ENVEX_UDP_PORTS): set udp.g.ipallow"
+      assert msgs["wg"] =~ "UDP port 51820 is already in use"
+      assert msgs["clash"] =~ "UDP port 5353 is already in use"
+      assert msgs["bad"] =~ ~s(unknown label "edge.udp.b.sni")
+    end
+
+    test "a container with only UDP routes is fine" do
+      r = Compiler.compile([w("dns", %{"edge.udp.dns.port" => "5353"}, ip: "10.0.0.2")])
+      refute Enum.any?(r.diagnostics, &(&1.code == :no_routes))
+      assert [%{port: 5353, service: "dns-udp-dns"}] = r.snapshot.udp_routes
+    end
+
     test "a container with only TCP routes is fine" do
       r = Compiler.compile([w("db", %{"edge.tcp.pg.port" => "5433"}, ip: "10.0.0.2")])
       refute Enum.any?(r.diagnostics, &(&1.code == :no_routes))

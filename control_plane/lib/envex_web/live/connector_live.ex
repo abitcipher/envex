@@ -80,7 +80,8 @@ defmodule EnvexWeb.ConnectorLive do
         Status.nodes(socket.assigns.doc, console.plan.diagnostics, console.workloads, edge,
           domains: Envex.Domains.results(),
           certs: Envex.Certs.status(),
-          tcp_public: Envex.TcpPorts.configured()
+          tcp_public: Envex.TcpPorts.configured(),
+          udp_public: Envex.UdpPorts.configured()
         ),
       locked: Status.locked(Envex.Console.snapshot(console)),
       version: socket.assigns.version,
@@ -90,6 +91,7 @@ defmodule EnvexWeb.ConnectorLive do
       wasm_modules: Envex.WasmModules.list(),
       # Published TCP ports, as written (15432-15440, 3307).
       tcp_ports: Enum.map(Envex.TcpPorts.configured(), &Envex.TcpPorts.text/1),
+      udp_ports: Enum.map(Envex.UdpPorts.configured(), &Envex.UdpPorts.text/1),
       servers: Envex.Servers.connected()
     }
   end

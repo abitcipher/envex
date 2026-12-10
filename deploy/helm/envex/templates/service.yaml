@@ -32,6 +32,12 @@ spec:
       port: {{ . }}
       targetPort: {{ . }}
     {{- end }}
+    {{- range .Values.udp.ports }}
+    - name: udp-{{ . }}
+      port: {{ . }}
+      targetPort: {{ . }}
+      protocol: UDP
+    {{- end }}
 {{- if .Values.console.public }}
 ---
 # The console's backend for its Ingress (console.public). Without it the

@@ -88,8 +88,9 @@ defmodule Envex.Connector.Import do
       nil ->
         {:error, "route #{name} is not defined by labels or a route file here"}
 
-      %{kind: :tcp} ->
-        {:error, "route #{name} is a TCP route; only HTTP routes can be imported yet"}
+      %{kind: kind} when kind in [:tcp, :udp] ->
+        {:error,
+         "route #{name} is a #{String.upcase(to_string(kind))} route; only HTTP routes can be imported yet"}
 
       r ->
         port = r.options["port"] && Integer.parse(r.options["port"])

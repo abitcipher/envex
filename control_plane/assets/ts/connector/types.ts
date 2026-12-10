@@ -1,7 +1,7 @@
 // Shapes shared by the Connector hook and editor; they mirror
 // Envex.Connector.Graph (document) and Envex.Connector.Status (view state).
 
-export type BlockType = "domain" | "path" | "policy" | "auth" | "service" | "container" | "external" | "redirect" | "transform" | "tcp" | "middleware"
+export type BlockType = "domain" | "path" | "policy" | "auth" | "service" | "container" | "external" | "redirect" | "transform" | "tcp" | "udp" | "middleware"
 
 export interface DocNode { id: string; type: BlockType; position: { x: number; y: number }; data: Record<string, any> }
 export interface DocEdge { id: string; source: string; target: string }
@@ -39,6 +39,7 @@ export interface NodeStatus {
   } | null
   domain: DomainHost[] | null
   tcp: { public: boolean; https?: boolean } | null
+  udp?: { public: boolean } | null
 }
 
 export type LockedRoute = {
@@ -62,6 +63,8 @@ export interface ViewState {
   wasm_modules: string[]
   /** Published TCP ports (ENVEX_TCP_PORTS), as written. */
   tcp_ports: string[]
+  /** Published UDP ports (ENVEX_UDP_PORTS), as written. */
+  udp_ports?: string[]
   /** Servers with an Envoy connected (node clusters). */
   servers?: string[]
 }

@@ -61,6 +61,7 @@ pub fn validate(s: &ir::Snapshot) -> Result<(), ValidationErrors> {
     check_challenges(&mut c, &s.challenges);
     let services = check_services(&mut c, &s.services);
     check_tcp_routes(&mut c, s, &services);
+    check_udp_routes(&mut c, s, &services);
     let known = Known {
         entrypoints,
         certificates,
@@ -743,6 +744,46 @@ fn check_tcp_routes(c: &mut Collector, s: &ir::Snapshot, services: &HashSet<&str
     }
 }
 
+/// The WireGuard tunnel's UDP port, in Envoy's network namespace.
+const TUNNEL_UDP_PORT: u32 = 51820;
+
+fn check_udp_routes(c: &mut Collector, s: &ir::Snapshot, services: &HashSet<&str>) {
+    let mut names = HashSet::new();
+    let mut ports: HashSet<u32> = HashSet::from([TUNNEL_UDP_PORT]);
+    for (i, u) in s.udp_routes.iter().enumerate() {
+        let p = format!("udp_routes[{i}]");
+        c.unique(&mut names, &format!("{p}.name"), &u.name);
+        check_port(c, &format!("{p}.port"), u.port);
+        check_servers(c, &format!("{p}.servers"), &u.servers);
+        if !ports.insert(u.port) {
+            c.err(
+                format!("{p}.port"),
+                format!("UDP port {} is already in use", u.port),
+            );
+        }
+        if !services.contains(u.service.as_str()) {
+            c.err(
+                format!("{p}.service"),
+                format!("unknown service {:?}", u.service),
+            );
+        }
+        for (j, cidr) in u.ip_allow.iter().enumerate() {
+            if !valid_cidr(cidr) {
+                c.err(
+                    format!("{p}.ip_allow[{j}]"),
+                    format!("{cidr:?} is not address/prefix"),
+                );
+            }
+        }
+        if u.public && u.ip_allow.is_empty() {
+            c.err(
+                format!("{p}.ip_allow"),
+                "a published port needs an allow-list",
+            );
+        }
+    }
+}
+
 fn valid_host(h: &str) -> bool {
     if h == "*" {
         return true;
@@ -1062,6 +1103,68 @@ mod tests {
                 "\"*\" is not a lower-case host name",
                 "\"X.test\" is not a lower-case host name"
             ]
+        );
+    }
+
+    #[test]
+    fn udp_route_rules() {
+        let route = |name: &str, port: u32, allow: &[&str], public: bool| ir::UdpRoute {
+            name: name.into(),
+            port,
+            service: "dns".into(),
+            ip_allow: allow.iter().map(|s| (*s).into()).collect(),
+            public,
+            ..Default::default()
+        };
+        let errors = |routes: Vec<ir::UdpRoute>| {
+            let snap = ir::Snapshot {
+                entrypoints: vec![ir::Entrypoint {
+                    name: "web".into(),
+                    port: 8080,
+                    ..Default::default()
+                }],
+                services: vec![ir::Service {
+                    name: "dns".into(),
+                    ..Default::default()
+                }],
+                // TCP 5353 doesn't take UDP 5353.
+                tcp_routes: vec![ir::TcpRoute {
+                    name: "t".into(),
+                    port: 5353,
+                    service: "dns".into(),
+                    ..Default::default()
+                }],
+                udp_routes: routes,
+                ..Default::default()
+            };
+            match validate(&snap) {
+                Ok(()) => vec![],
+                Err(e) => e.0.into_iter().map(|e| e.message).collect::<Vec<_>>(),
+            }
+        };
+        assert_eq!(
+            errors(vec![
+                route("a", 5353, &[], false),
+                route("b", 8080, &["10.0.0.0/8"], true)
+            ]),
+            Vec::<String>::new(),
+            "UDP ports are separate from TCP ones and entrypoints"
+        );
+        assert_eq!(
+            errors(vec![
+                route("a", 5353, &[], false),
+                route("b", 5353, &[], false)
+            ]),
+            ["UDP port 5353 is already in use"]
+        );
+        assert_eq!(
+            errors(vec![route("a", 51820, &[], false)]),
+            ["UDP port 51820 is already in use"],
+            "the tunnel's"
+        );
+        assert_eq!(
+            errors(vec![route("a", 5353, &[], true)]),
+            ["a published port needs an allow-list"]
         );
     }
 

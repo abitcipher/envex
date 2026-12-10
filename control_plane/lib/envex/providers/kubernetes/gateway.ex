@@ -46,16 +46,20 @@ defmodule Envex.Providers.Kubernetes.Gateway do
     "HTTP" => ["HTTPRoute", "GRPCRoute"],
     "HTTPS" => ["HTTPRoute", "GRPCRoute"],
     "TCP" => ["TCPRoute"],
-    "TLS" => ["TLSRoute"]
+    "TLS" => ["TLSRoute"],
+    "UDP" => ["UDPRoute"]
   }
   @kinds %{
     http: %{kind: "HTTPRoute", source: "httproute", base: "hr-"},
     grpc: %{kind: "GRPCRoute", source: "grpcroute", base: "gr-"},
     tcp: %{kind: "TCPRoute", source: "tcproute", base: "tr-"},
-    tls: %{kind: "TLSRoute", source: "tlsroute", base: "tl-"}
+    tls: %{kind: "TLSRoute", source: "tlsroute", base: "tl-"},
+    udp: %{kind: "UDPRoute", source: "udproute", base: "ur-"}
   }
   # TCPRoute annotations: these TCP route options (Envex.Labels.Tcp).
   @tcp_options ~w(ipallow backend.tls backend.tls.servername backend.tls.insecure servers)
+  # UDPRoute annotations: these UDP route options.
+  @udp_options ~w(ipallow idle_timeout servers)
 
   @doc "The `controllerName` envex answers for."
   def controller, do: @controller
@@ -170,22 +174,27 @@ defmodule Envex.Providers.Kubernetes.Gateway do
     {l_entries, l_diags, tlsroutes} =
       xroutes(:tls, Map.get(objects, :tlsroutes, []), gateways, rctx)
 
+    {u_entries, u_diags, udproutes} =
+      xroutes(:udp, Map.get(objects, :udproutes, []), gateways, rctx)
+
     verdicts =
       attach(
         verdicts,
         Map.values(routes) ++
-          Map.values(grpcroutes) ++ Map.values(tcproutes) ++ Map.values(tlsroutes)
+          Map.values(grpcroutes) ++
+          Map.values(tcproutes) ++ Map.values(tlsroutes) ++ Map.values(udproutes)
       )
 
     %{
-      entries: entries ++ g_entries ++ t_entries ++ l_entries,
-      diagnostics: gw_diags ++ diags ++ g_diags ++ t_diags ++ l_diags,
+      entries: entries ++ g_entries ++ t_entries ++ l_entries ++ u_entries,
+      diagnostics: gw_diags ++ diags ++ g_diags ++ t_diags ++ l_diags ++ u_diags,
       classes: MapSet.to_list(classes),
       gateways: verdicts,
       routes: routes,
       grpcroutes: grpcroutes,
       tcproutes: tcproutes,
       tlsroutes: tlsroutes,
+      udproutes: udproutes,
       certificates: certificate_refs(verdicts)
     }
   end
@@ -195,7 +204,7 @@ defmodule Envex.Providers.Kubernetes.Gateway do
     |> Enum.sort_by(&{created(&1), key(&1)})
     |> Enum.reduce({[], [], %{}}, fn obj, {acc, dacc, racc} ->
       {es, ds, verdict} =
-        if kind in [:tcp, :tls],
+        if kind in [:tcp, :tls, :udp],
           do: tcproute(kind, obj, gateways, rctx),
           else: xroute(kind, obj, gateways, rctx)
 
@@ -268,6 +277,9 @@ defmodule Envex.Providers.Kubernetes.Gateway do
           protocol == "TCP" ->
             tcp_port(l["port"])
 
+          protocol == "UDP" ->
+            udp_port(l["port"])
+
           protocol == "TLS" and get_in(l, ["tls", "mode"]) != "Passthrough" ->
             {"UnsupportedValue", "TLS listeners are served in Passthrough mode only"}
 
@@ -280,7 +292,7 @@ defmodule Envex.Providers.Kubernetes.Gateway do
 
           not Map.has_key?(@ports, protocol) ->
             {"UnsupportedProtocol",
-             "protocol #{protocol} is not supported (HTTP, HTTPS, TLS and TCP are)"}
+             "protocol #{protocol} is not supported (HTTP, HTTPS, TLS, TCP and UDP are)"}
 
           l["port"] != @ports[protocol] ->
             {"PortUnavailable",
@@ -313,7 +325,10 @@ defmodule Envex.Providers.Kubernetes.Gateway do
         name: l["name"],
         port: l["port"],
         tls: protocol == "HTTPS",
-        hostname: if(protocol != "TCP" and l["hostname"], do: String.downcase(l["hostname"])),
+        hostname:
+          if(protocol not in ["TCP", "UDP"] and l["hostname"],
+            do: String.downcase(l["hostname"])
+          ),
         allowed: allowed(get_in(l, ["allowedRoutes", "namespaces"]), ns, gctx.namespaces),
         kinds: route_kinds,
         routed: routed,
@@ -523,10 +538,25 @@ defmodule Envex.Providers.Kubernetes.Gateway do
     end
   end
 
+  # A UDP listener's port: UDP ports are separate from TCP ones; the
+  # WireGuard tunnel's is taken.
+  defp udp_port(port) do
+    cond do
+      not is_integer(port) or port < 1024 or port > 65_535 ->
+        {"PortUnavailable", "UDP listeners need a port from 1024 to 65535, not #{port}"}
+
+      port in Envex.UdpPorts.reserved() ->
+        {"PortUnavailable", "UDP port #{port} is envex's own (the tunnel)"}
+
+      true ->
+        :ok
+    end
+  end
+
   # `{entries, diagnostics, verdict}`: one TCP route per port the TCPRoute
   # (or TLSRoute) attaches to, to the backends of its (first) rule. A
   # TLSRoute's route passes its hostnames through (`sni`); on 443 it has no
-  # port of its own (the HTTPS entrypoint's).
+  # port of its own (the HTTPS entrypoint's). A UDPRoute makes UDP routes.
   defp tcproute(kind, tr, gateways, rctx) do
     {ns, name} = key(tr)
     k = @kinds[kind]
@@ -568,7 +598,9 @@ defmodule Envex.Providers.Kubernetes.Gateway do
         if extra == [] do
           {[], []}
         else
-          why = "only the first rule is served (TCP connections can't be told apart)"
+          why =
+            "only the first rule is served (#{if kind == :udp, do: "UDP datagrams", else: "TCP connections"} can't be told apart)"
+
           {[Diagnostic.warning(:gateway_unsupported, why, dctx)], [{:invalid, why}]}
         end
 
@@ -592,7 +624,7 @@ defmodule Envex.Providers.Kubernetes.Gateway do
             entries =
               for {port, hosts} <- ports, b <- backends do
                 %{
-                  kind: :tcp,
+                  kind: if(kind == :udp, do: :udp, else: :tcp),
                   name: "#{base}-#{port}",
                   origin: "#{k.kind} #{ns}/#{name}",
                   created_at: created(tr),
@@ -629,7 +661,7 @@ defmodule Envex.Providers.Kubernetes.Gateway do
 
   # A TCP route's options: its port, or for a TLSRoute the names it passes
   # through (on 443 without a port: the HTTPS entrypoint's).
-  defp stream_options(:tcp, annotations, port, _hosts),
+  defp stream_options(kind, annotations, port, _hosts) when kind in [:tcp, :udp],
     do: Map.put(annotations, "port", Integer.to_string(port))
 
   defp stream_options(:tls, annotations, 443, hosts),
@@ -1238,8 +1270,9 @@ defmodule Envex.Providers.Kubernetes.Gateway do
 
   defp annotations(hr, kind, prefix, where) do
     owned = if kind == :grpc, do: ["protocol" | @owned], else: @owned
-    stream? = kind in [:tcp, :tls]
-    option? = if stream?, do: &(&1 in @tcp_options), else: &Envex.Labels.route_key?/1
+    stream? = kind in [:tcp, :tls, :udp]
+    stream_options = if kind == :udp, do: @udp_options, else: @tcp_options
+    option? = if stream?, do: &(&1 in stream_options), else: &Envex.Labels.route_key?/1
 
     (get_in(hr, ["metadata", "annotations"]) || %{})
     |> Enum.filter(fn {k, _} -> String.starts_with?(k, prefix) end)
@@ -1270,7 +1303,7 @@ defmodule Envex.Providers.Kubernetes.Gateway do
                  :k8s_annotation,
                  if(stream?,
                    do:
-                     "annotation #{k} is not a #{@kinds[kind].kind} option (#{Enum.join(@tcp_options, ", ")}); ignored",
+                     "annotation #{k} is not a #{@kinds[kind].kind} option (#{Enum.join(stream_options, ", ")}); ignored",
                    else: "annotation #{k} is not a route option; ignored"
                  ),
                  workload: where

@@ -420,4 +420,21 @@ defmodule Envex.Providers.Kubernetes.GatewayStatusTest do
     assert [%{"supportedKinds" => [%{"kind" => "TLSRoute"}], "attachedRoutes" => 1}] =
              gw["status"]["listeners"]
   end
+
+  test "UDPRoutes get status through the v1alpha2 API" do
+    udp = listener("dns", "UDP", 5353)
+    ur = route("dns") |> put_in(["spec", "hostnames"], nil)
+    ps = patches(objects([gateway([udp])], [], udproutes: [ur]))
+
+    assert [%{"conditions" => conds}] =
+             ps["/apis/gateway.networking.k8s.io/v1alpha2/namespaces/shop/udproutes/dns/status"][
+               "status"
+             ]["parents"]
+
+    assert cond_of(conds, "Accepted")["status"] == "True"
+    gw = ps["/apis/gateway.networking.k8s.io/v1/namespaces/infra/gateways/edge/status"]
+
+    assert [%{"supportedKinds" => [%{"kind" => "UDPRoute"}], "attachedRoutes" => 1}] =
+             gw["status"]["listeners"]
+  end
 end

@@ -133,6 +133,8 @@ services:
       ENVEX_PUBLIC_IPS: ${ENVEX_PUBLIC_IPS:-}
       # Host ports published for TCP routes (scripts/compose-tcp.sh).
       ENVEX_TCP_PORTS: ${ENVEX_TCP_PORTS:-}
+      # Host ports published for UDP routes (scripts/compose-tcp.sh).
+      ENVEX_UDP_PORTS: ${ENVEX_UDP_PORTS:-}
       # Routes to backends outside Docker: YAML files in deploy/routes/.
       ENVEX_FILE_DIR: /etc/envex/routes
     # The console routes itself through Envoy (dogfooding the labels):

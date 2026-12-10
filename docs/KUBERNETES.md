@@ -41,6 +41,7 @@ Envoy, talking over localhost. Other pods can reach only Envoy (8080/8443).
 | `service.externalTrafficPolicy` | `Local` | Keeps the visitor's address, which IP allow-lists and rate limits need. |
 | `hostPorts` | `false` | Bind 80/443 on the node itself (bare metal without a load balancer). |
 | `tcp.ports` | `[]` | TCP ports the edge Service publishes for TCPRoutes (they become `ENVEX_TCP_PORTS`). |
+| `udp.ports` | `[]` | UDP ports the edge Service publishes for UDPRoutes (they become `ENVEX_UDP_PORTS`). |
 | `ingressClass.name` | `envex` | The class envex routes. |
 | `ingressClass.default` | `false` | Also route Ingresses that name no class. |
 | `tls.secrets` | `false` | Serve the certificates in the TLS Secrets Ingresses name. Gives envex read access to Secrets. |
@@ -262,6 +263,38 @@ spec:
 * Backends, weights, ReferenceGrants (naming `TLSRoute`) and annotations
   as for TCPRoutes.
 
+### UDPRoutes
+
+UDPRoute is in the experimental channel (`v1alpha2`), like TCPRoute. A
+UDPRoute attached to a `UDP` listener forwards that UDP port to its
+backends' UDP port (DNS, WireGuard, game servers):
+
+```yaml
+- {name: dns, protocol: UDP, port: 5353, allowedRoutes: {namespaces: {from: All}}}
+---
+apiVersion: gateway.networking.k8s.io/v1alpha2
+kind: UDPRoute
+metadata:
+  name: dns
+  namespace: shop
+  annotations: {edge.ipallow: "203.0.113.0/24", edge.idle_timeout: "30s"}
+spec:
+  parentRefs: [{name: edge, namespace: envex, sectionName: dns}]
+  rules: [{backendRefs: [{name: coredns, port: 53}]}]
+```
+
+* **Reach:** a port in the chart's `udp.ports` is published on the edge
+  Service (`protocol: UDP`, and in `ENVEX_UDP_PORTS`): the UDPRoute needs
+  `edge.ipallow`, or it is held back. Other UDP listener ports answer
+  inside the cluster only. Datagrams from clients that aren't allowed are
+  dropped.
+* **Backends:** the Service port with `protocol: UDP` (a Service may have
+  53/TCP and 53/UDP side by side), split by `weight`; only the first rule
+  is served.
+* **Annotations:** `edge.ipallow`, `edge.idle_timeout` (a client's session
+  ends after this long without datagrams, default 60s) and `edge.servers`.
+* UDP listener ports are 1024-65535, except 51820 (envex's tunnel).
+
 ### Certificates and status
 
 * **Certificates:** an HTTPS listener's first `certificateRefs` Secret
@@ -333,14 +366,14 @@ supported). Envoy must then be able to reach the pod IPs.
 app, and sends real requests through Envoy: annotations, load balancing over
 replicas, Prefix paths, the Ingress status, an HTTPRoute (header modifier,
 redirect, header match, an HTTPS listener with a Secret's certificate), a
-GRPCRoute (a real gRPC call over HTTP/2), a TCPRoute on a published port
-and the status envex writes, RBAC, closed ports and a pod replacement. It
+GRPCRoute (a real gRPC call over HTTP/2), a TCPRoute on a published port,
+a TLSRoute, a UDPRoute (from a client pod) and the status envex writes, RBAC, closed ports and a pod replacement. It
 installs the Gateway API CRDs (`GATEWAY_API=v1.5.0`, experimental channel) after envex, to check
 they are found without a restart. `KEEP=1` leaves the cluster running; `NO_BUILD=1` reuses the
 images.
 
 ## Not yet
 
-* Gateway API: UDPRoute, RequestMirror (Phase 17, in progress).
+* Gateway API: RequestMirror (Phase 17, in progress).
 * More than one envex replica: the data volume is ReadWriteOnce, so the
   chart runs one pod (`Recreate` on upgrades).

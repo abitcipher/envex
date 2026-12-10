@@ -46,6 +46,12 @@ hostPorts: false
 # are reached inside the cluster only (the envex pod's IP).
 tcp:
   ports: []
+# UDP ports published on the edge Service for UDPRoutes (UDP listeners,
+# Gateway API experimental channel), e.g. [5353]. They become
+# ENVEX_UDP_PORTS: a UDPRoute on one of them needs an edge.ipallow
+# annotation. Other UDP listener ports are reached inside the cluster only.
+udp:
+  ports: []
 
 # Written into each Ingress's status (kubectl get ingress shows it); needs
 # patch on ingresses/status. Empty: not written.
