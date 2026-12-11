@@ -39,8 +39,8 @@ Download `envex_<version>_all.deb` from the
 amd64 and arm64) and install it with apt, which also installs what it needs:
 
 ```sh
-wget https://github.com/abitcipher/envex/releases/download/v0.18.1/envex_0.18.1_all.deb
-sudo apt install ./envex_0.18.1_all.deb
+wget https://github.com/abitcipher/envex/releases/download/v0.18.2/envex_0.18.2_all.deb
+sudo apt install ./envex_0.18.2_all.deb
 ```
 
 The `./` matters: it tells apt to install the downloaded file. The package

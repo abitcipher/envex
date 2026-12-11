@@ -39,8 +39,8 @@ sudo apt install docker-ce docker-ce-cli containerd.io docker-compose-plugin
 потрібне:
 
 ```sh
-wget https://github.com/abitcipher/envex/releases/download/v0.18.1/envex_0.18.1_all.deb
-sudo apt install ./envex_0.18.1_all.deb
+wget https://github.com/abitcipher/envex/releases/download/v0.18.2/envex_0.18.2_all.deb
+sudo apt install ./envex_0.18.2_all.deb
 ```
 
 `./` важливе: так apt розуміє, що треба встановити завантажений файл. Пакет
