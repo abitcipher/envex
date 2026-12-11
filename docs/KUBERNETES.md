@@ -157,8 +157,13 @@ spec:
   another namespace needs a ReferenceGrant there.
 * **Filters:** `RequestHeaderModifier`, `ResponseHeaderModifier`,
   `RequestRedirect` and `URLRewrite` (`ReplaceFullPath` with `Exact`
-  matches only). `RequestMirror` is ignored; `ExtensionRef` holds the rule
-  back. `timeouts.request` sets the route timeout.
+  matches only). `ExtensionRef` holds the rule back. `timeouts.request` sets
+  the route timeout.
+* **RequestMirror:** a copy of each request goes to the filter's
+  `backendRef` (a Service and port, like `backendRefs`; ReferenceGrants
+  apply), or `percent` / `fraction` of them. Clients only get the rule's own
+  backends' answers. A mirror that can't be used is a warning and the rule
+  is served without it; one on a redirect copies nothing.
 * **Options:** `edge.*` annotations on the HTTPRoute (rate limits, sign-in,
   policies...). Host, path, matches, backends, redirects and rewrites come
   from the spec only.
@@ -186,7 +191,7 @@ spec:
   `/shop.v1.Cart/Add` (exact), `service` alone → every method of it,
   `method` alone → that method of any service; `RegularExpression` takes
   RE2 for either part. Header matches as for HTTPRoutes.
-* **Filters:** the header modifiers; `RequestMirror` is ignored, and
+* **Filters:** the header modifiers and `RequestMirror`;
   `RequestRedirect` and `URLRewrite` aren't part of GRPCRoute.
 * **Streams:** the route timeout (15 s unless set) also ends long-running
   streams; `edge.timeout` on the GRPCRoute (e.g. `1h`) raises it.
@@ -378,6 +383,5 @@ images.
 
 ## Not yet
 
-* Gateway API: RequestMirror (Phase 17, in progress).
 * More than one envex replica: the data volume is ReadWriteOnce, so the
   chart runs one pod (`Recreate` on upgrades).

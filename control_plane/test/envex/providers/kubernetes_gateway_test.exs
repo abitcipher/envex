@@ -484,14 +484,17 @@ defmodule Envex.Providers.Kubernetes.GatewayTest do
               "path" => %{"type" => "ReplacePrefixMatch", "replacePrefixMatch" => "/"}
             }
           },
-          %{"type" => "RequestMirror", "requestMirror" => %{}}
+          %{
+            "type" => "RequestMirror",
+            "requestMirror" => %{"backendRef" => backend("canary", 80)}
+          }
         ],
         "backendRefs" => [backend("web", 80)]
       }
     ]
 
     {snap, diags, cdiags} = compile(objects([httproute("f", rules)]))
-    assert [%{code: :gateway_unsupported, level: :warning}] = diags
+    assert diags == []
     assert Enum.filter(cdiags, &(&1.level == :error)) == []
 
     routes = Map.new(snap.routes, &{&1.name, &1})
@@ -512,6 +515,50 @@ defmodule Envex.Providers.Kubernetes.GatewayTest do
            ]
 
     assert p.request_headers_remove == ["x-debug"]
+    # RequestMirror: copies to the canary Service, which has no route.
+    assert [%IR.RouteMirror{service: "hr-shop-f-1-m0", percent: 100}] = app.mirrors
+    mirror = Enum.find(snap.services, &(&1.name == "hr-shop-f-1-m0"))
+    assert [%{address: "10.1.0.9", port: 8080}] = mirror.endpoints
+    refute Enum.any?(snap.routes, &(&1.name == "hr-shop-f-1-m0"))
+  end
+
+  test "RequestMirror: percent and fraction; a mirror that can't be used is a warning" do
+    mirror = fn ref, extra ->
+      %{"type" => "RequestMirror", "requestMirror" => Map.put(extra, "backendRef", ref)}
+    end
+
+    rules = [
+      %{
+        "filters" => [
+          mirror.(backend("canary", 80), %{"percent" => 25}),
+          mirror.(backend("canary", 80), %{
+            "fraction" => %{"numerator" => 1, "denominator" => 1000}
+          }),
+          mirror.(backend("gone", 80), %{}),
+          mirror.(backend("web", 80), %{"percent" => 0})
+        ],
+        "backendRefs" => [backend("web", 80)]
+      },
+      %{
+        "matches" => [%{"path" => %{"value" => "/old"}}],
+        "filters" => [
+          %{"type" => "RequestRedirect", "requestRedirect" => %{"hostname" => "b.example.com"}},
+          mirror.(backend("canary", 80), %{})
+        ]
+      }
+    ]
+
+    {snap, diags, cdiags} = compile(objects([httproute("m", rules)]))
+    routes = Map.new(snap.routes, &{&1.name, &1})
+
+    assert [%{service: "hr-shop-m-0-m0", percent: 25}, %{service: "hr-shop-m-0-m1", percent: 1}] =
+             routes["hr-shop-m-0-0"].mirrors
+
+    assert routes["hr-shop-m-1-0"].mirrors == []
+    msgs = Enum.map(diags ++ cdiags, & &1.message)
+    assert Enum.any?(msgs, &(&1 =~ "RequestMirror on a redirect copies nothing"))
+    # The missing Service is waited for (BackendNotFound): its mirror has no endpoints yet.
+    assert Enum.filter(cdiags, &(&1.level == :error)) == []
   end
 
   test "edge.* annotations add envex options; the spec's own fields win" do

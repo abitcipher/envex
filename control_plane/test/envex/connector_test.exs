@@ -49,6 +49,37 @@ defmodule Envex.ConnectorTest do
     Envex.Planner.current().snapshot.routes
   end
 
+  test "a service's copies: the route mirrors to the copy container" do
+    Store.put(%Workload{
+      provider: :docker,
+      id: "next-0123456789ab",
+      name: "next",
+      networks: %{"envex_edge" => "10.0.0.10"},
+      exposed_ports: [80]
+    })
+
+    doc = %{
+      "nodes" => [
+        n("d", "domain", %{"hosts" => "shop.test"}),
+        n("s", "service", %{"mirror_percent" => 50}),
+        n("c", "container", %{"container" => "web", "port" => 80}),
+        n("m", "container", %{"container" => "next", "port" => 80})
+      ],
+      "edges" => [
+        e("d", "s"),
+        e("s", "c"),
+        %{"id" => "copy", "source" => "s", "target" => "m", "sourceHandle" => "mirror"}
+      ],
+      "viewport" => %{"x" => 0, "y" => 0, "zoom" => 1}
+    }
+
+    {:ok, _} = Connector.apply(doc)
+    assert [route] = routes()
+    assert [%{service: "cx-s-mirror", percent: 50}] = route.mirrors
+    svc = Enum.find(Envex.Planner.current().snapshot.services, &(&1.name == "cx-s-mirror"))
+    assert [%{address: "10.0.0.10", port: 80}] = svc.endpoints
+  end
+
   test "draft, preview, apply, versions, restore", %{dir: dir} do
     assert %{doc: %{"nodes" => []}, version: 0, dirty: false} = Connector.draft()
 

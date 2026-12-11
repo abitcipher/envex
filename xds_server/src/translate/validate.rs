@@ -348,6 +348,34 @@ fn check_target(c: &mut Collector, p: &str, r: &ir::Route, services: &HashSet<&s
             format!("unknown service {:?}", r.service),
         );
     }
+    check_mirrors(c, p, r, services);
+}
+
+/// Copies go to other known services, each at most once, 1-100 % of requests.
+fn check_mirrors(c: &mut Collector, p: &str, r: &ir::Route, services: &HashSet<&str>) {
+    if !r.mirrors.is_empty() && r.redirect.is_some() {
+        c.err(
+            format!("{p}.mirrors"),
+            "a redirect route has nothing to copy",
+        );
+    }
+    let mut seen = HashSet::new();
+    for (i, m) in r.mirrors.iter().enumerate() {
+        let mp = format!("{p}.mirrors[{i}]");
+        if !services.contains(m.service.as_str()) {
+            c.err(
+                format!("{mp}.service"),
+                format!("unknown service {:?}", m.service),
+            );
+        } else if m.service == r.service {
+            c.err(format!("{mp}.service"), "is the route's own service");
+        } else if !seen.insert(m.service.as_str()) {
+            c.err(format!("{mp}.service"), "mirrored twice");
+        }
+        if !(1..=100).contains(&m.percent) {
+            c.err(format!("{mp}.percent"), "must be 1-100");
+        }
+    }
 }
 
 fn check_path(c: &mut Collector, p: &str, r: &ir::Route) {

@@ -181,6 +181,55 @@ defmodule Envex.Connector.GraphTest do
     assert Enum.any?(problems(ds), fn {_, m} -> m =~ "only containers may fan out" end)
   end
 
+  describe "copies (the service's mirror handle)" do
+    defp copy(s, t),
+      do: Map.put(e(s, t), "sourceHandle", "mirror") |> Map.put("id", "m-#{s}-#{t}")
+
+    test "a service's copies become a host-less route its routes mirror to" do
+      {routes, []} =
+        Graph.compile(
+          doc(
+            [
+              n("d1", "domain", %{"hosts" => "a.test"}),
+              n("d2", "domain", %{"hosts" => "b.test"}),
+              n("s1", "service", %{"protocol" => "http", "mirror_percent" => 25}),
+              n("c1", "container", %{"container" => "app", "port" => 80}),
+              n("c2", "container", %{"container" => "app-next", "port" => 8080})
+            ],
+            [e("d1", "s1"), e("d2", "s1"), e("s1", "c1"), copy("s1", "c2")]
+          )
+        )
+
+      by = Map.new(routes, &{&1.name, &1})
+      assert Map.keys(by) == ["cx-d1", "cx-d2", "cx-s1-mirror"]
+      assert by["cx-d1"].options["mirror"] == "cx-s1-mirror:25"
+      assert by["cx-d1"].targets == [{:container, "app", 80}]
+      assert by["cx-d2"].options["mirror"] == "cx-s1-mirror:25"
+      m = by["cx-s1-mirror"]
+      assert m.options == %{"service" => "cx-s1-mirror", "protocol" => "http"}
+      assert m.targets == [{:container, "app-next", 8080}]
+      assert m.nodes == ["s1", "c2"]
+    end
+
+    test "copies only come from a service and go to containers or external servers" do
+      {_, ds} =
+        Graph.compile(
+          doc(
+            [
+              n("d1", "domain", %{"hosts" => "a.test"}),
+              n("s1", "service", %{}),
+              n("p1", "path", %{"value" => "/x"}),
+              n("c1", "container", %{"container" => "app"})
+            ],
+            [e("d1", "s1"), e("s1", "c1"), copy("d1", "c1"), copy("s1", "p1")]
+          )
+        )
+
+      assert {"d1", "only a service sends copies of requests"} in problems(ds)
+      assert {"s1", "copies go to a container or an external server, not path"} in problems(ds)
+    end
+  end
+
   test "not a document" do
     assert {[], [%{code: :connector_invalid}]} = Graph.compile("x")
   end

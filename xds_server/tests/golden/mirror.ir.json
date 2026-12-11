@@ -1,0 +1,12 @@
+{
+  "entrypoints": [{ "name": "web", "port": 80 }],
+  "services": [
+    { "name": "app", "endpoints": [{ "address": "10.0.0.2", "port": 8080 }] },
+    { "name": "app-next", "endpoints": [{ "address": "10.0.0.3", "port": 8080 }] },
+    { "name": "recorder", "endpoints": [{ "address": "10.0.0.4", "port": 9000 }] }
+  ],
+  "routes": [
+    { "name": "app", "hosts": ["app.test"], "service": "app",
+      "mirrors": [{ "service": "app-next", "percent": 100 }, { "service": "recorder", "percent": 10 }] }
+  ]
+}

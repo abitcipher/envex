@@ -4,7 +4,7 @@
 
 use std::collections::BTreeMap;
 
-use envoy_types::pb::envoy::config::core::v3::{DataSource, data_source};
+use envoy_types::pb::envoy::config::core::v3::{DataSource, RuntimeFractionalPercent, data_source};
 use envoy_types::pb::envoy::config::route::v3::{
     DirectResponseAction, HeaderMatcher, QueryParameterMatcher, RedirectAction, RetryPolicy, Route,
     RouteAction, RouteConfiguration, RouteMatch, VirtualHost,
@@ -13,13 +13,14 @@ use envoy_types::pb::envoy::config::route::v3::{
     redirect_action::{PathRewriteSpecifier, RedirectResponseCode, SchemeRewriteSpecifier},
     retry_policy::{RetryHostPredicate, retry_host_predicate},
     route,
-    route_action::{ClusterSpecifier, HostRewriteSpecifier},
+    route_action::{ClusterSpecifier, HostRewriteSpecifier, RequestMirrorPolicy},
     route_match::PathSpecifier,
 };
 use envoy_types::pb::envoy::extensions::retry::host::previous_hosts::v3::PreviousHostsPredicate;
 use envoy_types::pb::envoy::r#type::matcher::v3::{
     RegexMatchAndSubstitute, RegexMatcher, StringMatcher, string_matcher::MatchPattern,
 };
+use envoy_types::pb::envoy::r#type::v3::{FractionalPercent, fractional_percent};
 use envoy_types::pb::google::protobuf::UInt32Value;
 use envoy_types::util::pack_any;
 
@@ -373,6 +374,7 @@ fn route(r: &ir::Route, redirect: bool) -> Route {
             })),
             host_rewrite_specifier: (!r.host_rewrite.is_empty())
                 .then(|| HostRewriteSpecifier::HostRewriteLiteral(r.host_rewrite.clone())),
+            request_mirror_policies: r.mirrors.iter().map(mirror_policy).collect(),
         }))
     };
 
@@ -385,6 +387,21 @@ fn route(r: &ir::Route, redirect: bool) -> Route {
             query_parameters: query_parameters,
         })),
         action: Some(action),
+    })
+}
+
+/// A copy of each request (or of `percent` of them) to another service's
+/// cluster; Envoy ignores its answer and adds `-shadow` to its Host header.
+fn mirror_policy(m: &ir::RouteMirror) -> RequestMirrorPolicy {
+    msg!(RequestMirrorPolicy {
+        cluster: m.service.clone(),
+        runtime_fraction: (m.percent < 100).then(|| msg!(RuntimeFractionalPercent {
+            default_value: Some(msg!(FractionalPercent {
+                numerator: m.percent,
+                denominator: fractional_percent::DenominatorType::Hundred as i32,
+            })),
+            runtime_key: String::new(),
+        })),
     })
 }
 

@@ -39,6 +39,18 @@ defmodule Envex.Connector.ImportTest do
              Enum.filter(doc["nodes"], &(&1["type"] == "domain"))
   end
 
+  test "mirror settings are listed as skipped (copies are drawn from the Service block)" do
+    {route, skipped, _} =
+      round_trip(%{
+        "edge.host" => "shop.test",
+        "edge.mirror" => "next",
+        "edge.mirror.percent" => "5"
+      })
+
+    assert skipped == ["mirror", "mirror.percent"]
+    refute Map.has_key?(route.options, "mirror")
+  end
+
   test "every kind of option lands in a block and compiles back the same" do
     labels = %{
       "edge.host" => "a.test,b.test",

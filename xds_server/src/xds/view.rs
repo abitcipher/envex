@@ -156,6 +156,11 @@ pub fn for_server(ir: &ir::Snapshot, server: Option<&str>) -> ir::Snapshot {
 
     let here_all = add_site_fallbacks(ir, &mut out.services, local, host);
     let tunnelled = split_by_host(ir, &mut out.services, local, host, &peers, port);
+    // Copies never cross the tunnel: the far end picks the service from the
+    // route's header, so a copy would reach the route's own service there.
+    for r in &mut out.routes {
+        r.mirrors.retain(|m| !tunnelled.contains(&m.service));
+    }
     if !peers.is_empty() {
         name_tunnelled_services(&mut out.routes, &tunnelled);
         out.tunnel_view = Some(tunnel_view(ir, &mut out.services, &peers, &here_all, port));
@@ -444,6 +449,25 @@ mod tests {
             .iter()
             .find(|h| h.name == SERVICE_HEADER)
             .map(|h| h.value.clone())
+    }
+
+    #[test]
+    fn copies_go_only_to_backends_on_the_same_host() {
+        let mut ir = ir(true);
+        ir.services.push(svc("next", vec![ep("", "172.18.0.8")]));
+        ir.services
+            .push(svc("eu--next", vec![ep("eu", "172.18.0.8")]));
+        let app = ir.routes.iter_mut().find(|r| r.name == "app").unwrap();
+        for s in ["next", "eu--next"] {
+            app.mirrors.push(ir::RouteMirror {
+                service: s.into(),
+                percent: 100,
+            });
+        }
+        let main = for_server(&ir, None);
+        let app = main.routes.iter().find(|r| r.name == "app").unwrap();
+        let kept: Vec<_> = app.mirrors.iter().map(|m| m.service.as_str()).collect();
+        assert_eq!(kept, ["next"]);
     }
 
     #[test]

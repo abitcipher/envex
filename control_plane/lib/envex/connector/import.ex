@@ -14,8 +14,9 @@ defmodule Envex.Connector.Import do
   the Connector takes the route over and its label / file version is held
   back (`Envex.Connector.adopted/0`); removing the blocks hands it back.
 
-  Options with no block (an explicit `service` name, `weight`)
-  are listed in `skipped`, never silently lost.
+  Options with no block (an explicit `service` name, `weight`, `mirror`:
+  draw copies from the Service block instead) are listed in `skipped`,
+  never silently lost.
 
   Two kinds of route are never imported, because the Connector's copy could
   not be served and would hold back the working one:
@@ -39,7 +40,7 @@ defmodule Envex.Connector.Import do
   @service ~w(protocol healthcheck.path backend.tls backend.tls.servername backend.tls.insecure backend.host)
   @redirect ~w(redirect redirect.code)
   # Set by the blocks themselves, or meaningless in the Connector.
-  @dropped ~w(enable port network service weight)
+  @dropped ~w(enable port network service weight mirror mirror.percent)
 
   # envex's own console route (deploy/compose.yaml: edge.service).
   @console "envex-console"
@@ -408,7 +409,8 @@ defmodule Envex.Connector.Import do
     {"external", %{"backend" => "#{scheme}#{b.host}:#{b.port}"}}
   end
 
-  defp skipped(o), do: o |> Map.take(~w(service weight)) |> Map.keys() |> Enum.sort()
+  defp skipped(o),
+    do: o |> Map.take(~w(service weight mirror mirror.percent)) |> Map.keys() |> Enum.sort()
 
   defp split(nil), do: []
 

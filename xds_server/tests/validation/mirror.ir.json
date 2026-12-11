@@ -1,0 +1,14 @@
+{
+  "entrypoints": [{ "name": "web", "port": 80 }],
+  "services": [
+    { "name": "app", "endpoints": [{ "address": "10.0.0.2", "port": 8080 }] },
+    { "name": "next", "endpoints": [{ "address": "10.0.0.3", "port": 8080 }] }
+  ],
+  "routes": [
+    { "name": "a", "hosts": ["a.test"], "service": "app",
+      "mirrors": [{ "service": "missing", "percent": 100 }, { "service": "app", "percent": 100 },
+                  { "service": "next", "percent": 0 }, { "service": "next", "percent": 101 }] },
+    { "name": "r", "hosts": ["r.test"], "redirect": { "host": "a.test", "code": 308 },
+      "mirrors": [{ "service": "next", "percent": 50 }] }
+  ]
+}

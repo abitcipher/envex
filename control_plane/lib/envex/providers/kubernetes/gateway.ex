@@ -15,7 +15,8 @@ defmodule Envex.Providers.Kubernetes.Gateway do
     in proportion to their `weight`. Another namespace's Service needs a
     **ReferenceGrant** there.
   * **Filters**: request/response header modifiers, `RequestRedirect` and
-    `URLRewrite` map to envex options; `RequestMirror` is ignored;
+    `URLRewrite` map to envex options; `RequestMirror` copies requests to
+    its Service (`edge.mirror`, with `percent` or `fraction`);
     `ExtensionRef` and unknown filters hold the rule back.
   * `edge.*` annotations on the HTTPRoute add envex options (rate limits,
     sign-in, ...); the spec wins where both say something.
@@ -29,7 +30,7 @@ defmodule Envex.Providers.Kubernetes.Gateway do
     another port follows the TCP listener rules.
   * A **GRPCRoute** is read the same way, to backends spoken to over
     HTTP/2 (`protocol=grpc`): a method match is a path (`/service/method`),
-    its filters are the header modifiers (and `RequestMirror`, ignored).
+    its filters are the header modifiers and `RequestMirror`.
   """
 
   alias Envex.Diagnostic
@@ -775,10 +776,20 @@ defmodule Envex.Providers.Kubernetes.Gateway do
     rule_name = "#{ctx.base}-#{ri}"
     dctx = [workload: ctx.where, route: rule_name]
 
-    with {:ok, filter_opts, kind, fdiags} <- filters(rule["filters"] || [], ctx.kind, dctx),
+    {mirror_fs, other_fs} =
+      Enum.split_with(rule["filters"] || [], &(&1["type"] == "RequestMirror"))
+
+    with {:ok, filter_opts, kind, fdiags} <- filters(other_fs, ctx.kind, dctx),
          {:ok, backends, bdiags, issues} <- backends(rule["backendRefs"] || [], kind, ctx, dctx),
          {:ok, timeout} <- timeout(get_in(rule, ["timeouts", "request"]), dctx) do
       {full_path, filter_opts} = Map.pop(filter_opts, "__full_path")
+
+      {mirror_entries, mirror_opts, mirror_diags, mirror_issues} =
+        mirrors(mirror_fs, kind, rule_name, ctx, dctx)
+
+      filter_opts = Map.merge(filter_opts, mirror_opts)
+      fdiags = fdiags ++ mirror_diags
+      issues = issues ++ mirror_issues
 
       filter_opts =
         if ctx.kind == :grpc, do: Map.put(filter_opts, "protocol", "grpc"), else: filter_opts
@@ -820,6 +831,8 @@ defmodule Envex.Providers.Kubernetes.Gateway do
           end
         end)
 
+      # Mirror services only when the rule is served.
+      entries = if entries == [], do: [], else: entries ++ mirror_entries
       {entries, fdiags ++ bdiags ++ mdiags, issues ++ mwhy}
     else
       {:error, ds} -> {[], ds, issues_of(ds)}
@@ -1018,9 +1031,6 @@ defmodule Envex.Providers.Kubernetes.Gateway do
         {:redirect, more} ->
           {:cont, {:ok, Map.merge(opts, more), :redirect, ds}}
 
-        {:ignore, why} ->
-          {:cont, {:ok, opts, kind, ds ++ [Diagnostic.warning(:gateway_unsupported, why, ctx)]}}
-
         {:error, why} ->
           {:halt,
            {:error, [Diagnostic.error(:gateway_unsupported, why <> "; rule held back", ctx)]}}
@@ -1102,15 +1112,88 @@ defmodule Envex.Providers.Kubernetes.Gateway do
     end
   end
 
-  defp filter("RequestMirror", _),
-    do: {:ignore, "RequestMirror is not supported; requests are not mirrored"}
-
   defp filter("ExtensionRef", f),
     do:
       {:error,
        "ExtensionRef #{get_in(f, ["extensionRef", "kind"])}/#{get_in(f, ["extensionRef", "name"])} is not supported (use edge.* annotations)"}
 
   defp filter(other, _), do: {:error, "filter #{inspect(other)} is not supported"}
+
+  # RequestMirror filters → host-less entries for their Services (services
+  # that only receive copies) and the rule's `mirror` option. A mirror that
+  # can't be used is a warning: the rule is served without it.
+  defp mirrors([], _kind, _rule_name, _ctx, _dctx), do: {[], %{}, [], []}
+
+  defp mirrors(_fs, :redirect, _rule_name, _ctx, dctx),
+    do:
+      {[], %{},
+       [
+         Diagnostic.warning(
+           :gateway_unsupported,
+           "RequestMirror on a redirect copies nothing; ignored",
+           dctx
+         )
+       ], []}
+
+  defp mirrors(fs, :forward, rule_name, ctx, dctx) do
+    fs
+    |> Enum.with_index()
+    |> Enum.reduce({[], [], [], []}, fn {f, i}, {es, names, ds, is} ->
+      m = f["requestMirror"] || %{}
+      ref = m["backendRef"] || %{}
+
+      case {mirror_percent(m), backends([ref], :forward, ctx, dctx)} do
+        {0, _} ->
+          {es, names, ds, is}
+
+        {pct, {:ok, [b], bds, bis}} ->
+          name = service_name("#{rule_name}-m#{i}")
+
+          options =
+            if ctx.kind == :grpc,
+              do: %{"service" => name, "protocol" => "grpc"},
+              else: %{"service" => name}
+
+          entry = %{
+            name: "#{rule_name}-m#{i}",
+            origin: "#{@kinds[ctx.kind].kind} #{ctx.ns}/#{ctx.name}",
+            created_at: ctx.created,
+            weights: nil,
+            namespace: b.ns,
+            service: b.svc,
+            port_ref: b.port,
+            source: "#{b.ns}/#{b.svc}",
+            options: options
+          }
+
+          {es ++ [entry], names ++ ["#{name}:#{pct}"], ds ++ bds, is ++ bis}
+
+        {_pct, {:error, bds, bis}} ->
+          why = "RequestMirror to #{ref["name"]}: no backend to copy requests to; not mirrored"
+
+          bds = Enum.reject(bds, &(&1.message =~ "rule not served"))
+          {es, names, ds ++ bds ++ [Diagnostic.warning(:gateway_backend, why, dctx)], is ++ bis}
+      end
+    end)
+    |> then(fn {es, names, ds, is} ->
+      opts = if names == [], do: %{}, else: %{"mirror" => Enum.join(names, ",")}
+      {es, opts, ds, is}
+    end)
+  end
+
+  # `percent` (0-100) or `fraction` (numerator/denominator); all by default.
+  defp mirror_percent(%{"percent" => p}) when is_integer(p), do: p |> max(0) |> min(100)
+
+  defp mirror_percent(%{"fraction" => %{"numerator" => n} = f}) when is_integer(n) do
+    d = f["denominator"] || 100
+
+    cond do
+      n <= 0 or not is_integer(d) or d <= 0 -> 0
+      true -> (n * 100 / d) |> round() |> max(1) |> min(100)
+    end
+  end
+
+  defp mirror_percent(_), do: 100
 
   defp header_modifier(m, prefix) do
     set =

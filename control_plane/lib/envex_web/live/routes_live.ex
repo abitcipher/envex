@@ -251,6 +251,20 @@ defmodule EnvexWeb.RoutesLive do
                     >
                       → {r.path_rewrite}
                     </.pill>
+                    <.pill
+                      :for={{svc, pct} <- r.mirrors}
+                      title={
+                        gettext(
+                          "Copies of requests go to %{service} (edge.mirror); visitors only get this route's answers",
+                          service: svc
+                        )
+                      }
+                    >
+                      <.icon name="hero-document-duplicate-mini" class="size-3" />
+                      {if pct < 100,
+                        do: gettext("copies %{pct}% → %{service}", pct: pct, service: svc),
+                        else: gettext("copies → %{service}", service: svc)}
+                    </.pill>
                     <.pill :if={r.timeout_ms > 0}>
                       {gettext("timeout %{ms} ms", ms: r.timeout_ms)}
                     </.pill>
@@ -273,7 +287,7 @@ defmodule EnvexWeb.RoutesLive do
                     <span
                       :if={
                         !r.https && !r.strip_prefix && r.timeout_ms == 0 && r.priority == 0 &&
-                          r.policy.names == [] && !r.policy.inline
+                          r.policy.names == [] && !r.policy.inline && r.mirrors == []
                       }
                       class="text-base-content/40"
                     >—</span>

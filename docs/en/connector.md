@@ -34,7 +34,7 @@ Blocks to put in between, when you need them:
 | **Transform** | Change request headers and query parameters, with values like `{client_ip}` |
 | **Middleware** | Your own Lua code or a Wasm plugin |
 | **Sign-in** | Basic auth, an identity provider (forward auth) or envex sign-in |
-| **Service** | Several containers load-balanced, the protocol (HTTP/2, gRPC), health checks, HTTPS to the app |
+| **Service** | Several containers load-balanced, the protocol (HTTP/2, gRPC), health checks, HTTPS to the app, copies of requests to another container |
 | **External** | An address outside Docker: `192.168.1.10:5000`, `https://…`, `host.docker.internal:3000` |
 | **Redirect** | Answer with a redirect instead of forwarding |
 | **TCP port**, **UDP port** | Non-HTTP routes, see [TCP and UDP](tcp-udp.md) |
@@ -44,6 +44,22 @@ a container into a domain backwards. Select a connection and press
 **Delete** to remove it.
 
 ![A selected block and its settings](../images/en/connector-detail.png)
+
+### Copies of requests (mirroring)
+
+To try a new version of an app with real traffic, without visitors
+noticing, use the **Service** block's square dot at the bottom. Connect it to
+the container (or External address) that should get the copies: the
+connection is drawn dashed and labelled "copies". Every request still goes
+to the service's own containers, and visitors only get their answers; the
+copy gets the same request, and its answer is thrown away. **Requests
+copied, %** in the Service's settings copies only a share of them.
+
+* The copies' `Host` header ends in `-shadow` (`shop.example.com-shadow`).
+* The copy receives real requests, with sign-ins and personal data. Only
+  use an app you would trust with the live traffic, and keep it from writing
+  to the production database.
+* Copies go to containers on the same server only.
 
 ## Checks on the blocks
 

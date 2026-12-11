@@ -53,14 +53,18 @@ defmodule Envex.Labels do
               match_method: nil,
               # Named policies, in order, then inline options (Envex.Policy).
               policies: [],
-              inline: nil
+              inline: nil,
+              # Copies of each request go to these services (their answers
+              # are ignored): [{service, percent | nil}]; nil = mirror_percent.
+              mirror: [],
+              mirror_percent: 100
   end
 
   @route_keys ~w(host port path path.exact path.regex strip_prefix service network protocol tls
                  tls.redirect timeout priority weight healthcheck.path policies
                  backend.tls backend.tls.servername backend.tls.insecure backend.host backend.path
                  redirect redirect.code redirect.scheme redirect.host redirect.port redirect.path
-                 redirect.prefix middlewares servers)
+                 redirect.prefix middlewares servers mirror mirror.percent)
 
   @doc "Whether `k` (without the prefix) is a route option."
   def route_key?(k),
@@ -237,7 +241,12 @@ defmodule Envex.Labels do
     ctx = [route: name]
 
     results = [
-      field(:hosts, kv["host"], &hosts/1, ctx, required: true),
+      # No host but a service name: a service without a route of its own
+      # (it can receive mirrored copies; the compiler checks one does).
+      if(kv["host"] == nil and kv["service"] != nil,
+        do: {:ok, :hosts, []},
+        else: field(:hosts, kv["host"], &hosts/1, ctx, required: true)
+      ),
       field(:port, kv["port"], &port/1, ctx),
       field(:path, path_value(kv), &path/1, ctx),
       field(:strip_prefix, kv["strip_prefix"], &bool/1, ctx),
@@ -262,6 +271,8 @@ defmodule Envex.Labels do
       field(:servers, kv["servers"], &server_names/1, ctx),
       field(:match_method, kv["match.method"], &method/1, ctx),
       matches(:match_headers, kv, "match.header.", ctx),
+      field(:mirror, kv["mirror"], &mirrors/1, ctx),
+      field(:mirror_percent, kv["mirror.percent"], &percent/1, ctx),
       matches(:match_query, kv, "match.query.", ctx),
       inline(kv, ctx)
     ]
@@ -270,7 +281,8 @@ defmodule Envex.Labels do
       [] ->
         spec = Enum.reduce(results, %Spec{name: name}, fn {:ok, f, v}, s -> Map.put(s, f, v) end)
 
-        case redirect_problem(spec, kv) || backend_tls_problem(spec) || backend_path_problem(spec) do
+        case redirect_problem(spec, kv) || backend_tls_problem(spec) || backend_path_problem(spec) ||
+               hostless_problem(spec) do
           nil -> {:ok, spec, warnings(spec, kv, ctx)}
           why -> {:error, [Diagnostic.error(:invalid_label, why, ctx)]}
         end
@@ -279,6 +291,19 @@ defmodule Envex.Labels do
         {:error, Enum.map(errors, fn {:error, d} -> d end)}
     end
   end
+
+  # A service without a host only receives mirrored copies: nothing that
+  # needs a route of its own.
+  defp hostless_problem(%{hosts: []} = spec) do
+    cond do
+      spec.redirect -> "a redirect needs a host"
+      spec.mirror != [] -> "mirror needs a host: a service without one has no requests to copy"
+      spec.tls -> "tls needs a host"
+      true -> nil
+    end
+  end
+
+  defp hostless_problem(_), do: nil
 
   defp warnings(spec, kv, ctx) do
     paths = Enum.count(~w(path path.exact path.regex), &Map.has_key?(kv, &1))
@@ -714,6 +739,45 @@ defmodule Envex.Labels do
     case Integer.parse(String.trim(v)) do
       {i, ""} -> {:ok, i}
       _ -> {:error, "must be an integer"}
+    end
+  end
+
+  # "app-next, recorder:10": services, each with its own share or nil.
+  defp mirrors(v) do
+    entries =
+      v |> String.split(",", trim: true) |> Enum.map(&String.trim/1) |> Enum.reject(&(&1 == ""))
+
+    Enum.reduce_while(entries, {:ok, []}, fn e, {:ok, acc} ->
+      {n, pct} =
+        case String.split(e, ":", parts: 2) do
+          [n, p] -> {String.trim(n), percent(p)}
+          [n] -> {n, {:ok, nil}}
+        end
+
+      cond do
+        match?({:error, _}, name(n)) ->
+          {:halt, {:error, "#{inspect(n)} is not a service name"}}
+
+        match?({:error, _}, pct) ->
+          {:halt, {:error, "#{e}: the share must be a percentage 1-100"}}
+
+        List.keymember?(acc, n, 0) ->
+          {:halt, {:error, "#{n} is named twice"}}
+
+        true ->
+          {:cont, {:ok, acc ++ [{n, elem(pct, 1)}]}}
+      end
+    end)
+    |> case do
+      {:ok, []} -> {:error, "name at least one service"}
+      other -> other
+    end
+  end
+
+  defp percent(v) do
+    case integer(String.trim_trailing(String.trim(v), "%")) do
+      {:ok, p} when p in 1..100 -> {:ok, p}
+      _ -> {:error, "must be a percentage 1-100"}
     end
   end
 

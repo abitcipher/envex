@@ -39,8 +39,20 @@ class Store<T> {
 const toFlowNodes = (doc: Doc): Node[] =>
   (doc.nodes ?? []).map(n => ({ id: n.id, type: n.type, position: n.position ?? { x: 0, y: 0 }, data: n.data ?? {} }))
 
-const toFlowEdges = (doc: Doc): Edge[] =>
-  (doc.edges ?? []).map(e => ({ id: e.id, source: e.source, target: e.target }))
+// A service's copies (its "mirror" handle) are drawn dashed, with a label.
+const MIRROR = "mirror"
+const flowEdge = (e: { id: string; source: string; target: string; sourceHandle?: string | null }): Edge =>
+  e.sourceHandle === MIRROR
+    ? { id: e.id, source: e.source, target: e.target, sourceHandle: MIRROR, label: t("copies"),
+        style: { strokeDasharray: "6 4" }, labelStyle: { fontSize: 11 } }
+    : { id: e.id, source: e.source, target: e.target }
+
+const toFlowEdges = (doc: Doc): Edge[] => (doc.edges ?? []).map(flowEdge)
+
+const docEdge = (e: Edge) =>
+  e.sourceHandle === MIRROR
+    ? { id: e.id, source: e.source, target: e.target, sourceHandle: MIRROR }
+    : { id: e.id, source: e.source, target: e.target }
 
 /** Only what the server reads; locked blocks are views, never saved. */
 function toDoc(nodes: Node[], edges: Edge[], viewport: Doc["viewport"]): Doc {
@@ -48,7 +60,7 @@ function toDoc(nodes: Node[], edges: Edge[], viewport: Doc["viewport"]): Doc {
   const ids = new Set(kept.map(n => n.id))
   return {
     nodes: kept.map(n => ({ id: n.id, type: n.type as BlockType, position: n.position, data: n.data as any })),
-    edges: edges.filter(e => ids.has(e.source) && ids.has(e.target)).map(e => ({ id: e.id, source: e.source, target: e.target })),
+    edges: edges.filter(e => ids.has(e.source) && ids.has(e.target)).map(docEdge),
     viewport,
   }
 }
@@ -271,12 +283,16 @@ function Editor({ doc, rev, store, allowed, api, docs }: Props) {
 
   const isValidConnection: IsValidConnection = useCallback(c => {
     if (c.source === c.target) return false
-    if (!(allowed[typeOf(c.source)] ?? []).includes(typeOf(c.target))) return false
+    const copies = c.sourceHandle === MIRROR
+    const to = typeOf(c.target)
+    if (copies ? !(typeOf(c.source) === "service" && (to === "container" || to === "external"))
+      : !(allowed[typeOf(c.source)] ?? []).includes(to)) return false
+    // One connection per pair of blocks, copies or not.
     return !rf.getEdges().some(e => e.source === c.source && e.target === c.target)
   }, [allowed, typeOf, rf])
 
   const onConnect = useCallback((c: Connection) =>
-    setEdges(es => addEdge({ ...c, id: newId("edge") }, es)), [setEdges])
+    setEdges(es => addEdge(flowEdge({ ...c, id: newId("edge") }), es)), [setEdges])
 
   // A connection dropped anywhere on a block (not only on its dot) connects
   // to it, when that connection is allowed.
@@ -286,7 +302,7 @@ function Editor({ doc, rev, store, allowed, api, docs }: Props) {
     const el = document.elementFromPoint(point.clientX, point.clientY)?.closest<HTMLElement>(".react-flow__node")
     const target = el?.dataset.id
     if (!target) return
-    const c = { source: state.fromNode.id, target, sourceHandle: null, targetHandle: null }
+    const c = { source: state.fromNode.id, target, sourceHandle: state.fromHandle?.id ?? null, targetHandle: null }
     if (isValidConnection(c as any)) onConnect(c)
   }, [isValidConnection, onConnect])
 

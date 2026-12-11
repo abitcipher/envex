@@ -19,7 +19,7 @@ wait_for() {
   until [[ $(code "$1" "${4:-/}") == "$2" ]]; do (( $(date +%s) < deadline )) || return 1; sleep 0.02; done
   echo $(( ($(date +%s%N) - t0) / 1000000 ))
 }
-cleanup() { docker rm -f envex-e2e-probe envex-e2e-held envex-e2e-policy envex-e2e-auth envex-e2e-fa envex-e2e-si envex-e2e-si-ops envex-e2e-tls-insecure envex-e2e-tls-verify envex-e2e-pt envex-e2e-cx envex-e2e-act envex-e2e-rw envex-e2e-redir envex-e2e-tf envex-e2e-tcp envex-e2e-tcp-pub envex-e2e-udp envex-e2e-udp-pub envex-e2e-mw envex-e2e-wasm envex-e2e-wasm-after envex-e2e-srv envex-e2e-srv2 envex-e2e-envoy2 >/dev/null 2>&1 || true; docker network rm envex-e2e-app >/dev/null 2>&1 || true; rm -f deploy/routes/e2e-file.yaml deploy/routes/e2e-broken.yaml deploy/routes/e2e-internal.yaml; demo_down; if [[ -n ${cx_added:-} ]]; then cx_rpc "$cx_del" >/dev/null || true; fi; if [[ -n ${si_user:-} ]]; then rpc "$si_user_del" >/dev/null || true; fi; }
+cleanup() { docker rm -f envex-e2e-probe envex-e2e-held envex-e2e-policy envex-e2e-auth envex-e2e-fa envex-e2e-si envex-e2e-si-ops envex-e2e-tls-insecure envex-e2e-tls-verify envex-e2e-pt envex-e2e-cx envex-e2e-act envex-e2e-rw envex-e2e-redir envex-e2e-tf envex-e2e-mr envex-e2e-mirror envex-e2e-tcp envex-e2e-tcp-pub envex-e2e-udp envex-e2e-udp-pub envex-e2e-mw envex-e2e-wasm envex-e2e-wasm-after envex-e2e-srv envex-e2e-srv2 envex-e2e-envoy2 >/dev/null 2>&1 || true; docker network rm envex-e2e-app >/dev/null 2>&1 || true; rm -f deploy/routes/e2e-file.yaml deploy/routes/e2e-broken.yaml deploy/routes/e2e-internal.yaml; demo_down; if [[ -n ${cx_added:-} ]]; then cx_rpc "$cx_del" >/dev/null || true; fi; if [[ -n ${si_user:-} ]]; then rpc "$si_user_del" >/dev/null || true; fi; }
 trap cleanup EXIT
 
 demo_was_up=$(docker ps -q --filter label=com.docker.compose.project=envex-demo | head -1)
@@ -323,6 +323,30 @@ req=$(grep -m1 '^GET ' <<<"$body")
 [[ $req == *"db=db2"* && $req == *"keep=2"* && $req != *"debug"* ]] || fail "transforms: query not rewritten: $req"
 docker rm -f envex-e2e-tf >/dev/null
 ok "transforms: {client_ip} header, query parameter from a header, one removed, literal % kept"
+
+# Request mirroring: a copy of each request goes to a container without a
+# host (it logs what it gets and answers 500); visitors only get the route's
+# own answers, and the copy's Host ends in -shadow.
+mirror_srv='import http.server as h
+class H(h.BaseHTTPRequestHandler):
+    def do_GET(s):
+        print(s.headers["Host"], s.path, flush=True); s.send_response(500); s.end_headers()
+    def log_message(s, *a): pass
+h.HTTPServer(("", 80), H).serve_forever()'
+docker run -d --name envex-e2e-mirror --network envex_edge -l edge.enable=true -l edge.service=e2e-mirror -l edge.port=80 \
+  python:3-alpine python -c "$mirror_srv" >/dev/null
+docker run -d --name envex-e2e-mr --network envex_edge -l edge.enable=true -l "edge.host=mr.$DOMAIN" -l edge.port=80 \
+  -l edge.mirror=e2e-mirror traefik/whoami >/dev/null
+wait_for "mr.$DOMAIN" 200 15 >/dev/null || fail "mirroring: route not served"
+for i in $(seq 1 30); do
+  [[ $(curl -s -o /dev/null -w '%{http_code}' -H "Host: mr.$DOMAIN" "http://127.0.0.1/mirror-check?n=$i") == 200 ]] \
+    || fail "mirroring: the visitor didn't get the route's own answer"
+  docker logs envex-e2e-mirror 2>&1 | grep -q "^mr.$DOMAIN-shadow /mirror-check?n=" && break
+  sleep 0.5
+done
+docker logs envex-e2e-mirror 2>&1 | grep -q "^mr.$DOMAIN-shadow /mirror-check?n=" || fail "mirroring: no copy reached the mirror"
+docker rm -f envex-e2e-mr envex-e2e-mirror >/dev/null
+ok "mirroring: the copy gets the request (Host mr.$DOMAIN-shadow), the visitor gets the route's 200"
 
 # TCP routes: Envoy forwards a port as plain TCP (here to whoami, so curl
 # can check it). Internal: reached from a container as envoy:<port>; an

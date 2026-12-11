@@ -88,7 +88,8 @@ defmodule Envex.Compiler do
         {svc, route, ds}, {ss, rs, dd} -> {List.wrap(svc) ++ ss, [route | rs], dd ++ ds}
       end)
 
-    {routes, conflict_diags} = resolve_conflicts(Enum.reverse(routes))
+    {services, routes, mirror_diags} = mirrors(services, Enum.reverse(routes), groups)
+    {routes, conflict_diags} = resolve_conflicts(routes)
 
     certs = Keyword.get(opts, :certificates, %{})
 
@@ -130,7 +131,8 @@ defmodule Envex.Compiler do
       snapshot: snapshot,
       diagnostics:
         diags ++
-          registry_diags ++ group_diags ++ conflict_diags ++ tls_diags ++ tcp_diags ++ udp_diags,
+          registry_diags ++
+          group_diags ++ mirror_diags ++ conflict_diags ++ tls_diags ++ tcp_diags ++ udp_diags,
       tls_hosts: tls_hosts,
       policies: policy_view(registry, groups),
       held: held
@@ -468,7 +470,7 @@ defmodule Envex.Compiler do
   # Fields that must agree across replicas; the oldest replica wins.
   @route_fields ~w(hosts path strip_prefix protocol timeout_ms priority healthcheck_path tls tls_redirect policies inline
                    backend_tls backend_tls_servername backend_tls_insecure backend_host backend_path
-                   redirect redirect_code match_headers match_query match_method)a
+                   redirect redirect_code match_headers match_query match_method mirror mirror_percent)a
 
   defp build_service(name, [leader | _] = cands, registry, mw_registry) do
     spec = leader.spec
@@ -500,6 +502,10 @@ defmodule Envex.Compiler do
            {:ok, {lua, wasm, servers}} <- resolve_middlewares(spec, mw_registry, base_servers),
            do: {:ok, policy, lua, wasm, servers}
          ) do
+      # No host: a service only (it receives mirrored copies), no route.
+      {:ok, _policy, _lua, _wasm, _servers} when spec.hosts == [] ->
+        {service, nil, mismatch ++ not_ready_diags}
+
       {:ok, policy, lua, wasm, servers} ->
         attributes =
           %{"route" => spec.name}
@@ -525,6 +531,11 @@ defmodule Envex.Compiler do
           headers: Enum.map(spec.match_headers, &value_match/1),
           query: Enum.map(spec.match_query, &value_match/1),
           method: spec.match_method || "",
+          # Checked against the services there are (mirrors/3).
+          mirrors:
+            for {t, pct} <- spec.mirror do
+              %IR.RouteMirror{service: t, percent: pct || spec.mirror_percent}
+            end,
           # A remote server's containers are served by that server only;
           # Wasm routes only by servers that have the modules.
           servers: servers,
@@ -550,6 +561,64 @@ defmodule Envex.Compiler do
 
         {service, nil, mismatch ++ not_ready_diags ++ held}
     end
+  end
+
+  # ── mirroring ──────────────────────────────────────────────────────────────
+
+  # Mirrors go to HTTP services that exist (not the route's own): an unknown
+  # name is a warning and sends no copies, the route itself is served (a
+  # missing copy weakens nothing). Services without a host exist only to
+  # receive copies: one that no route mirrors to is an error, as a missing
+  # host has always been, and is left out.
+  defp mirrors(services, routes, groups) do
+    names = MapSet.new(services, & &1.name)
+    by_name = Map.new(groups)
+
+    {routes, diags} =
+      Enum.map_reduce(routes, [], fn {r, age}, acc ->
+        {keep, unknown} =
+          Enum.split_with(
+            r.mirrors,
+            &(MapSet.member?(names, &1.service) and &1.service != r.service)
+          )
+
+        ds =
+          for m <- unknown do
+            why =
+              if m.service == r.service,
+                do: "mirror #{m.service} is this route's own service; no copies sent",
+                else: "mirror #{m.service} is not a service here; no copies sent"
+
+            [leader | _] = Map.fetch!(by_name, r.name)
+
+            Diagnostic.warning(:mirror_unknown, why,
+              route: leader.spec.name,
+              workload: leader.workload.name
+            )
+          end
+
+        {{%{r | mirrors: keep}, age}, acc ++ ds}
+      end)
+
+    used = for {r, _} <- routes, m <- r.mirrors, into: MapSet.new(), do: m.service
+
+    hostless =
+      for {name, [leader | _]} <- groups, leader.spec.hosts == [], into: %{}, do: {name, leader}
+
+    unused = for {name, leader} <- hostless, not MapSet.member?(used, name), do: {name, leader}
+
+    unused_diags =
+      for {name, leader} <- unused do
+        Diagnostic.error(
+          :missing_label,
+          "host is required (without one, service #{name} only receives mirrored copies, and no route mirrors to it)",
+          workload: leader.workload.name,
+          route: leader.spec.name
+        )
+      end
+
+    drop = MapSet.new(unused, &elem(&1, 0))
+    {Enum.reject(services, &MapSet.member?(drop, &1.name)), routes, diags ++ unused_diags}
   end
 
   # ── middleware ─────────────────────────────────────────────────────────────

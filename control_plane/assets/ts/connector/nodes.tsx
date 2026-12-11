@@ -112,6 +112,10 @@ export const Block = memo(function Block({ id, type, data, selected }: NodeProps
         <p className="border-t border-error/30 bg-error/5 px-3 py-1.5 text-xs text-error">{errors[0].message}</p>
       )}
       {spec.hasOut && <Handle type="source" position={Position.Right} className={handle} />}
+      {type === "service" && (
+        <Handle type="source" id="mirror" position={Position.Bottom} title={t("Copies of requests: connect a container or server that gets a copy of each request (its answers are ignored)")}
+          className="!size-3 !rounded-sm !border-2 !border-dashed !border-base-content/60 !bg-base-100" />
+      )}
     </div>
   )
 })

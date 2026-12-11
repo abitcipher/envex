@@ -4,7 +4,8 @@
 export type BlockType = "domain" | "path" | "policy" | "auth" | "service" | "container" | "external" | "redirect" | "transform" | "tcp" | "udp" | "middleware"
 
 export interface DocNode { id: string; type: BlockType; position: { x: number; y: number }; data: Record<string, any> }
-export interface DocEdge { id: string; source: string; target: string }
+/** `sourceHandle: "mirror"`: a service's copies of requests (Graph moduledoc). */
+export interface DocEdge { id: string; source: string; target: string; sourceHandle?: string }
 export interface Doc { nodes?: DocNode[]; edges?: DocEdge[]; viewport?: { x: number; y: number; zoom: number } }
 
 /** Which block may connect to which (Graph.allowed_next/0). */

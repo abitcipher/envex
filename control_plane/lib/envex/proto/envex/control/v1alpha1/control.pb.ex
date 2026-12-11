@@ -323,6 +323,19 @@ defmodule Envex.Control.V1alpha1.Route do
   field(:headers, 20, repeated: true, type: Envex.Control.V1alpha1.ValueMatch)
   field(:query, 21, repeated: true, type: Envex.Control.V1alpha1.ValueMatch)
   field(:method, 22, type: :string)
+  field(:mirrors, 23, repeated: true, type: Envex.Control.V1alpha1.RouteMirror)
+end
+
+defmodule Envex.Control.V1alpha1.RouteMirror do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "envex.control.v1alpha1.RouteMirror",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field(:service, 1, type: :string)
+  field(:percent, 2, type: :uint32)
 end
 
 defmodule Envex.Control.V1alpha1.ValueMatch do

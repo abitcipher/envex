@@ -258,9 +258,17 @@ message Route {
   repeated ValueMatch headers = 20; // names lower case
   repeated ValueMatch query = 21; // query parameters
   string method = 22; // upper case; "" = any
+  // Copies of each request sent to other services; their answers are
+  // ignored (the client gets this route's). Empty = none.
+  repeated RouteMirror mirrors = 23;
 }
 
 // One request header or query parameter a route requires.
+message RouteMirror {
+  string service = 1; // Service.name
+  uint32 percent = 2; // share of requests copied, 1..100
+}
+
 message ValueMatch {
   string name = 1;
   string value = 2;

@@ -37,6 +37,25 @@ defmodule Envex.Providers.FileTest do
   defp service(r, name), do: Enum.find(r.snapshot.services, &(&1.name == name))
 
   describe "Parser → Compiler" do
+    test "mirror: copies to a route without a host, which is a service only" do
+      yaml = """
+      routes:
+        app:
+          host: app.test
+          backends: 10.0.0.2:80
+          mirror: [next]
+          mirror.percent: 20
+        next:
+          backends: 10.0.0.3:80
+      """
+
+      {r, []} = compile([{"a.yaml", yaml}])
+      assert r.diagnostics == []
+      assert Enum.map(r.snapshot.routes, & &1.name) == ["app"]
+      assert [%{service: "next", percent: 20}] = route(r, "app").mirrors
+      assert [%{address: "10.0.0.3"}] = service(r, "next").endpoints
+    end
+
     test "file routes compile like containers: replicas, policies, nested options" do
       {r, []} = compile([{"a.yaml", @yaml}], %{"immich.lan" => ["10.1.2.3"]})
       assert Enum.map(r.diagnostics, & &1.code) == [:certificate_pending]

@@ -222,6 +222,8 @@ defmodule Envex.Console do
         # Envex.Providers.Kubernetes: the Ingress (namespace/name) it came from.
         kubernetes: kubernetes_origin(r.origin),
         path_rewrite: r.path_rewrite,
+        # [{service, percent}]: copies of requests, answers ignored.
+        mirrors: Enum.map(r.mirrors, &{&1.service, &1.percent}),
         middlewares: r.middlewares,
         redirect: r.redirect && redirect_label(r.redirect),
         backend_tls:

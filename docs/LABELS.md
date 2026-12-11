@@ -41,6 +41,38 @@ labels:
 | `edge.redirect.scheme`, `.host`, `.port`, `.path`, `.prefix` | — | A redirect that changes only these parts and keeps the rest of the request's URL (instead of `edge.redirect`, not with it). `.path` replaces the whole path; `.prefix` only the matched prefix (`edge.path=/old`, `.prefix=/new`: `/old/a` → `/new/a`). Example: `edge.redirect.scheme=https` |
 | `edge.redirect.code` | `308` | `301`, `302`, `303`, `307` or `308`. 308 and 307 keep the request method (a POST stays a POST) |
 | `edge.backend.path` | — | Path sent to the backend instead of the matched one: with `edge.path=/anower`, `/route123` sends `/anower/x` as `/route123/x`. For an exact path, the whole path. `strip_prefix=true` is `backend.path=/`; not with regex paths |
+| `edge.mirror` | — | Send a copy of each request to these services (comma-separated), e.g. a new version tested with real traffic. Visitors only get this route's answers; the copies' answers are ignored. `name:10` copies 10 % of requests to that one. See "Request mirroring" below |
+| `edge.mirror.percent` | `100` | Share of requests copied, for the names in `edge.mirror` without their own |
+
+### Request mirroring
+
+A container that should only receive copies names its service and no host:
+
+```yaml
+services:
+  app:
+    labels:
+      edge.enable: "true"
+      edge.host: app.example.com
+      edge.mirror: app-next          # every request is also sent to app-next
+  app-next:
+    labels:
+      edge.enable: "true"
+      edge.service: app-next         # no edge.host: copies only
+```
+
+* The copies' `Host` header gets `-shadow` added (`app.example.com-shadow`),
+  so the copy can tell it's one; Envoy doesn't wait for their answers.
+* A service without a host that nothing mirrors to is an error, as a
+  missing host always was. A mirror naming an unknown service is a
+  warning: the route is served, without copies.
+* Copies go only to backends on the same server. A mirror to a service on
+  another server (through the tunnel) is left out, so a copy can never
+  reach the route's own service there.
+* Mirroring changes nothing for visitors, but the copy gets real requests,
+  sign-ins and personal data included. Only mirror to an app you would
+  trust with the live traffic, and keep it from writing to the production
+  database.
 
 ## Named form: several routes per container
 
@@ -274,6 +306,9 @@ For services that aren't containers on `envex_edge` (a NAS, a VM, a service
 on the Docker host itself), put YAML files in `deploy/routes/` on the server
 (`*.yaml` or `*.yml`; mounted read-only into the control plane as
 `ENVEX_FILE_DIR`). envex reads them within 2 seconds, with no restart needed.
+
+A route without `host` is a service that only receives copies: another
+route's `mirror: [its name]` sends them (see "Request mirroring").
 
 ```yaml
 routes:

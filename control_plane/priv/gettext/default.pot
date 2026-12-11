@@ -4142,3 +4142,38 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "These addresses would stop working: confirm them first."
 msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Connect the square dot under this block to a container or server: it gets a copy of each request (or of this share of them) to test a new version with real traffic. Visitors only get this service's answers. Envoy adds -shadow to the copies' Host header."
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "Copies of requests go to %{service} (edge.mirror); visitors only get this route's answers"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Copies of requests: connect a container or server that gets a copy of each request (its answers are ignored)"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Requests copied, %"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "copies"
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "copies %{pct}% → %{service}"
+msgstr ""
+
+#: lib/envex_web/live/routes_live.ex
+#, elixir-autogen, elixir-format
+msgid "copies → %{service}"
+msgstr ""

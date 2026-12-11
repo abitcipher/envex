@@ -1,0 +1,6 @@
+routes[0].mirrors[0].service: unknown service "missing"
+routes[0].mirrors[1].service: is the route's own service
+routes[0].mirrors[2].percent: must be 1-100
+routes[0].mirrors[3].service: mirrored twice
+routes[0].mirrors[3].percent: must be 1-100
+routes[1].mirrors: a redirect route has nothing to copy

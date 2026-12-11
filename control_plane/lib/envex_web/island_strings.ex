@@ -144,6 +144,7 @@ defmodule EnvexWeb.IslandStrings do
       "see Certificates" => gettext("see Certificates"),
       "Automatic certificates are off on this server (ENVEX_ACME_DIRECTORY)." =>
         gettext("Automatic certificates are off on this server (ENVEX_ACME_DIRECTORY)."),
+      "copies" => gettext("copies"),
       "Import failed." => gettext("Import failed."),
       "Route %{name} drawn into the draft. Apply to let the Connector manage it." =>
         gettext("Route %{name} drawn into the draft. Apply to let the Connector manage it.",
@@ -312,6 +313,11 @@ defmodule EnvexWeb.IslandStrings do
       "Only for self-signed certificates" => gettext("Only for self-signed certificates"),
       "Host header" => gettext("Host header"),
       "Leave empty to pass the visitor's" => gettext("Leave empty to pass the visitor's"),
+      "Requests copied, %" => gettext("Requests copied, %"),
+      "Connect the square dot under this block to a container or server: it gets a copy of each request (or of this share of them) to test a new version with real traffic. Visitors only get this service's answers. Envoy adds -shadow to the copies' Host header." =>
+        gettext(
+          "Connect the square dot under this block to a container or server: it gets a copy of each request (or of this share of them) to test a new version with real traffic. Visitors only get this service's answers. Envoy adds -shadow to the copies' Host header."
+        ),
       "Container or compose service" => gettext("Container or compose service"),
       "choose…" => gettext("choose…"),
       "%{name} (not running)" => gettext("%{name} (not running)", name: "%{name}"),
@@ -421,6 +427,10 @@ defmodule EnvexWeb.IslandStrings do
         gettext("Envoy can't reach this container yet: connect it to the edge network"),
       "Connect" => gettext("Connect"),
       "not on envex_edge" => gettext("not on envex_edge"),
+      "Copies of requests: connect a container or server that gets a copy of each request (its answers are ignored)" =>
+        gettext(
+          "Copies of requests: connect a container or server that gets a copy of each request (its answers are ignored)"
+        ),
       "Draw this route as blocks; once applied, the Connector manages it and its labels or file entry are ignored" =>
         gettext(
           "Draw this route as blocks; once applied, the Connector manages it and its labels or file entry are ignored"

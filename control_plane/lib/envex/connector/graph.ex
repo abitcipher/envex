@@ -18,7 +18,8 @@ defmodule Envex.Connector.Graph do
     * `auth`      `kind`: `basic` (`users`: name → hash, `realm`),
                   `forward` (`url`, `response_headers`), `signin`
     * `service`   `protocol`, `healthcheck_path`, `backend_tls`,
-                  `servername`, `insecure`, `backend_host`
+                  `servername`, `insecure`, `backend_host`, `mirror_percent`
+                  (share of requests copied by its "copies" connections)
     * `container` `container` (a container name or compose service), `port`
     * `external`  `backend` (`[http://]host:port` or `https://host[:port]`)
     * `redirect`  `url` (where to send the client), `code` (301/302/307/308)
@@ -32,6 +33,11 @@ defmodule Envex.Connector.Graph do
   any path means path `/`), runs through policy/auth blocks in order, and
   ends at one service or directly at endpoints (container/external). Every
   other connection is a problem on the block where it starts.
+
+  A service's connections from its `mirror` handle (`sourceHandle`) go to
+  the containers / external servers that get a copy of each request; their
+  answers are ignored. They become a route without a host,
+  `cx-<service id>-mirror`, that the service's routes mirror to.
 
   Each route comes out as label options (the same keys as labels and route
   files) plus its targets, so the rest of envex treats it like any other
@@ -78,21 +84,32 @@ defmodule Envex.Connector.Graph do
   @spec compile(map()) :: {[route()], [Diagnostic.t()]}
   def compile(%{} = doc) do
     nodes = Map.new(list(doc["nodes"]), &{to_string(&1["id"]), &1})
-    edges = for e <- list(doc["edges"]), do: {to_string(e["source"]), to_string(e["target"])}
+
+    all_edges =
+      for e <- list(doc["edges"]),
+          do: {to_string(e["source"]), to_string(e["target"]), e["sourceHandle"] == "mirror"}
+
+    {mirror_edges, plain} = Enum.split_with(all_edges, &elem(&1, 2))
+    edges = for {s, t, _} <- plain, do: {s, t}
 
     # Routing only follows connections between existing blocks; a dangling
     # one is reported on its own (check_edge).
-    out =
-      edges
+    group = fn es ->
+      es
       |> Enum.filter(fn {s, t} -> Map.has_key?(nodes, s) and Map.has_key?(nodes, t) end)
       |> Enum.uniq()
       |> Enum.group_by(&elem(&1, 0), &elem(&1, 1))
+    end
+
+    out = group.(edges)
+    copies = group.(for {s, t, _} <- mirror_edges, do: {s, t})
 
     block_diags =
       for {id, n} <- nodes, d <- check_block(id, n), do: d
 
     edge_diags =
-      for {s, t} <- edges, d <- check_edge(nodes, s, t), do: d
+      for({s, t} <- edges, d <- check_edge(nodes, s, t), do: d) ++
+        for {s, t, _} <- mirror_edges, d <- check_mirror_edge(nodes, s, t), do: d
 
     {routes, route_diags} =
       nodes
@@ -103,6 +120,7 @@ defmodule Envex.Connector.Graph do
       |> Enum.split_with(&match?({:ok, _}, &1))
 
     routes = Enum.map(routes, &elem(&1, 1))
+    {routes, mirror_routes} = mirrors(routes, nodes, copies)
 
     {tcp, tcp_diags} =
       nodes
@@ -111,7 +129,7 @@ defmodule Envex.Connector.Graph do
       |> Enum.map(fn {id, n} -> tcp_route(id, nodes, out, String.to_existing_atom(n["type"])) end)
       |> Enum.split_with(&match?({:ok, _}, &1))
 
-    {routes ++ Enum.map(tcp, &elem(&1, 1)),
+    {routes ++ mirror_routes ++ Enum.map(tcp, &elem(&1, 1)),
      block_diags ++ edge_diags ++ Enum.flat_map(route_diags ++ tcp_diags, &elem(&1, 1))}
   end
 
@@ -214,6 +232,56 @@ defmodule Envex.Connector.Graph do
     if Enum.any?(ts, &is_nil/1),
       do: {:error, []},
       else: {:ok, ts}
+  end
+
+  # ── mirrors ────────────────────────────────────────────────────────────────
+
+  # Each service with "copies" connections: one host-less route to those
+  # endpoints, and its routes mirror to it. A copy target with its own
+  # problem (no container chosen) sends nothing; the route is served.
+  defp mirrors(routes, nodes, copies) do
+    by_service =
+      for {svc, eps} <- copies,
+          nodes[svc]["type"] == "service",
+          eps = Enum.filter(eps, &(nodes[&1]["type"] in @endpoints)),
+          eps != [],
+          {:ok, targets} <- [targets(eps, nodes)],
+          into: %{} do
+        name = "cx-" <> slug(svc) <> "-mirror"
+        d = data(nodes[svc])
+
+        {svc,
+         %{
+           name: name,
+           options: %{"service" => name} |> put("protocol", str(d["protocol"])),
+           targets: targets,
+           nodes: [svc | eps],
+           percent: int(d["mirror_percent"])
+         }}
+      end
+
+    routes =
+      Enum.map(routes, fn r ->
+        case Enum.find(r.nodes, &Map.has_key?(by_service, &1)) do
+          nil ->
+            r
+
+          svc ->
+            m = by_service[svc]
+            pct = if m.percent in 1..99, do: ":#{m.percent}", else: ""
+            %{r | options: Map.put(r.options, "mirror", m.name <> pct)}
+        end
+      end)
+
+    used =
+      for r <- routes, m = r.options["mirror"], into: MapSet.new(), do: hd(String.split(m, ":"))
+
+    {routes,
+     for(
+       {_, m} <- Enum.sort(by_service),
+       MapSet.member?(used, m.name),
+       do: Map.delete(m, :percent)
+     )}
   end
 
   # ── options ────────────────────────────────────────────────────────────────
@@ -570,6 +638,22 @@ defmodule Envex.Connector.Graph do
 
       nodes[t]["type"] not in Map.get(@next, nodes[s]["type"], []) ->
         [problem(s, "#{nodes[s]["type"]} can't connect to #{nodes[t]["type"]}")]
+
+      true ->
+        []
+    end
+  end
+
+  defp check_mirror_edge(nodes, s, t) do
+    cond do
+      not Map.has_key?(nodes, s) or not Map.has_key?(nodes, t) ->
+        [problem(s, "a connection to a block that no longer exists")]
+
+      nodes[s]["type"] != "service" ->
+        [problem(s, "only a service sends copies of requests")]
+
+      nodes[t]["type"] not in @endpoints ->
+        [problem(s, "copies go to a container or an external server, not #{nodes[t]["type"]}")]
 
       true ->
         []

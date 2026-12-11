@@ -319,7 +319,7 @@ testable before any Elixir exists.
 | **14** | **Kubernetes**: provider reading Ingresses, Services and EndpointSlices (14.1 ✅) · Ingress details: default backend, host-less rules, Prefix paths, TLS Secrets, status (14.2 ✅) · Helm chart, read-only RBAC, kind e2e (14.3 ✅) · console (14.4 ✅) · guide docs/KUBERNETES.md (14.5 ✅; the k3s live test was skipped, the kind e2e covers the chart) — PHASE 14 COMPLETE. See "Phase 14" below | An Ingress with `ingressClassName: envex` is routed to its pods with the same `edge.*` options as a container. |
 | **15** ✅ | **Gateway API**: header, query and method matches for every route (15.1 ✅) · HTTPRoutes of envex's Gateways, filters, weights, ReferenceGrants (15.2 ✅) · status writes and listener certificates (15.3 ✅) · Helm RBAC, GatewayClass, kind e2e (15.4 ✅) · console and docs (15.5 ✅) — PHASE 15 COMPLETE. See "Phase 15" below | An HTTPRoute attached to an envex Gateway is served with its matches and filters, and `kubectl describe` shows why one isn't. |
 | **16** ✅ | **Gateway API, part 2**: CRDs installed or removed while envex runs (16.1 ✅) · GRPCRoute (16.2 ✅) · TCPRoute (16.3 ✅) · header, query and method matches in the Connector (16.4 ✅) · chart, kind e2e, console and docs (16.5 ✅). See "Phase 16" below | A GRPCRoute or TCPRoute attached to an envex Gateway is served; CRDs installed later are picked up without a restart. |
-| **17** | **Edge protocols**: TLS passthrough by SNI (17.1 ✅) · TLSRoute (17.2 ✅) · UDP routes and UDPRoute (17.3 ✅) · request mirroring and RequestMirror (17.4, IN PLAN) · chart, kind e2e and docs (17.5, IN PLAN). See "Phase 17" below | An app holding its own certificate is reached on 443 next to envex's sites; UDP services and mirrored traffic work from labels, route files, the Connector and Kubernetes. |
+| **17** | **Edge protocols**: TLS passthrough by SNI (17.1 ✅) · TLSRoute (17.2 ✅) · UDP routes and UDPRoute (17.3 ✅) · request mirroring and RequestMirror (17.4 ✅) · chart, kind e2e and docs (17.5, IN PLAN). See "Phase 17" below | An app holding its own certificate is reached on 443 next to envex's sites; UDP services and mirrored traffic work from labels, route files, the Connector and Kubernetes. |
 | **18** ✅ | **Install and user docs**: release images on ghcr.io (18.1) · Debian/Ubuntu package (18.2) · package tests and GitHub Release (18.3) · user guide in English with screenshots (18.4) · Ukrainian guide (18.5). See "Phase 18" below | `apt install ./envex_*.deb`, a setup wizard, and a guide in English and Ukrainian covering the main features. |
 
 ---
@@ -595,9 +595,22 @@ clusters).
    VPS e2e: echo server behind envoy:15999/udp (the TCP check's port
    number), allow-list drops; kind e2e: UDPRoute from a client pod to the
    published port, then an allow-list that drops it.
-4. **IN PLAN** (set aside 2026-12-10, after installation and user docs).
-   **Request mirroring**: `edge.mirror`, HTTPRoute `RequestMirror`, the
-   Connector's Service block.
+4. ✅ **Request mirroring.** `Route.mirrors` (`RouteMirror`: service,
+   percent) → Envoy `request_mirror_policies` (answers ignored; Host gets
+   `-shadow`). Labels `edge.mirror` (`name` or `name:percent`, comma-
+   separated) and `edge.mirror.percent`; a route without a host but with
+   `edge.service` is a service that only receives copies (an error if
+   nothing mirrors to it). Unknown or own service: warning, no copies.
+   Route files: a route without `host` (its name is the service);
+   HTTPRoute/GRPCRoute `RequestMirror` (`percent`, `fraction`; its
+   backendRef → host-less entry `<rule>-m<i>`); Connector: the Service
+   block's "copies" handle (`sourceHandle: mirror`, dashed edge) and
+   `mirror_percent` → route `cx-<service>-mirror`; Import lists `mirror`
+   as skipped. Per server (view.rs) mirrors to tunnelled services are
+   dropped: the far end picks the service from the route's header, so a
+   copy would reach the route's own service. Routes page shows copies.
+   VPS e2e: a python mirror logs `<host>-shadow` while the visitor gets
+   the route's 200.
 5. **IN PLAN.** **Chart, kind e2e and docs.**
 
 ### Phase 16: Gateway API, part 2 (2026-12-10)

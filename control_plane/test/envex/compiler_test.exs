@@ -183,6 +183,80 @@ defmodule Envex.CompilerTest do
     end
   end
 
+  describe "edge.mirror" do
+    test "copies go to a host-less service; the client gets the route's answer" do
+      r =
+        Compiler.compile([
+          w("app", %{"edge.host" => "a.test", "edge.port" => "80", "edge.mirror" => "app-next"},
+            group: "app"
+          ),
+          w("app-next", %{"edge.service" => "app-next", "edge.port" => "80"},
+            group: "app-next",
+            ip: "10.0.0.3"
+          ),
+          w(
+            "rec",
+            %{
+              "edge.host" => "rec.test",
+              "edge.port" => "9000",
+              "edge.mirror" => "app-next, app:50",
+              "edge.mirror.percent" => "10%"
+            },
+            group: "rec",
+            ip: "10.0.0.4"
+          )
+        ])
+
+      assert r.diagnostics == []
+      assert Enum.map(r.snapshot.services, & &1.name) == ["app", "app-next", "rec"]
+      # The service without a host has no route of its own.
+      assert Enum.map(r.snapshot.routes, & &1.name) == ["app", "rec"]
+      app = Enum.find(r.snapshot.routes, &(&1.name == "app"))
+      assert [%IR.RouteMirror{service: "app-next", percent: 100}] = app.mirrors
+      rec = Enum.find(r.snapshot.routes, &(&1.name == "rec"))
+
+      assert [%{service: "app-next", percent: 10}, %{service: "app", percent: 50}] =
+               rec.mirrors
+    end
+
+    test "an unknown or own service sends no copies but the route is served" do
+      r =
+        Compiler.compile([
+          w("app", %{"edge.host" => "a.test", "edge.port" => "80", "edge.mirror" => "nope,app"},
+            group: "app"
+          )
+        ])
+
+      assert [%{mirrors: []}] = r.snapshot.routes
+
+      assert [%{code: :mirror_unknown, workload: "app"}, %{message: "mirror app is this" <> _}] =
+               r.diagnostics
+    end
+
+    test "a host-less service nothing mirrors to is reported and left out" do
+      r = Compiler.compile([w("lone", %{"edge.service" => "lone", "edge.port" => "80"})])
+      assert r.snapshot.services == [] and r.snapshot.routes == []
+      assert [%{code: :missing_label, message: "host is required" <> _}] = r.diagnostics
+    end
+
+    test "bad values" do
+      for {labels, msg} <- [
+            {%{"edge.host" => "a.test", "edge.mirror.percent" => "0", "edge.mirror" => "b"},
+             "1-100"},
+            {%{"edge.host" => "a.test", "edge.mirror" => "Bad Name"}, "not a service name"},
+            {%{"edge.host" => "a.test", "edge.mirror" => "b:0"}, "1-100"},
+            {%{"edge.host" => "a.test", "edge.mirror" => "b, b:5"}, "named twice"},
+            {%{"edge.service" => "x", "edge.mirror" => "b"}, "mirror needs a host"},
+            {%{"edge.service" => "x", "edge.redirect" => "https://b.test"}, "needs a host"},
+            {%{"edge.port" => "80"}, "host is required"}
+          ] do
+        r = Compiler.compile([w("a", Map.put(labels, "edge.port", "80"))])
+        assert r.snapshot.routes == [], inspect(labels)
+        assert Enum.any?(r.diagnostics, &(&1.message =~ msg)), inspect({labels, r.diagnostics})
+      end
+    end
+  end
+
   test "same host on different paths is not a conflict" do
     r =
       Compiler.compile([

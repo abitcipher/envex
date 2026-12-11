@@ -341,6 +341,10 @@ export function Inspector({ id, type, data: d, status, containers, dockerActions
           {fid => <input id={fid} className={input + " font-mono"} value={d.backend_host ?? ""}
             onChange={e => onChange({ backend_host: e.target.value })} />}
         </Field>
+        <Field label={t("Requests copied, %")} hint={t("Connect the square dot under this block to a container or server: it gets a copy of each request (or of this share of them) to test a new version with real traffic. Visitors only get this service's answers. Envoy adds -shadow to the copies' Host header.")}>
+          {fid => <input id={fid} type="number" min={1} max={100} className={input} value={d.mirror_percent ?? ""} placeholder="100"
+            onChange={e => onChange({ mirror_percent: e.target.value === "" ? null : Number(e.target.value) })} />}
+        </Field>
       </>)}
 
       {type === "container" && (<>

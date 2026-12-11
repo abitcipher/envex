@@ -141,6 +141,11 @@ defmodule Envex.Providers.File.Parser do
          {:ok, backends} <-
            backends(backends, containers != [] or Map.has_key?(options, "redirect")),
          {:ok, options} <- backend_tls(options, backends) do
+      # No host: a service that only receives mirrored copies, named as
+      # the route (what `mirror:` elsewhere refers to).
+      options =
+        if Map.has_key?(options, "host"), do: options, else: Map.put_new(options, "service", name)
+
       {:ok,
        %{name: name, file: file, options: options, backends: backends, containers: containers}}
     end
