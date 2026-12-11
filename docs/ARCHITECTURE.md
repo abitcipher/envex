@@ -514,10 +514,19 @@ Steps:
    `envex_0.18.0_all.deb` and `SHA256SUMS`, public images on ghcr.io
    (amd64 and arm64). The published package, installed from the release
    page with images pulled from ghcr.io, passed `deb-test.sh` on Debian 13.
-4. **User guide (English)**: overview, install, first route, the console,
-   labels and route files, policies and sign-in, the Connector, TCP/UDP and
-   TLS passthrough, certificates, users, several servers, Kubernetes,
-   troubleshooting; the screenshot script.
+4. ✅ **User guide (English)**: `docs/en/` (12 chapters: install, first
+   route, console, route options, access control, TCP/UDP, route files,
+   Connector, users, servers, Kubernetes, operations) with 15 screenshots
+   in `docs/images/en/`. The demo: `deploy/docs-demo` (made-up apps under
+   example.com: replicas, HTTPS, a path API with CORS and a rate limit,
+   envex sign-in, basic auth, an allow-list, a route file, TCP and UDP, a
+   traffic generator) plus `envex.yaml` (Pebble certificates via Envoy
+   aliases). `scripts/docs-demo.sh up|tunnel|down SSH_TARGET` runs it on a
+   server in its own docker:dind (release images; a local control plane
+   image with `DOCS_DEMO_CONTROL_PLANE_IMAGE`); `scripts/docs-screenshots.mjs`
+   (Playwright's Chromium, 1440×900, light theme, `DOCS_LANG`). Found and
+   fixed on the way: `edge.udp.*` labels reported as typos; remote kits
+   naming dev images (now the main server's versions).
 5. **Ukrainian guide**: `docs/uk/`, the same pages and screenshots.
 
 ### Phase 17: edge protocols (2026-12-10)
