@@ -107,7 +107,8 @@ sso-demo:
 envoy-validate:
     docker run --rm -v $PWD/deploy/envoy/envoy.yaml:/etc/envoy/envoy.yaml:ro envoyproxy/envoy:v1.40-latest --mode validate -c /etc/envoy/envoy.yaml --service-node t --service-cluster t
 
-# Copy the repo to the VPS and (re)start the stack there
+# Copy the repo to the VPS and (re)start envex there (no demo apps: they are
+# for development, `just demo` / `just sso-demo`, and e2e starts them itself)
 vps := "root@77.216.193.128"
 # Envoy's bootstrap is a bind-mounted file: when it changes, Envoy needs a
 # restart to read it (a second or two without the edge). Otherwise it stays up.
@@ -118,6 +119,5 @@ deploy:
     before=$($ssh 'sha256sum /opt/envex/deploy/envoy/envoy.yaml 2>/dev/null | cut -d" " -f1' || true)
     git archive --format=tar HEAD | $ssh 'mkdir -p /opt/envex && tar -x -C /opt/envex'
     $ssh "cd /opt/envex && scripts/compose-tcp.sh && docker compose --env-file .env -f deploy/compose.yaml -f deploy/compose.tcp.yaml up -d --build \
-      && docker compose --env-file .env -f deploy/demo/compose.yaml up -d --scale whoami=2 \
       && if [ \"\$(sha256sum deploy/envoy/envoy.yaml | cut -d' ' -f1)\" != '$before' ]; then \
            echo 'envoy.yaml changed: restarting Envoy'; docker compose --env-file .env -f deploy/compose.yaml restart envoy; fi"

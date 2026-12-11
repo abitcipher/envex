@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-# End-to-end checks against a running stack (`just up demo`).
+# End-to-end checks against a running stack (`just up`).
 # Nothing is applied by hand: the control plane must react to Docker by itself.
+# It needs the demo apps (deploy/demo): it starts them, and removes them
+# again at the end if they weren't running before (KEEP_DEMO=1 keeps them),
+# so a production server keeps no demo.
 #   scripts/e2e.sh [domain]     (default: localhost)
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -16,9 +19,11 @@ wait_for() {
   until [[ $(code "$1" "${4:-/}") == "$2" ]]; do (( $(date +%s) < deadline )) || return 1; sleep 0.02; done
   echo $(( ($(date +%s%N) - t0) / 1000000 ))
 }
-cleanup() { docker rm -f envex-e2e-probe envex-e2e-held envex-e2e-policy envex-e2e-auth envex-e2e-fa envex-e2e-si envex-e2e-si-ops envex-e2e-tls-insecure envex-e2e-tls-verify envex-e2e-pt envex-e2e-cx envex-e2e-act envex-e2e-rw envex-e2e-redir envex-e2e-tf envex-e2e-tcp envex-e2e-tcp-pub envex-e2e-udp envex-e2e-udp-pub envex-e2e-mw envex-e2e-wasm envex-e2e-wasm-after envex-e2e-srv envex-e2e-srv2 envex-e2e-envoy2 >/dev/null 2>&1 || true; docker network rm envex-e2e-app >/dev/null 2>&1 || true; rm -f deploy/routes/e2e-file.yaml deploy/routes/e2e-broken.yaml deploy/routes/e2e-internal.yaml; if [[ -n ${cx_added:-} ]]; then cx_rpc "$cx_del" >/dev/null || true; fi; if [[ -n ${si_user:-} ]]; then rpc "$si_user_del" >/dev/null || true; fi; }
+cleanup() { docker rm -f envex-e2e-probe envex-e2e-held envex-e2e-policy envex-e2e-auth envex-e2e-fa envex-e2e-si envex-e2e-si-ops envex-e2e-tls-insecure envex-e2e-tls-verify envex-e2e-pt envex-e2e-cx envex-e2e-act envex-e2e-rw envex-e2e-redir envex-e2e-tf envex-e2e-tcp envex-e2e-tcp-pub envex-e2e-udp envex-e2e-udp-pub envex-e2e-mw envex-e2e-wasm envex-e2e-wasm-after envex-e2e-srv envex-e2e-srv2 envex-e2e-envoy2 >/dev/null 2>&1 || true; docker network rm envex-e2e-app >/dev/null 2>&1 || true; rm -f deploy/routes/e2e-file.yaml deploy/routes/e2e-broken.yaml deploy/routes/e2e-internal.yaml; demo_down; if [[ -n ${cx_added:-} ]]; then cx_rpc "$cx_del" >/dev/null || true; fi; if [[ -n ${si_user:-} ]]; then rpc "$si_user_del" >/dev/null || true; fi; }
 trap cleanup EXIT
 
+demo_was_up=$(docker ps -q --filter label=com.docker.compose.project=envex-demo | head -1)
+demo_down() { if [[ -z $demo_was_up && ${KEEP_DEMO:-} != 1 ]]; then "${DEMO[@]}" down --remove-orphans >/dev/null 2>&1 || true; fi; }
 "${DEMO[@]}" up -d --scale whoami=2 >/dev/null 2>&1
 wait_for "whoami.$DOMAIN" 200 10 >/dev/null || fail "whoami.$DOMAIN not routed"; ok "whoami.$DOMAIN routed"
 
