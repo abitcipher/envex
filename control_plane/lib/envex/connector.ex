@@ -55,7 +55,9 @@ defmodule Envex.Connector do
   def preview(doc) do
     with {:ok, doc} <- check(doc) do
       {ws, problems} = GenServer.call(__MODULE__, {:build, doc})
-      {changes, diags, lost} = Envex.Planner.preview(@provider, ws)
+      # The routes `doc` takes over: removing blocks hands a route back to
+      # its labels / file, which then serve it again (not lost).
+      {changes, diags, lost} = Envex.Planner.preview(@provider, ws, adopted: adoptions(doc))
       {:ok, changes, problems ++ Enum.filter(diags, &connector?/1), lost}
     end
   end

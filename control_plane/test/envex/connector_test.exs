@@ -229,6 +229,10 @@ defmodule Envex.ConnectorImportTest do
     assert {:error, msg} = Connector.import_routes(["shop-web"])
     assert msg =~ "already"
 
+    # Removing the blocks hands the route back to its labels: the preview
+    # must not report its address as lost.
+    assert {:ok, _, [], []} = Connector.preview(%{"nodes" => [], "edges" => []})
+
     {:ok, _} = Connector.apply(%{"nodes" => [], "edges" => []})
     assert Connector.adopted() == []
     assert route_names() == ["shop-web"]

@@ -49,8 +49,8 @@ defmodule Envex.Planner do
   lost}`: `lost` are the addresses that serve now and would stop
   (`Envex.SnapshotDiff.lost/2`).
   """
-  def preview(provider, workloads, server \\ __MODULE__),
-    do: GenServer.call(server, {:preview, provider, workloads}, 15_000)
+  def preview(provider, workloads, overrides \\ [], server \\ __MODULE__),
+    do: GenServer.call(server, {:preview, provider, workloads, overrides}, 15_000)
 
   # ── server ─────────────────────────────────────────────────────────────────
 
@@ -87,10 +87,11 @@ defmodule Envex.Planner do
   @impl true
   def handle_call(:current, _from, state), do: {:reply, state.plan, state}
 
-  def handle_call({:preview, provider, ws}, _from, state) do
+  def handle_call({:preview, provider, ws, overrides}, _from, state) do
     others = Enum.reject(Store.list(), &(&1.provider == provider))
     {workloads, target_diags} = Envex.Targets.expand(others ++ ws)
-    %{snapshot: snapshot, diagnostics: ds} = Compiler.compile(workloads, compile_opts(state))
+    opts = Keyword.merge(compile_opts(state), overrides)
+    %{snapshot: snapshot, diagnostics: ds} = Compiler.compile(workloads, opts)
     current = state.plan.snapshot
     changes = Envex.SnapshotDiff.diff(current, %{snapshot | generation: 0})
     lost = Envex.SnapshotDiff.lost(current, snapshot)
