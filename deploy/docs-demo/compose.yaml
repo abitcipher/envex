@@ -1,0 +1,142 @@
+# The documentation demo: made-up apps under example.com, so the guide's
+# screenshots show every kind of route with nothing real in them. Started
+# by scripts/docs-demo.sh next to an envex stack (ENVEX_DOMAIN=example.com).
+name: docs-demo
+
+x-app: &app
+  image: traefik/whoami:latest
+  networks: [envex_edge]
+  restart: unless-stopped
+
+services:
+  # Two replicas behind one route, with the shared "baseline" policy.
+  shop:
+    <<: *app
+    deploy: {replicas: 2}
+    labels:
+      edge.enable: "true"
+      edge.host: "shop.example.com"
+      edge.tls: "true"
+      edge.port: "80"
+      edge.policy.baseline.headers.response.set.x-frame-options: "DENY"
+      edge.policy.baseline.headers.response.set.x-content-type-options: "nosniff"
+      edge.policy.baseline.headers.response.remove: "server"
+      edge.policy.baseline.compress: "true"
+      edge.policies: "baseline"
+
+  blog:
+    image: nginx:alpine
+    networks: [envex_edge]
+    restart: unless-stopped
+    labels:
+      edge.enable: "true"
+      edge.host: "blog.example.com,www.example.com"
+      edge.tls: "true"
+      edge.port: "80"
+      edge.policies: "baseline"
+
+  # A path on a host, the prefix removed, CORS and a rate limit.
+  api:
+    <<: *app
+    command: ["--port", "4000", "--name", "api"]
+    labels:
+      edge.enable: "true"
+      edge.host: "api.example.com"
+      edge.tls: "true"
+      edge.path: "/v1"
+      edge.strip_prefix: "true"
+      edge.port: "4000"
+      edge.cors.origins: "https://shop.example.com"
+      edge.ratelimit: "20/s"
+      edge.ratelimit.burst: "40"
+      edge.policies: "baseline"
+
+  # Only for people signed in to the envex console.
+  admin:
+    <<: *app
+    labels:
+      edge.enable: "true"
+      edge.host: "admin.example.com"
+      edge.tls: "true"
+      edge.port: "80"
+      edge.signin: "envex"
+
+  # The office network only; everyone else gets 403.
+  internal:
+    <<: *app
+    labels:
+      edge.enable: "true"
+      edge.host: "internal.example.com"
+      edge.port: "80"
+      edge.policy.office.ipallow: "10.20.0.0/16"
+      edge.policies: "office"
+
+  # Basic auth: user "demo", password "demo-password".
+  billing:
+    <<: *app
+    labels:
+      edge.enable: "true"
+      edge.host: "billing.example.com"
+      edge.tls: "true"
+      edge.port: "80"
+      edge.basicauth.realm: "Billing"
+      edge.basicauth.users.demo: "$$argon2id$$v=19$$m=19456,t=2,p=1$$ClgdcZ0OvQaX/eqN9a9V6g$$tq3egqaMe0FGDW7Q3wgDnTn3cMZniCgaWO/O4cQ6qWU"
+
+  # A plain TCP route: a cache for the office network.
+  cache:
+    image: redis:7-alpine
+    networks: [envex_edge]
+    restart: unless-stopped
+    labels:
+      edge.enable: "true"
+      edge.tcp.cache.port: "16379"
+      edge.tcp.cache.target_port: "6379"
+      edge.tcp.cache.ipallow: "10.20.0.0/16"
+
+  # A UDP route: DNS (CoreDNS answers with the asker's address).
+  dns:
+    image: coredns/coredns:latest
+    networks: [envex_edge]
+    restart: unless-stopped
+    labels:
+      edge.enable: "true"
+      edge.udp.dns.port: "15353"
+      edge.udp.dns.target_port: "53"
+      edge.udp.dns.ipallow: "10.20.0.0/16, 172.16.0.0/12"
+
+  # Stands in for a NAS outside Docker's networks: a service on the host
+  # itself (port 5000), which the route file routes/nas.yaml points at.
+  nas-box:
+    image: traefik/whoami:latest
+    network_mode: host
+    restart: unless-stopped
+    command: ["--port", "5000", "--name", "nas"]
+
+  # Visitors: steady requests to every route, some refused (403, 401),
+  # some too fast (429), some for hosts that don't exist (404).
+  traffic:
+    image: curlimages/curl:latest
+    networks: [envex_edge]
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        # HTTPS apps through Envoy's HTTPS port (Pebble's certificates
+        # aren't publicly trusted: -k), the others over HTTP.
+        get() { case $$1 in internal.*|nas.*|old.*) curl -s -o /dev/null -m 5 -H "Host: $$1" "http://envoy:8080$$2" ;;
+                *) curl -sk -o /dev/null -m 5 --connect-to "::envoy:8443" "https://$$1$$2" ;; esac; }
+        while true; do
+          for i in 1 2 3; do get shop.example.com /; get shop.example.com /cart; done
+          get blog.example.com /; get www.example.com /about
+          for i in $$(seq 1 $$((RANDOM % 30 + 5))); do get api.example.com /v1/orders & done; wait
+          get admin.example.com /
+          get internal.example.com /
+          get billing.example.com /invoices
+          get nas.example.com /photos
+          get old.example.com /
+          sleep 1
+        done
+
+networks:
+  envex_edge:
+    external: true

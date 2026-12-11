@@ -1,0 +1,11 @@
+# A backend outside Docker: here a service on the Docker host itself;
+# on a real network, the NAS's address (e.g. 192.168.1.10:5000).
+routes:
+  nas:
+    host: nas.example.com
+    backends: [host.docker.internal:5000]
+    policies: [office-or-home]
+
+policies:
+  office-or-home:
+    ipallow: "10.20.0.0/16, 192.168.0.0/16, 172.16.0.0/12"

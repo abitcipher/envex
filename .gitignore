@@ -23,3 +23,4 @@ erl_crash.dump
 /deploy/wasm/*.wasm
 /remote-kits/
 /dist/
+/.docs-demo-password

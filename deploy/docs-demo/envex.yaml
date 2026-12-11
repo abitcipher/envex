@@ -1,0 +1,29 @@
+# Overlay for envex's compose file in the docs demo: certificates from
+# Pebble (Let's Encrypt's test CA, never the real one). Envoy carries the
+# demo's host names as aliases, so Pebble's HTTP-01 checks and envex's DNS
+# pre-check both reach this Envoy, as they would with real DNS.
+services:
+  pebble:
+    image: ghcr.io/letsencrypt/pebble:latest
+    command: ["-config", "/etc/pebble/config.json"]
+    environment:
+      PEBBLE_VA_NOSLEEP: "1"
+    volumes:
+      - /opt/envex/demo/pebble-config.json:/etc/pebble/config.json:ro
+    networks: [envex_mesh]
+    restart: unless-stopped
+
+  envoy:
+    networks:
+      envex_edge: {}
+      envex_mesh:
+        aliases: [console.example.com, shop.example.com, blog.example.com, www.example.com,
+                  api.example.com, admin.example.com, billing.example.com]
+
+  control_plane:
+    environment:
+      ENVEX_ACME_DIRECTORY: https://pebble:14000/dir
+      ENVEX_ACME_CA_CERTFILE: /etc/envex/pebble-ca.pem
+    volumes:
+      - /opt/envex/demo/pebble-ca.pem:/etc/envex/pebble-ca.pem:ro
+    depends_on: [pebble]
