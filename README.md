@@ -48,7 +48,7 @@ The package runs envex as a Docker Compose stack of the release images
 (needs Docker and the Compose plugin, version 2.17 or newer):
 
 ```sh
-sudo apt install ./envex_0.18.0_all.deb   # from GitHub Releases
+sudo apt install ./envex_0.18.1_all.deb   # from GitHub Releases
 sudo envex setup                          # domain, certificates, console, password; starts envex
 envex help                                # status, logs, doctor, admin-password, edit, ...
 ```
