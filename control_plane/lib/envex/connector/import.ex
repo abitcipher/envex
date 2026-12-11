@@ -14,8 +14,15 @@ defmodule Envex.Connector.Import do
   the Connector takes the route over and its label / file version is held
   back (`Envex.Connector.adopted/0`); removing the blocks hands it back.
 
-  Options with no block (an explicit `service` name, `weight`, `network`)
+  Options with no block (an explicit `service` name, `weight`)
   are listed in `skipped`, never silently lost.
+
+  Two kinds of route are never imported, because the Connector's copy could
+  not be served and would hold back the working one:
+    * envex's own console route (`envex-console`): a broken copy would lock
+      everyone out of the console, where the Connector itself is edited;
+    * routes that reach their containers over another network
+      (`edge.network`): Connector containers are reached over `envex_edge`.
   """
 
   alias Envex.{Compiler, Labels, Workload}
@@ -34,6 +41,12 @@ defmodule Envex.Connector.Import do
   # Set by the blocks themselves, or meaningless in the Connector.
   @dropped ~w(enable port network service weight)
 
+  # envex's own console route (deploy/compose.yaml: edge.service).
+  @console "envex-console"
+
+  @doc "The name of envex's own console route, which the Connector never takes over."
+  def console_route, do: @console
+
   # ── where a route comes from ───────────────────────────────────────────────
 
   @doc """
@@ -42,12 +55,41 @@ defmodule Envex.Connector.Import do
   """
   @spec source(String.t(), [Workload.t()], [map()], String.t()) ::
           {:ok, source()} | {:error, String.t()}
-  def source(name, workloads, file_routes, prefix \\ "edge.") do
-    case label_source(name, workloads, prefix) do
-      {:ok, _} = ok -> ok
-      :none -> file_source(name, file_routes)
-      {:error, _} = error -> error
-    end
+  def source(name, workloads, file_routes, prefix \\ "edge.")
+
+  def source(@console, _workloads, _file_routes, _prefix),
+    do:
+      {:error,
+       "route #{@console} is envex's own console: the Connector never takes it over " <>
+         "(a copy that can't be served would lock everyone out of the console)"}
+
+  def source(name, workloads, file_routes, prefix) do
+    found =
+      case label_source(name, workloads, prefix) do
+        :none -> file_source(name, file_routes)
+        other -> other
+      end
+
+    with {:ok, src} <- found, do: importable(src)
+  end
+
+  # The Connector reaches containers over envex_edge only: a route that
+  # names another network would become unreachable once imported.
+  defp importable(%{options: %{"network" => net}, name: name}) when net not in [nil, ""],
+    do:
+      {:error,
+       "route #{name} reaches its containers over network #{inspect(net)} (edge.network); " <>
+         "the Connector reaches containers over envex_edge only, so it can't take this route over"}
+
+  defp importable(src), do: {:ok, src}
+
+  @doc """
+  Whether route `name` can be imported: `:ok` or `{:error, reason}`, for the
+  Connector's locked blocks (no Import button when it can't).
+  """
+  @spec check(String.t(), [Workload.t()], [map()], String.t()) :: :ok | {:error, String.t()}
+  def check(name, workloads, file_routes, prefix \\ "edge.") do
+    with {:ok, _} <- source(name, workloads, file_routes, prefix), do: :ok
   end
 
   defp label_source(name, workloads, prefix) do
@@ -366,7 +408,7 @@ defmodule Envex.Connector.Import do
     {"external", %{"backend" => "#{scheme}#{b.host}:#{b.port}"}}
   end
 
-  defp skipped(o), do: o |> Map.take(~w(service weight network)) |> Map.keys() |> Enum.sort()
+  defp skipped(o), do: o |> Map.take(~w(service weight)) |> Map.keys() |> Enum.sort()
 
   defp split(nil), do: []
 

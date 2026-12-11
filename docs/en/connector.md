@@ -73,6 +73,11 @@ draws it as ordinary blocks; once you apply, the Connector manages that
 route, and envex ignores the labels or file it came from (it never edits
 your containers or files). Delete the blocks and apply to hand it back.
 
+Two kinds of route have no **Import** button: envex's own console route
+(if the Connector's copy couldn't be served, nobody could reach the console
+to fix it), and routes that reach their containers over another network
+than `envex_edge` (`edge.network`), which the Connector can't do yet.
+
 ## Who can do what
 
 Operators and admins can edit and apply; viewers see the Connector

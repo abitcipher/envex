@@ -83,7 +83,7 @@ defmodule EnvexWeb.ConnectorLive do
           tcp_public: Envex.TcpPorts.configured(),
           udp_public: Envex.UdpPorts.configured()
         ),
-      locked: Status.locked(Envex.Console.snapshot(console)),
+      locked: Status.locked(Envex.Console.snapshot(console), importable_fun(console)),
       version: socket.assigns.version,
       dirty: socket.assigns.dirty,
       docker_actions: DockerActions.available?() and socket.assigns.can.operate,
@@ -94,6 +94,14 @@ defmodule EnvexWeb.ConnectorLive do
       udp_ports: Enum.map(Envex.UdpPorts.configured(), &Envex.UdpPorts.text/1),
       servers: Envex.Servers.connected()
     }
+  end
+
+  # Which label / file routes Import can take over (not envex's console,
+  # not routes on another network).
+  defp importable_fun(console) do
+    files = Envex.Providers.File.routes()
+    prefix = Application.get_env(:envex, :core, [])[:label_prefix] || "edge."
+    &(Envex.Connector.Import.check(&1, console.workloads, files, prefix) == :ok)
   end
 
   # ── events from the island ────────────────────────────────────────────────

@@ -137,6 +137,45 @@ defmodule Envex.Connector.ImportTest do
     assert length(route.targets) == 2
   end
 
+  test "envex's own console route and routes on another network are never imported" do
+    console =
+      w(
+        "envex-control_plane-1",
+        %{
+          "edge.host" => "console.test",
+          "edge.service" => "envex-console",
+          "edge.network" => "envex_mesh"
+        },
+        []
+      )
+
+    assert {:error, msg} = Import.source("envex-console", [console], [])
+    assert msg =~ "own console"
+    assert {:error, _} = Import.check("envex-console", [console], [])
+
+    # Another network: the Connector's copy couldn't reach the container.
+    mesh =
+      w("db-admin-1", %{"edge.host" => "db.test", "edge.network" => "backend"}, group: "db-admin")
+
+    assert {:error, msg} = Import.source("db-admin", [mesh], [])
+    assert msg =~ "backend"
+
+    file = [
+      %{
+        name: "nas",
+        file: "nas.yaml",
+        options: %{"host" => "nas.test", "network" => "lan"},
+        backends: [],
+        containers: ["nas"]
+      }
+    ]
+
+    assert {:error, _} = Import.source("nas", [], file)
+
+    ok = w("x-1", %{"edge.host" => "x.test"}, group: "x")
+    assert Import.check("x", [ok], []) == :ok
+  end
+
   test "importing twice, another server's route, an unknown route" do
     ws = [w("x-1", %{"edge.host" => "x.test"}, group: "x")]
     {:ok, src} = Import.source("x", ws, [])

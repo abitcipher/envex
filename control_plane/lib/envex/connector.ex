@@ -253,6 +253,8 @@ defmodule Envex.Connector do
   end
 
   # Routes taken over: from domain blocks that start at least one route.
+  # Never envex's own console route, even from a document that names it
+  # (one imported before Import refused it): its label version stays.
   defp adoptions(doc) do
     {routes, _} = Graph.compile(doc)
     started = routes |> Enum.map(&hd(&1.nodes)) |> MapSet.new()
@@ -262,6 +264,7 @@ defmodule Envex.Connector do
         MapSet.member?(started, to_string(n["id"])),
         name = get_in(n, ["data", "adopts"]),
         is_binary(name) and name != "",
+        name != Import.console_route(),
         uniq: true,
         do: name
   end

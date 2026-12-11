@@ -185,8 +185,12 @@ defmodule Envex.Connector.Status do
   defp cert_detail(%{cert: %{not_after: na}}) when not is_nil(na), do: "valid until #{na}"
   defp cert_detail(_), do: nil
 
-  @doc "Routes not drawn in the Connector, for the canvas as locked blocks."
-  def locked(snapshot) do
+  @doc """
+  Routes not drawn in the Connector, for the canvas as locked blocks.
+  `importable?` says whether a label / file route can be imported
+  (`Envex.Connector.Import.check/4`); Kubernetes routes never can.
+  """
+  def locked(snapshot, importable? \\ fn _name -> true end) do
     for r <- snapshot.routes, (r.origin && r.origin.provider) != "connector" do
       source =
         case r.origin do
@@ -203,7 +207,7 @@ defmodule Envex.Connector.Status do
         service: if(r.redirect, do: Envex.Console.redirect_label(r.redirect), else: r.service),
         source: source,
         # Cluster objects stay the cluster's: never drawn into the Connector.
-        importable: (r.origin && r.origin.provider) != "kubernetes",
+        importable: (r.origin && r.origin.provider) != "kubernetes" and importable?.(r.name),
         https: r.certificate != ""
       }
     end

@@ -235,6 +235,43 @@ defmodule Envex.ConnectorImportTest do
     assert plan().held == []
   end
 
+  # The 2026-12-11 outage: "Import all" took the console route over; the
+  # Connector's copy couldn't reach the control plane (envex_mesh), and the
+  # label version was held back, so the public console was gone.
+  test "a document naming the console route never takes it over" do
+    Store.put(%Workload{
+      provider: :docker,
+      id: "cp-0123456789ab",
+      name: "envex-control_plane-1",
+      labels: %{
+        "edge.enable" => "true",
+        "edge.host" => "console.test",
+        "edge.service" => "envex-console",
+        "edge.network" => "envex_mesh"
+      },
+      networks: %{"envex_mesh" => "10.0.1.5"},
+      exposed_ports: [4000]
+    })
+
+    assert "envex-console" in route_names()
+    assert {:error, _} = Connector.import_routes(["envex-console"])
+
+    # A document from before the guard: blocks adopting the console route.
+    src = %{
+      name: "envex-console",
+      from: "labels",
+      options: %{"host" => "console.test"},
+      targets: [{:container, "envex-control_plane-1", 4000}]
+    }
+
+    {:ok, doc, _} = Envex.Connector.Import.blocks(src, %{"nodes" => [], "edges" => []})
+    {:ok, _} = Connector.apply(doc)
+
+    assert Connector.adopted() == []
+    assert "envex-console" in route_names()
+    refute Enum.any?(plan().held, &(&1.name == "envex-console"))
+  end
+
   test "a route is switched off and on, and that is kept", %{dir: dir} do
     :ok = Connector.set_disabled("shop-web", true)
     assert route_names() == []

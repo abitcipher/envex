@@ -365,9 +365,14 @@ externals. The domain block carries `adopts: <route>`. Once applied, the
 Connector manages the route: the compiler holds back its label / route-file
 version (`adopted:`), the Routes page lists it under **Held back**, and
 envex never edits the containers or files. Removing the blocks (and
-applying) hands the route back. Options with no block (`service`, `weight`,
-`network`) are named in a note; routes from other servers and TCP routes
-are not imported yet.
+applying) hands the route back. Options with no block (`service`, `weight`)
+are named in a note; routes from other servers and TCP routes are not
+imported yet. Never imported (2026-12-11 outage: "Import all" took the
+console route over, its copy couldn't reach the control plane on
+envex_mesh, and the label version was held back): envex's own console route
+(`envex-console`; `adoptions/1` also ignores it in older documents) and
+routes with `edge.network` (Connector containers are reached over
+envex_edge only); their locked blocks have no Import button.
 
 **Disabling**: every route (Connector, labels, files) has **Disable** on the
 Routes page. The list is kept in the Connector's directory
