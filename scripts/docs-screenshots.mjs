@@ -54,14 +54,14 @@ const shots = {
   "import": {
     path: "/connector",
     noShot: true,
-    act: async (p) => { await p.locator("button", { hasText: /Import all/ }).click(); },
+    act: async (p) => { await p.locator("button", { hasText: /Import all|Імпортувати все/ }).click(); },
   },
   // The draft keeps its layout and zoom: lay it out and fit it first.
   "connector": {
     path: "/connector",
     settle: 3000,
     act: async (p) => {
-      await p.locator("button", { hasText: /Tidy up/ }).click();
+      await p.locator("button", { hasText: /Tidy up|Упорядкувати/ }).click();
       await p.waitForTimeout(800);
       await p.locator(".react-flow__controls-fitview").click();
     },

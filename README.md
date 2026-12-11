@@ -15,7 +15,7 @@ services:
 ```
 
 **User guide** (installation, routes, the console, access control, several
-servers): [English](docs/en/README.md).
+servers): [English](docs/en/README.md), [українською](docs/uk/README.md).
 
 - **control_plane/** (Elixir/Phoenix): watches Docker, compiles labels into a routing model, and serves the LiveView console
 - **xds_server/** (Rust/tonic): turns that model into Envoy resources and serves them over ADS

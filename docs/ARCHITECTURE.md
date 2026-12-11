@@ -320,7 +320,7 @@ testable before any Elixir exists.
 | **15** ✅ | **Gateway API**: header, query and method matches for every route (15.1 ✅) · HTTPRoutes of envex's Gateways, filters, weights, ReferenceGrants (15.2 ✅) · status writes and listener certificates (15.3 ✅) · Helm RBAC, GatewayClass, kind e2e (15.4 ✅) · console and docs (15.5 ✅) — PHASE 15 COMPLETE. See "Phase 15" below | An HTTPRoute attached to an envex Gateway is served with its matches and filters, and `kubectl describe` shows why one isn't. |
 | **16** ✅ | **Gateway API, part 2**: CRDs installed or removed while envex runs (16.1 ✅) · GRPCRoute (16.2 ✅) · TCPRoute (16.3 ✅) · header, query and method matches in the Connector (16.4 ✅) · chart, kind e2e, console and docs (16.5 ✅). See "Phase 16" below | A GRPCRoute or TCPRoute attached to an envex Gateway is served; CRDs installed later are picked up without a restart. |
 | **17** | **Edge protocols**: TLS passthrough by SNI (17.1 ✅) · TLSRoute (17.2 ✅) · UDP routes and UDPRoute (17.3 ✅) · request mirroring and RequestMirror (17.4, IN PLAN) · chart, kind e2e and docs (17.5, IN PLAN). See "Phase 17" below | An app holding its own certificate is reached on 443 next to envex's sites; UDP services and mirrored traffic work from labels, route files, the Connector and Kubernetes. |
-| **18** | **Install and user docs**: release images on ghcr.io (18.1) · Debian/Ubuntu package (18.2) · package tests and GitHub Release (18.3) · user guide in English with screenshots (18.4) · Ukrainian guide (18.5). See "Phase 18" below | `apt install ./envex_*.deb`, a setup wizard, and a guide in English and Ukrainian covering the main features. |
+| **18** ✅ | **Install and user docs**: release images on ghcr.io (18.1) · Debian/Ubuntu package (18.2) · package tests and GitHub Release (18.3) · user guide in English with screenshots (18.4) · Ukrainian guide (18.5). See "Phase 18" below | `apt install ./envex_*.deb`, a setup wizard, and a guide in English and Ukrainian covering the main features. |
 
 ---
 
@@ -527,7 +527,12 @@ Steps:
    (Playwright's Chromium, 1440×900, light theme, `DOCS_LANG`). Found and
    fixed on the way: `edge.udp.*` labels reported as typos; remote kits
    naming dev images (now the main server's versions).
-5. **Ukrainian guide**: `docs/uk/`, the same pages and screenshots.
+5. ✅ **Ukrainian guide**: `docs/uk/`, the same 12 chapters, screenshots in
+   `docs/images/uk/` (`DOCS_LANG=uk`; the script's button clicks match
+   both languages). Console labels are quoted as the console shows them:
+   about 15% of its texts (added after Phase 12) are still English until
+   the final translation pass. 0.18.1 (2026-12-11) released the fixes
+   found in 18.4.
 
 ### Phase 17: edge protocols (2026-12-10)
 
