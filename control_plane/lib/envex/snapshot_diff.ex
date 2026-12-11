@@ -20,6 +20,44 @@ defmodule Envex.SnapshotDiff do
     routes(old, new) ++ services(old, new) ++ endpoints(old, new)
   end
 
+  @doc """
+  Addresses that work in `old` and wouldn't in `new`, for the Apply dialog:
+  an HTTP host and path (`console.example.com/`) that no route serves any
+  more, or only with no endpoints left; a TCP port (with its TLS
+  passthrough names) or a UDP port likewise. Only what serves now counts:
+  a route that is already down isn't lost again. Sorted.
+  """
+  @spec lost(IR.Snapshot.t() | nil, IR.Snapshot.t()) :: [String.t()]
+  def lost(nil, _new), do: []
+
+  def lost(%IR.Snapshot{} = old, %IR.Snapshot{} = new) do
+    old |> serving() |> MapSet.difference(serving(new)) |> Enum.sort()
+  end
+
+  defp serving(%IR.Snapshot{} = snap) do
+    up = for svc <- snap.services, svc.endpoints != [], into: MapSet.new(), do: svc.name
+
+    http =
+      for r <- snap.routes,
+          r.redirect != nil or MapSet.member?(up, r.service),
+          h <- r.hosts,
+          do: h <> path_text(r.path)
+
+    tcp =
+      for r <- snap.tcp_routes,
+          MapSet.member?(up, r.service),
+          sni <- if(r.sni_hosts == [], do: [nil], else: r.sni_hosts),
+          do: "TCP #{r.port}" <> if(sni, do: " (#{sni})", else: "")
+
+    udp = for r <- snap.udp_routes, MapSet.member?(up, r.service), do: "UDP #{r.port}"
+    MapSet.new(http ++ tcp ++ udp)
+  end
+
+  defp path_text(%IR.PathMatch{kind: {:prefix, p}}), do: p
+  defp path_text(%IR.PathMatch{kind: {:exact, p}}), do: " = " <> p
+  defp path_text(%IR.PathMatch{kind: {:regex, p}}), do: " ~ " <> p
+  defp path_text(_), do: "/"
+
   @doc "One-line summary, e.g. `+2 endpoints, −1 route`."
   @spec summary([change()]) :: String.t()
   def summary([]), do: "no routing change"

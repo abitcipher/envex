@@ -60,6 +60,10 @@ reachable. A container that isn't on the `envex_edge` network gets a
 - **Apply** validates the draft, shows the difference it makes, and then
   makes it live. A block with a problem is held back, with the reason on
   the block; the rest still applies.
+- If the change would take down addresses that **work now** (a route
+  removed, or one whose new blocks can't be served), Apply lists them in
+  red. It applies only after you tick **I understand** and press
+  **Apply anyway**.
 - **Versions** lists every applied version; you can go back to any of them.
 - **Export** saves the draft as a [route file](route-files.md).
 - **Undo** and **Redo** work as usual, and **Tidy up** arranges the blocks.

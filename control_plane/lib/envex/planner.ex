@@ -45,7 +45,9 @@ defmodule Envex.Planner do
 
   @doc """
   What would change in Envoy if `provider`'s workloads were `workloads`:
-  compiles with the live settings, applies nothing. `{changes, diagnostics}`.
+  compiles with the live settings, applies nothing. `{changes, diagnostics,
+  lost}`: `lost` are the addresses that serve now and would stop
+  (`Envex.SnapshotDiff.lost/2`).
   """
   def preview(provider, workloads, server \\ __MODULE__),
     do: GenServer.call(server, {:preview, provider, workloads}, 15_000)
@@ -91,7 +93,8 @@ defmodule Envex.Planner do
     %{snapshot: snapshot, diagnostics: ds} = Compiler.compile(workloads, compile_opts(state))
     current = state.plan.snapshot
     changes = Envex.SnapshotDiff.diff(current, %{snapshot | generation: 0})
-    {:reply, {changes, target_diags ++ ds}, state}
+    lost = Envex.SnapshotDiff.lost(current, snapshot)
+    {:reply, {changes, target_diags ++ ds, lost}, state}
   end
 
   @impl true

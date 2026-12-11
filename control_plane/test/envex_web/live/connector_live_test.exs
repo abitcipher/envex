@@ -92,6 +92,34 @@ defmodule EnvexWeb.ConnectorLiveTest do
     assert_reply(view, %{doc: %{"nodes" => [_, _]}})
   end
 
+  test "applying what takes working addresses offline needs those confirmed", %{conn: conn} do
+    Store.update(
+      :docker,
+      "web-0123456789ab",
+      &%{&1 | networks: Map.put(&1.networks, "envex_edge", "10.9.0.2")}
+    )
+
+    {:ok, view, _} = live(conn, ~p"/connector")
+    render_hook(view, "apply", %{"doc" => doc_ok()})
+    assert_reply(view, %{version: 1})
+
+    # Removing the route: the preview lists the address, Apply refuses it
+    # unconfirmed, and applies once exactly that was confirmed.
+    empty = %{"nodes" => [], "edges" => []}
+    render_hook(view, "preview", %{"doc" => empty})
+    assert_reply(view, %{lost: ["shop.test/"]})
+
+    render_hook(view, "apply", %{"doc" => empty})
+    assert_reply(view, %{error: "These addresses would stop working" <> _, lost: ["shop.test/"]})
+    assert %{version: 1} = Connector.applied()
+
+    render_hook(view, "apply", %{"doc" => empty, "accept_lost" => ["other.test/"]})
+    assert_reply(view, %{lost: ["shop.test/"]})
+
+    render_hook(view, "apply", %{"doc" => empty, "accept_lost" => ["shop.test/"]})
+    assert_reply(view, %{version: 2})
+  end
+
   test "a stale editor gets the current draft instead of overwriting it", %{conn: conn} do
     {:ok, view, _} = live(conn, ~p"/connector")
     %{rev: r0} = Connector.draft()

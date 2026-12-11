@@ -39,4 +39,48 @@ defmodule Envex.SnapshotDiffTest do
 
     assert SnapshotDiff.summary(changes) =~ "route"
   end
+
+  describe "lost/2: addresses that work now and would stop" do
+    alias Envex.Control.V1alpha1, as: IR
+
+    test "a route gone, or left without endpoints" do
+      old = demo()
+      [web, api] = old.services
+      assert SnapshotDiff.lost(old, old) == []
+      assert SnapshotDiff.lost(nil, old) == []
+
+      # The route moves to another name with the same address: nothing lost.
+      renamed = %{old | routes: Enum.map(old.routes, &%{&1 | name: "cx-" <> &1.name})}
+      assert SnapshotDiff.lost(old, renamed) == []
+
+      gone = %{old | routes: Enum.reject(old.routes, &(&1.name == "health"))}
+      assert SnapshotDiff.lost(old, gone) == ["app.test = /healthz"]
+
+      no_api = %{old | services: [web, %{api | endpoints: []}]}
+      assert SnapshotDiff.lost(old, no_api) == ["app.test = /healthz", "app.test/api"]
+    end
+
+    test "a route already down isn't lost again; redirects need no endpoints" do
+      [web, api] = demo().services
+      down = %{demo() | services: [web, %{api | endpoints: []}]}
+
+      assert SnapshotDiff.lost(down, %{down | routes: tl(down.routes)}) == [
+               "*.app.test/",
+               "app.test/"
+             ]
+
+      redirect = %{route("old", ["old.test"], "/", "") | redirect: %IR.Redirect{}}
+      with_redirect = %{demo() | routes: [redirect | demo().routes]}
+      assert SnapshotDiff.lost(with_redirect, demo()) == ["old.test/"]
+    end
+
+    test "TCP and UDP ports" do
+      tcp = %IR.TcpRoute{name: "db", port: 15432, service: "api"}
+      sni = %IR.TcpRoute{name: "mail", port: 443, service: "web", sni_hosts: ["mail.test"]}
+      udp = %IR.UdpRoute{name: "dns", port: 15353, service: "web"}
+      old = %{demo() | tcp_routes: [tcp, sni], udp_routes: [udp]}
+
+      assert SnapshotDiff.lost(old, demo()) == ["TCP 15432", "TCP 443 (mail.test)", "UDP 15353"]
+    end
+  end
 end

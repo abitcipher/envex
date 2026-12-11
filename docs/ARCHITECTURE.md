@@ -374,6 +374,14 @@ envex_mesh, and the label version was held back): envex's own console route
 routes with `edge.network` (Connector containers are reached over
 envex_edge only); their locked blocks have no Import button.
 
+**Apply warns before taking addresses offline** (after the same outage):
+the preview also returns `lost` (`Envex.SnapshotDiff.lost/2`): HTTP host +
+path, TCP port (+ SNI names) and UDP port that serve now (a redirect, or a
+service with endpoints) and wouldn't after. The dialog lists them in red;
+Apply needs a ticked confirmation, and the LiveView checks again at apply
+time that every lost address was confirmed (the routing may have changed
+since the preview).
+
 **Disabling**: every route (Connector, labels, files) has **Disable** on the
 Routes page. The list is kept in the Connector's directory
 (`disabled.json`); the compiler leaves those routes out (`disabled:`) and

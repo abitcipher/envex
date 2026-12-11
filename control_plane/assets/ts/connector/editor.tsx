@@ -74,6 +74,8 @@ function Editor({ doc, rev, store, allowed, api, docs }: Props) {
   const [showLocked, setShowLocked] = useState(false)
   const [saving, setSaving] = useState<"idle" | "pending" | "saved">("idle")
   const [preview, setPreview] = useState<Preview | null>(null)
+  // Addresses that stop working must be confirmed before Apply.
+  const [lostOk, setLostOk] = useState(false)
   const [busy, setBusy] = useState(false)
   const [versions, setVersions] = useState<Version[] | null>(null)
   const [note, setNote] = useState<string | null>(null)
@@ -341,15 +343,19 @@ function Editor({ doc, rev, store, allowed, api, docs }: Props) {
 
   const check = async () => {
     setBusy(true)
-    try { setPreview(await api.preview(currentDoc())); dialog.current?.showModal() } finally { setBusy(false) }
+    try { setPreview(await api.preview(currentDoc())); setLostOk(false); dialog.current?.showModal() } finally { setBusy(false) }
   }
 
   const confirm = async () => {
     setBusy(true)
     try {
       const d = currentDoc()
-      const r = await api.apply(d)
-      if (r.error) setPreview(p => (p ? { ...p, error: r.error } : p))
+      const r = await api.apply(d, lostOk ? preview?.lost ?? [] : [])
+      if (r.error) {
+        // The routing changed since the preview: show the new list, ask again.
+        if (r.lost) setLostOk(false)
+        setPreview(p => (p ? { ...p, error: r.error, lost: r.lost ?? p.lost } : p))
+      }
       else {
         if (r.rev) { revRef.current = r.rev; saved.current = content(d) }
         dialog.current?.close()
@@ -517,6 +523,16 @@ function Editor({ doc, rev, store, allowed, api, docs }: Props) {
           <div className="modal-box max-w-lg">
             <h2 id="cx-apply-title" className="text-lg font-semibold">{t("Apply to Envoy?")}</h2>
             {preview && (<>
+              {preview.lost.length > 0 && (
+                <div role="alert" className="mt-3 rounded-field border border-error bg-error/10 p-3 text-sm">
+                  <p className="font-semibold text-error">{t("These addresses work now and will stop working:")}</p>
+                  <ul className="mt-1 list-disc ps-5 font-mono text-xs">{preview.lost.map(a => <li key={a}>{a}</li>)}</ul>
+                  <label className="mt-2 flex items-center gap-2">
+                    <input type="checkbox" className="checkbox checkbox-error checkbox-sm" checked={lostOk} onChange={e => setLostOk(e.target.checked)} />
+                    <span>{t("I understand: visitors to these addresses get errors")}</span>
+                  </label>
+                </div>
+              )}
               <p className="mt-1 text-sm text-base-content/70">{preview.summary}</p>
               {preview.changes.length > 0 && (
                 <ul className="mt-3 max-h-56 overflow-y-auto rounded-field bg-base-200 p-2 font-mono text-xs">
@@ -533,9 +549,15 @@ function Editor({ doc, rev, store, allowed, api, docs }: Props) {
             </>)}
             <div className="modal-action">
               <button type="button" className="btn btn-ghost" onClick={() => dialog.current?.close()}>{t("Cancel")}</button>
-              <button type="button" className="btn btn-primary gap-1" onClick={confirm} disabled={busy}>
-                <CheckCircle2 className="size-4" aria-hidden /> {t("Apply")}
-              </button>
+              {preview && preview.lost.length > 0 ? (
+                <button type="button" className="btn btn-error gap-1" onClick={confirm} disabled={busy || !lostOk}>
+                  <CheckCircle2 className="size-4" aria-hidden /> {t("Apply anyway")}
+                </button>
+              ) : (
+                <button type="button" className="btn btn-primary gap-1" onClick={confirm} disabled={busy}>
+                  <CheckCircle2 className="size-4" aria-hidden /> {t("Apply")}
+                </button>
+              )}
             </div>
           </div>
           <form method="dialog" className="modal-backdrop"><button aria-label={t("Close")}>{t("close")}</button></form>

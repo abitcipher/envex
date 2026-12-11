@@ -4122,3 +4122,23 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "idle %{s}s"
 msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "Apply anyway"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "I understand: visitors to these addresses get errors"
+msgstr ""
+
+#: lib/envex_web/island_strings.ex
+#, elixir-autogen, elixir-format
+msgid "These addresses work now and will stop working:"
+msgstr ""
+
+#: lib/envex_web/live/connector_live.ex
+#, elixir-autogen, elixir-format
+msgid "These addresses would stop working: confirm them first."
+msgstr ""

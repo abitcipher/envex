@@ -47,12 +47,16 @@ defmodule Envex.Connector do
   def save_draft(doc, base_rev \\ nil),
     do: GenServer.call(__MODULE__, {:save_draft, doc, base_rev})
 
-  @doc "What applying `doc` would change: `{changes, problems}`."
+  @doc """
+  What applying `doc` would change: `{:ok, changes, problems, lost}`.
+  `lost` are the addresses that serve now and would stop (a route taken
+  over by a block that can't be served, a container no longer wired…).
+  """
   def preview(doc) do
     with {:ok, doc} <- check(doc) do
       {ws, problems} = GenServer.call(__MODULE__, {:build, doc})
-      {changes, diags} = Envex.Planner.preview(@provider, ws)
-      {:ok, changes, problems ++ Enum.filter(diags, &connector?/1)}
+      {changes, diags, lost} = Envex.Planner.preview(@provider, ws)
+      {:ok, changes, problems ++ Enum.filter(diags, &connector?/1), lost}
     end
   end
 

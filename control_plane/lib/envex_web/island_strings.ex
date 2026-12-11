@@ -192,8 +192,13 @@ defmodule EnvexWeb.IslandStrings do
           "Select a block to change its settings. Select a connection and press Delete to remove it."
         ),
       "Apply to Envoy?" => gettext("Apply to Envoy?"),
+      "These addresses work now and will stop working:" =>
+        gettext("These addresses work now and will stop working:"),
+      "I understand: visitors to these addresses get errors" =>
+        gettext("I understand: visitors to these addresses get errors"),
       "Held back until fixed (the rest applies):" =>
         gettext("Held back until fixed (the rest applies):"),
+      "Apply anyway" => gettext("Apply anyway"),
       "Apply" => gettext("Apply"),
       "The draft changed while this page was disconnected; showing the latest." =>
         gettext("The draft changed while this page was disconnected; showing the latest."),

@@ -96,6 +96,22 @@ defmodule EnvexWeb.ConnectorLive do
     }
   end
 
+  defp apply_doc(doc, socket) do
+    case Connector.apply(doc) do
+      {:ok, version} ->
+        %{rev: rev} = Connector.draft()
+
+        {:reply, %{version: version, rev: rev},
+         socket
+         |> assign(doc: doc, version: version, rev: rev, dirty: false, preview: nil)
+         |> put_flash(:info, gettext("Applied version %{version}.", version: version))
+         |> refresh()}
+
+      {:error, msg} ->
+        {:reply, %{error: msg}, socket}
+    end
+  end
+
   # Which label / file routes Import can take over (not envex's console,
   # not routes on another network).
   defp importable_fun(console) do
@@ -130,11 +146,12 @@ defmodule EnvexWeb.ConnectorLive do
 
   def handle_event("preview", %{"doc" => doc}, socket) do
     case Connector.preview(doc) do
-      {:ok, changes, problems} ->
+      {:ok, changes, problems, lost} ->
         preview = %{
           summary: Envex.SnapshotDiff.summary(changes),
           changes: Enum.map(changes, &change/1),
-          problems: Enum.map(problems, & &1.message) |> Enum.uniq()
+          problems: Enum.map(problems, & &1.message) |> Enum.uniq(),
+          lost: lost
         }
 
         {:reply, preview, assign(socket, preview: preview)}
@@ -144,16 +161,25 @@ defmodule EnvexWeb.ConnectorLive do
     end
   end
 
-  def handle_event("apply", %{"doc" => doc}, socket) do
-    case Connector.apply(doc) do
-      {:ok, version} ->
-        %{rev: rev} = Connector.draft()
+  # Addresses that work now and would stop are applied only when the
+  # dialog confirmed exactly those (checked again here: the routing may
+  # have changed since the preview).
+  def handle_event("apply", %{"doc" => doc} = params, socket) do
+    accepted = MapSet.new(List.wrap(params["accept_lost"]))
 
-        {:reply, %{version: version, rev: rev},
-         socket
-         |> assign(doc: doc, version: version, rev: rev, dirty: false, preview: nil)
-         |> put_flash(:info, gettext("Applied version %{version}.", version: version))
-         |> refresh()}
+    case Connector.preview(doc) do
+      {:ok, _, _, lost} ->
+        case Enum.reject(lost, &MapSet.member?(accepted, &1)) do
+          [] ->
+            apply_doc(doc, socket)
+
+          _ ->
+            {:reply,
+             %{
+               error: gettext("These addresses would stop working: confirm them first."),
+               lost: lost
+             }, socket}
+        end
 
       {:error, msg} ->
         {:reply, %{error: msg}, socket}

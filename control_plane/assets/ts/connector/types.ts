@@ -69,14 +69,16 @@ export interface ViewState {
   servers?: string[]
 }
 
-export interface Preview { summary: string; changes: string[]; problems: string[]; error?: string }
+/** `lost`: addresses that work now and would stop working (need confirming). */
+export interface Preview { summary: string; changes: string[]; problems: string[]; lost: string[]; error?: string }
 export interface Version { version: number; at: string; routes: number }
 
 export interface Api {
   /** Saves on top of revision `rev`; a conflict returns the current draft. */
   saveDraft(doc: Doc, rev: number): Promise<{ rev?: number; conflict?: boolean; doc?: Doc; error?: string }>
   preview(doc: Doc): Promise<Preview>
-  apply(doc: Doc): Promise<{ version?: number; rev?: number; error?: string }>
+  /** `acceptLost`: the lost addresses the user confirmed. */
+  apply(doc: Doc, acceptLost: string[]): Promise<{ version?: number; rev?: number; error?: string; lost?: string[] }>
   connect(ids: string[]): void
   checkDomains(hosts: string[]): void
   containerAction(id: string, action: "start" | "stop" | "restart", name: string): Promise<{ ok?: boolean; error?: string }>

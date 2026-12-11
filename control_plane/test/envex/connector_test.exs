@@ -57,7 +57,7 @@ defmodule Envex.ConnectorTest do
     assert %{doc: ^d1, dirty: true} = Connector.draft()
     assert Store.list() |> Enum.filter(&(&1.provider == :connector)) == []
 
-    {:ok, changes, []} = Connector.preview(d1)
+    {:ok, changes, [], []} = Connector.preview(d1)
     assert Envex.SnapshotDiff.summary(changes) =~ "route"
 
     {:ok, 1} = Connector.apply(d1)
