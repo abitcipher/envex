@@ -59,7 +59,13 @@ defmodule Envex.RemoteTest do
     assert envoy =~ "address: envex.example.test, port_value: 18443"
     assert envoy =~ "cluster: eu-2"
     refute envoy =~ "__"
-    assert File.read!(Path.join(out, "compose.yaml")) =~ "--service-cluster, eu-2"
+    compose = File.read!(Path.join(out, "compose.yaml"))
+    assert compose =~ "--service-cluster, eu-2"
+    refute compose =~ "__"
+    refute compose =~ "build:"
+    # The images: this server's versions.
+    assert compose =~ "image: #{Remote.agent_image()}"
+    assert compose =~ "image: #{Remote.tunnel_image()}"
     assert File.stat!(Path.join(out, "tls/tls.key")).mode |> Bitwise.band(0o777) == 0o600
     assert {:ok, _} = YamlElixir.read_from_string(envoy)
   end

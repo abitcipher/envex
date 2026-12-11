@@ -179,9 +179,12 @@ defmodule Envex.Labels do
               {acc, pols, [key | unknown]}
           end
 
-        # TCP routes (Envex.Labels.Tcp) and middleware definitions
+        # TCP and UDP routes (Envex.Labels.Tcp) and middleware definitions
         # (Envex.Middleware) are parsed on their own.
         ["", "tcp." <> _] ->
+          {acc, pols, unknown}
+
+        ["", "udp." <> _] ->
           {acc, pols, unknown}
 
         ["", "middleware." <> _] ->

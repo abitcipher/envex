@@ -253,9 +253,9 @@ defmodule EnvexWeb.ServersLive do
             {gettext("Download %{file}", file: "envex-remote-#{@kit.name}.tar.gz")}
           </a>
           <p class="mt-3 text-xs text-base-content/70">{gettext("Then, on the new server:")}</p>
-          <pre class="mt-1 overflow-x-auto rounded-field bg-base-200 p-2 font-mono text-xs"><code>tar -xzf envex-remote-{@kit.name}.tar.gz -C /opt
+          <pre class="mt-1 overflow-x-auto rounded-field bg-base-200 p-2 font-mono text-xs"><code>tar -xzf envex-remote-{@kit.name}.tar.gz -C /opt<%= if Envex.Remote.local_agent_image?() do %>
     # load envex's image there (from this server):
-    #   docker save envex/xds_server:dev | ssh root@&lt;new server&gt; docker load
+    #   docker save {Envex.Remote.agent_image()} | ssh root@&lt;new server&gt; docker load<% end %>
     /opt/envex-remote/install.sh</code></pre>
         </div>
       </.panel>

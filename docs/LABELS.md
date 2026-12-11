@@ -561,6 +561,7 @@ The new server's Envoy connects over mutual TLS and serves every route
 without `servers`, plus those naming `eu-2`. Its agent reports eu-2's own
 containers: label them as on the main server (`edge.enable`, `edge.host`,
 ...) and attach them to eu-2's `envex_edge` network; they are served by
-eu-2 only. The agent runs envex's xds_server image: load it there first
-(`docker save envex/xds_server:dev | ssh root@eu-2.example.com docker load`). Revoke it with
-`Envex.Remote.revoke("eu-2")` (a button comes with the Servers page).
+eu-2 only. The kit runs the same image versions as the main server: release
+images are pulled from their registry; a local build must be loaded there
+first (`docker save envex/xds_server:dev | ssh root@eu-2.example.com docker load`).
+Revoke it with the **Revoke** button on its card on the Servers page.

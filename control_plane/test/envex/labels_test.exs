@@ -84,6 +84,24 @@ defmodule Envex.LabelsTest do
     assert Enum.all?(diags, &(&1.route == "bad"))
   end
 
+  test "tcp.* and udp.* labels aren't taken for typos" do
+    assert {:ok, [_], diags} =
+             Labels.parse(%{
+               "edge.enable" => "true",
+               "edge.host" => "a.test",
+               "edge.tcp.pg.port" => "15432",
+               "edge.udp.dns.port" => "15353",
+               "edge.udp.dns.target_port" => "53",
+               "edge.udp.dns.ipallow" => "10.0.0.0/8"
+             })
+
+    refute :unknown_label in codes(diags)
+
+    # A container with only a UDP route: no typo warnings, no "no routes".
+    assert {:ok, [], []} =
+             Labels.parse(%{"edge.enable" => "true", "edge.udp.dns.port" => "15353"})
+  end
+
   test "typos are warnings; tls is accepted" do
     assert {:ok, [_], diags} =
              Labels.parse(%{

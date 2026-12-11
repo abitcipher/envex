@@ -137,6 +137,8 @@ defmodule Envex.Remote do
       fill =
         &(&1
           |> String.replace("__SERVER__", name)
+          |> String.replace("__AGENT_IMAGE__", agent_image())
+          |> String.replace("__TUNNEL_IMAGE__", tunnel_image())
           |> String.replace("__HOST__", host)
           |> String.replace("__PORT__", Integer.to_string(port)))
 
@@ -263,6 +265,16 @@ defmodule Envex.Remote do
   end
 
   defp templates, do: Application.app_dir(:envex, "priv/remote")
+
+  @doc """
+  The images a remote server's kit runs: the same versions as this server
+  (`ENVEX_AGENT_IMAGE`, `ENVEX_TUNNEL_IMAGE`, set by envex's compose file).
+  """
+  def agent_image, do: System.get_env("ENVEX_AGENT_IMAGE") || "envex/xds_server:dev"
+  def tunnel_image, do: System.get_env("ENVEX_TUNNEL_IMAGE") || "envex/tunnel:dev"
+
+  @doc "Whether the kit's agent image is a local build (no registry host)."
+  def local_agent_image?, do: length(String.split(agent_image(), "/")) < 3
 
   defp check_name(name) do
     if is_binary(name) and Regex.match?(@name, name) and name != "main",

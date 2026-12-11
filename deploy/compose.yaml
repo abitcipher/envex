@@ -128,6 +128,9 @@ services:
       ENVEX_OIDC_GROUPS_CLAIM: ${ENVEX_OIDC_GROUPS_CLAIM:-}
       ENVEX_OIDC_SCOPES: ${ENVEX_OIDC_SCOPES:-}
       ENVEX_CONSOLE_PUBLIC: ${ENVEX_CONSOLE_PUBLIC:-false}
+      # The images a remote server's kit uses: the same versions as here.
+      ENVEX_AGENT_IMAGE: ${ENVEX_XDS_IMAGE:-envex/xds_server:dev}
+      ENVEX_TUNNEL_IMAGE: ${ENVEX_TUNNEL_IMAGE:-envex/tunnel:dev}
       # envex sign-in for apps (edge.signin=envex): cookie for the whole
       # domain; visitors sign in on the console (its public URL).
       ENVEX_DOMAIN: ${ENVEX_DOMAIN:-localhost}
